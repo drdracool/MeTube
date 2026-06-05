@@ -2,4 +2,23 @@ INSERT INTO user_entity (id, username, password, is_activated, last_login_time, 
 VALUES (999999, 'admin', 'admin', true, CURRENT_TIMESTAMP, NULL);
 
 INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
-VALUES (999999, 'Cute Cat',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-Club-shorts30-viral-catclub-shorts28_Media_tY4FtT2whtc_001_720p.mp4'));
+VALUES (999999, 'Cat Club',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-Club-shorts30-viral-catclub-shorts28_Media_tY4FtT2whtc_001_720p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999998, 'Cat-s-Can-t-Mad-Drift',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-s-Can-t-Mad-Drift-Cats-Shorts_Media_-z3ZPY5Vjug_001_1080p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999997, 'Cat-trying-to-copy-james-doakes',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-trying-to-copy-james-doakes-shorts-c_Media_isfxSEAJlvc_001_1080p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999996, 'Catnip-Toys-Your-Feline-Friend-Can-t-Res',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Catnip-Toys-Your-Feline-Friend-Can-t-Res_Media_CAi5hgZBt2E_001_1080p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999995, 'Funny-animals-2023-Funniest-Cats-and-Dog',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Funny-animals-2023-Funniest-Cats-and-Dog_Media_HCYYD1bmldo_001_1080p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999994, 'My-Worst-Purchase-cat-cats',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_My-Worst-Purchase-cat-cats_Media_yBxETeGO-JU_001_1080p.mp4'));
+
+INSERT INTO video_entity(id, title, creator_id, uploaded_time, video_content )
+VALUES (999993, 'Wait-Why-Is-This-Cat-Wetting-His-Head-sh',  999999, CURRENT_TIMESTAMP, FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Wait-Why-Is-This-Cat-Wetting-His-Head-sh_Media_GSiQsinP1hk_001_1080p.mp4'));
+

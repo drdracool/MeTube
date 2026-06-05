@@ -20,16 +20,6 @@ public class MeTubeApplication {
 	public static void main(String[] args) throws FileNotFoundException {
 
 		SpringApplication.run(MeTubeApplication.class, args);
-		final File blobIn = new File("/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-Club-shorts30-viral-catclub-shorts28_Media_tY4FtT2whtc_001_720p.mp4");
-		final InputStream blobIs = new FileInputStream(blobIn);
-		System.out.println(blobIs);
-		try {
-			FileWriter writer = new FileWriter("./sample.txt");
-			writer.write(Arrays.toString(blobIs.readAllBytes()));
-			writer.close();
-		} catch (IOException e) {
-			System.out.println(e);
-		}
 	}
 
 }
