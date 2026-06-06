@@ -5,6 +5,7 @@ import com.example.MeTube.model.Video;
 import com.example.MeTube.repository.VideoRepository;
 import org.springframework.stereotype.Service;
 
+import java.sql.Blob;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +20,11 @@ public class VideoService {
     public List<Video> getAllVideos() {
         List<VideoEntity> list = videoRepository.findAll();
         return mapVideoEntitiesToVideos(list);
+    }
+
+    public Blob getOneVideo(long id) {
+        Video video =  mapVideoEntityToVideo(videoRepository.findVideoById(id));
+        return video.videoContent();
     }
 
     private List<Video> mapVideoEntitiesToVideos(List<VideoEntity> videoEntities) {

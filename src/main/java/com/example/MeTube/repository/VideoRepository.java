@@ -9,4 +9,6 @@ import java.util.List;
 public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
     @NonNull
     public List<VideoEntity> findAll();
+
+    public VideoEntity findVideoById(long id);
 }
