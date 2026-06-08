@@ -17,7 +17,7 @@ public class MeTubeApplication {
 	// user system
 	// upload videos
 	// like and comment section
-	public static void main(String[] args) throws FileNotFoundException {
+	public static void main(String[] args) {
 
 		SpringApplication.run(MeTubeApplication.class, args);
 	}
