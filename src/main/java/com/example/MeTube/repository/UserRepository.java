@@ -1,4 +1,8 @@
 package com.example.MeTube.repository;
 
-public class UserRepository {
+import com.example.MeTube.entity.UserEntity;
+import org.springframework.data.repository.CrudRepository;
+
+public interface UserRepository extends CrudRepository<UserEntity, Long> {
+    public UserEntity findUserById(long id);
 }

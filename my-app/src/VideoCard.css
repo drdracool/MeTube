@@ -1,0 +1,23 @@
+.videoCard {
+    height: 180px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    margin-top: 40px;
+    gap: 40px;
+}
+
+.thumbnail {
+    height: 150px;
+    width: 300px;
+    background-color: var(--gold-brown);
+}
+
+.videoInfoTitle {
+    font-size: 24px;
+}
+
+.videoInfoUploadedTime::before {
+    content: "•";
+    margin: 0 4px;
+}

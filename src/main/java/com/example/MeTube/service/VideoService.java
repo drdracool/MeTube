@@ -2,6 +2,8 @@ package com.example.MeTube.service;
 
 import com.example.MeTube.entity.VideoEntity;
 import com.example.MeTube.model.Video;
+import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.repository.VideoRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +14,11 @@ import java.util.List;
 @Service
 public class VideoService {
     private final VideoRepository videoRepository;
+    private final UserRepository userRepository;
 
-    public VideoService(VideoRepository videoRepository) {
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository){
         this.videoRepository = videoRepository;
+        this.userRepository = userRepository;
     }
 
     public List<Video> getAllVideos() {
@@ -23,8 +27,15 @@ public class VideoService {
     }
 
     public Blob getOneVideo(long id) {
-        Video video =  mapVideoEntityToVideo(videoRepository.findVideoById(id));
-        return video.videoContent();
+        return videoRepository.findVideoById(id).getVideoContent();
+    }
+
+    public ArrayList<VideoInfo> getAllVideoInfo() {
+        List<VideoEntity> list = videoRepository.findAll();
+        ArrayList<VideoInfo> result = new ArrayList<>();
+
+        list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));
+        return result;
     }
 
     private List<Video> mapVideoEntitiesToVideos(List<VideoEntity> videoEntities) {
@@ -34,6 +45,8 @@ public class VideoService {
     }
 
     private Video mapVideoEntityToVideo(VideoEntity videoEntity) {
-        return new Video(videoEntity.getId(), videoEntity.getTitle(), videoEntity.getCreatorId(), videoEntity.getUploadedTime(), videoEntity.getVideoContent());
+        return new Video(videoEntity.getId(), videoEntity.getTitle(), videoEntity.getCreatorId(), videoEntity.getViews(), videoEntity.getUploadedTime(), videoEntity.getVideoContent());
     }
+
+
 }

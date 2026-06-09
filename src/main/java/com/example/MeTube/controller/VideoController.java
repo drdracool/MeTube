@@ -1,6 +1,7 @@
 package com.example.MeTube.controller;
 
 import com.example.MeTube.model.Video;
+import com.example.MeTube.model.VideoInfo;
 import com.example.MeTube.service.VideoService;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.FileSystemResource;
@@ -20,6 +21,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.http.HttpHeaders.*;
@@ -110,5 +112,11 @@ public class VideoController {
 
     }
 
+    @CrossOrigin(origins = "*")
+    @GetMapping("/getAllVideoInfo")
+    public ArrayList<VideoInfo> getAllVideoInfo() {
+        System.out.println("Received get request /getAllVideoInfo");
+        return videoService.getAllVideoInfo();
+    }
 
 }

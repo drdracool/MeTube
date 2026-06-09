@@ -1,17 +1,30 @@
 import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
-import { getOneVideo } from './api'
+import { getAllVideoInfo } from './api'
+import VideoCard from './VideoCard'
 
 function App() {
-  
+  const [videoInfos, setVideoInfos] = useState();
+
+  useEffect(() => {
+    handleGetAllVideoInfo();
+  }, [])
+
+  function handleGetAllVideoInfo() {
+    getAllVideoInfo()
+      .then(result => {
+        console.log(result);
+        setVideoInfos(result);
+      })
+  }
 
   return (
-    <div>
+    <div id='content'>
       <h1>Welcome to MeTube!</h1>
-      <video controls src='http://localhost:8080/getOneVideo/999995'></video>
+      {videoInfos?.map((videoInfo) => {
+        console.log("videoInfo.title" + videoInfo.title)
+        return <VideoCard key={videoInfo.id} videoInfo={videoInfo} />
+      })}
     </div>
   )
 }

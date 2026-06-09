@@ -11,4 +11,5 @@ public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
     public List<VideoEntity> findAll();
 
     public VideoEntity findVideoById(long id);
+
 }
