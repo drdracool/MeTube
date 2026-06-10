@@ -4,6 +4,7 @@ import './VideoPage.css';
 import Header from "./Header";
 import { FaCirclePlay, FaRegCirclePause, FaExpand } from "react-icons/fa6";
 import { TbViewportWide } from "react-icons/tb";
+import { IoVolumeMedium, IoVolumeMute } from "react-icons/io5";
 
 export default function VideoPage() {
     const { videoId } = useParams();
@@ -14,6 +15,7 @@ export default function VideoPage() {
 
     const [videoProgress, setVideoProgress] = useState(0);
     const [isPlaying, setIsPlaying] = useState(true);
+    const [isMute, setIsMute] = useState(false);
 
     const onDurationChangeHandler = e => { const seconds = Math.floor(e.target.duration); setDuration(seconds); };
     const onEnded = () => { clearInterval(intervalRef.current);};
@@ -59,6 +61,7 @@ export default function VideoPage() {
                     ref={videoRef}
                     onDurationChange={onDurationChangeHandler}
                     onEnded={onEnded}
+                    muted={isMute}
                     // autoPlay={true}
                 ></video>
                 <div className="videoBottom">
@@ -77,7 +80,9 @@ export default function VideoPage() {
                             
                             <span className="volumnArea"></span>
                             <div className="muteButton videoControlButton">
-                                <button className="volumnIcon"></button>
+                                {isMute ? <button className="muteIcon" onClick={() => {setIsMute(true)}}><IoVolumeMute /></button>
+                                : <button className="volumnIcon" onClick={() => {setIsMute(false)}}><IoVolumeMedium /></button>}
+                                
                             </div>
                             <div className="volumnPanel">
                                 <div className="volumnSlider">
