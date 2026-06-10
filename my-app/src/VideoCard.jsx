@@ -1,38 +1,14 @@
 import './VideoCard.css';
 import { GiEgyptianProfile } from "react-icons/gi";
+import { useNavigate } from 'react-router';
 
 export default function VideoCard(videoInfo){
+    let navigate = useNavigate();
     
     const uploadedTimeDisplay = calculateUploadedTime(videoInfo.videoInfo.uploadedTime);
 
-    function calculateUploadedTime(uploadedTime) {
-        console.log("uploadedTime: " + uploadedTime)
-        const delta = (Date.now() - Date.parse(uploadedTime)) / 1000;
-        console.log("title: " + videoInfo.videoInfo.title + " time difference: " + delta);
-        
-        if (delta < 60 * 60) {
-            return calculateUploadedTimeDisplay(Math.floor(delta / 60), "minute");
-        } else if (delta >= 60*60 && delta < 60*60*24) {
-            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60)), "hour");
-        } else if (delta >= 60*60*24 && delta < 60*60*24*30) {
-            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24)), "day");
-        } else if (delta >= 60*60*24*30 && delta <= 60*60*24*365) {
-            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24 * 30)), "month");
-        } else {
-            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24 * 365)), "year");
-        }
-    }
-
-    function calculateUploadedTimeDisplay(delta, unit) {
-        if (delta == 1) {
-            return `1 ${unit} ago`;
-        } else {
-            return `${delta} ${unit}s ago`;
-        }
-    }
-
     return (
-        <div className="videoCard">
+        <div className="videoCard" onClick={() => navigate(`/videos/${videoInfo.videoInfo.id}`)}>
             <div className="thumbnail">
 
             </div>
@@ -51,4 +27,28 @@ export default function VideoCard(videoInfo){
             </div>
         </div>
     )
+}
+
+function calculateUploadedTime(uploadedTime) {
+        const delta = (Date.now() - Date.parse(uploadedTime)) / 1000;
+        
+        if (delta < 60 * 60) {
+            return calculateUploadedTimeDisplay(Math.floor(delta / 60), "minute");
+        } else if (delta >= 60*60 && delta < 60*60*24) {
+            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60)), "hour");
+        } else if (delta >= 60*60*24 && delta < 60*60*24*30) {
+            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24)), "day");
+        } else if (delta >= 60*60*24*30 && delta <= 60*60*24*365) {
+            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24 * 30)), "month");
+        } else {
+            return calculateUploadedTimeDisplay(Math.floor(delta / (60 * 60 * 24 * 365)), "year");
+        }
+    }
+
+function calculateUploadedTimeDisplay(delta, unit) {
+    if (delta == 1) {
+        return `1 ${unit} ago`;
+    } else {
+        return `${delta} ${unit}s ago`;
+    }
 }

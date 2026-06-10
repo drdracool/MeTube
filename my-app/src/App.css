@@ -1,6 +1,8 @@
 #content {
   background-color: var(--light-yellow);
   padding: 20px 100px;
+  width: 50%;
+  min-height: 100vh;
 }
 
 
