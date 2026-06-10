@@ -2,6 +2,8 @@
   --grey-yellow: rgb(222, 209, 141);
   --light-yellow: rgba(239, 207, 131);
   --orange-red: rgba(170, 87, 37);
+  --orange-red-grayer: rgb(170, 113, 58);
+
 
   --green: rgb(84, 120, 106);
   --gold-brown: rgb(98, 75, 28);
@@ -32,22 +34,13 @@ body {
   
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
 
 h1 {
-  font-size: 65px;
+  font-size: 30px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  margin: 22px 10px;
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;

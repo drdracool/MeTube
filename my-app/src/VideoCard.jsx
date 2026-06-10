@@ -1,4 +1,5 @@
 import './VideoCard.css';
+import { GiEgyptianProfile } from "react-icons/gi";
 
 export default function VideoCard(videoInfo){
     
@@ -37,9 +38,15 @@ export default function VideoCard(videoInfo){
             </div>
             <div className="videoInfo">
                 <div className="videoInfoTitle">{videoInfo.videoInfo.title}</div>
-                <span className="videoInfoViews">{videoInfo.videoInfo.views} Views</span>
-                <span className="videoInfoUploadedTime">{uploadedTimeDisplay}</span>
-                <div className="videoInfoCreatorId">{videoInfo.videoInfo.creatorName}</div>
+                <div className='videoInfoViewsAndTime'>
+                    <span className="videoInfoViews">{videoInfo.videoInfo.views} Views</span>
+                    <span className="videoInfoUploadedTime">{uploadedTimeDisplay}</span>
+                </div>
+                <div className='videoInfoCreator'>
+                    <GiEgyptianProfile className='profileLogo'/>
+                    <span className="videoInfoCreatorId">{videoInfo.videoInfo.creatorName}</span>
+                </div>
+                
                 
             </div>
         </div>
