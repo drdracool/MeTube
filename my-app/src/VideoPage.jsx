@@ -84,7 +84,7 @@ export default function VideoPage() {
                                 : <button className="volumnIcon" onClick={() => {setIsMute(false)}}><IoVolumeMedium /></button>}
                                 
                             </div>
-                            <div className="volumnPanel">
+                            <div className="volumnPanel" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
                                 <div className="volumnSlider">
                                     <div className="volumnSliderHandle"></div>
                                 </div>

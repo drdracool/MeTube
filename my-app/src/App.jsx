@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { getAllVideoInfo } from './api'
-import VideoCard from './VideoCard'
+import { getAllVideoInfo, search } from './api'
+import SearchResultPage from './SearchResultPage'
 import Header from './Header'
 
 
@@ -20,15 +20,16 @@ function App() {
       })
   }
 
+
   return (
     <div id='content'>
       <Header />
       
-      {videoInfos?.map((videoInfo) => {
-        return <VideoCard key={videoInfo.id} videoInfo={videoInfo} />
-      })}
+      
     </div>
   )
 }
+
+
 
 export default App

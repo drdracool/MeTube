@@ -2,3 +2,18 @@ video {
     width: 600px;
     height: 400px;
 }
+
+
+.volumnPanel {
+    width: 52px;
+    margin-right: 3px;
+    transition: margin .2s cubic-bezier(.4,0,1,1),width .2s cubic-bezier(.4,0,1,1);
+    cursor: pointer;
+    outline: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-shadow: 0 0 2px #000;
+    color: #eee;
+}

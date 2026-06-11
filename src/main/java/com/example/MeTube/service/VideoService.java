@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Blob;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -30,10 +31,20 @@ public class VideoService {
         return videoRepository.findVideoById(id).getVideoContent();
     }
 
-    public ArrayList<VideoInfo> getAllVideoInfo() {
+    public List<VideoInfo> getAllVideoInfo() {
         List<VideoEntity> list = videoRepository.findAll();
-        ArrayList<VideoInfo> result = new ArrayList<>();
+        List<VideoInfo> result = mapVideoEntitiesToVideoInfos(list);
+        result.sort(Comparator.comparing(VideoInfo::uploadedTime).reversed());
+        return result;
+    }
 
+    public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword) {
+        List<VideoEntity> list = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+        return mapVideoEntitiesToVideoInfos(list);
+    }
+
+    public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
+        List<VideoInfo> result = new ArrayList<>();
         list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));
         return result;
     }

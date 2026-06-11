@@ -114,9 +114,16 @@ public class VideoController {
 
     @CrossOrigin(origins = "*")
     @GetMapping("/getAllVideoInfo")
-    public ArrayList<VideoInfo> getAllVideoInfo() {
+    public List<VideoInfo> getAllVideoInfo() {
         System.out.println("Received get request /getAllVideoInfo");
         return videoService.getAllVideoInfo();
+    }
+
+    @CrossOrigin(origins = "*")
+    @GetMapping("/search")
+    public List<VideoInfo> search(@RequestParam String keyword) {
+        System.out.println("Received get request /search" + keyword);
+        return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
     }
 
 }

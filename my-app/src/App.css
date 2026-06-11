@@ -6,9 +6,15 @@
 }
 
 
-#headerSection {
+#logoSection {
+  width: fit-content;
   display: flex;
   flex-direction: row;
   align-items: center;
   font-size: 30px;
+  margin-left: 20px;
+}
+
+#logoSection:hover {
+  cursor: pointer;
 }

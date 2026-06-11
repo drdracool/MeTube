@@ -1,8 +1,6 @@
-import './VideoCard.css';
-import { GiEgyptianProfile } from "react-icons/gi";
-import { useNavigate } from 'react-router';
+import './SearchResultPage.css';
 
-export default function VideoCard(videoInfo){
+export default function SearchResultVideoCard(videoInfo) {
     let navigate = useNavigate();
     
     const uploadedTimeDisplay = calculateUploadedTime(videoInfo.videoInfo.uploadedTime);
