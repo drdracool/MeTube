@@ -1,4 +1,8 @@
 import './SearchResultPage.css';
+import './SearchResultPage.css';
+import { GiEgyptianProfile } from "react-icons/gi";
+import { useNavigate, useSearchParams } from 'react-router';
+import { useState, useEffect } from 'react';
 
 export default function SearchResultVideoCard(videoInfo) {
     let navigate = useNavigate();

@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.List;
+import java.util.Set;
 
 public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
     @NonNull
@@ -13,5 +14,5 @@ public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
 
     public VideoEntity findVideoById(long id);
 
-    List<VideoEntity> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword);
+    Set<VideoEntity> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword);
 }

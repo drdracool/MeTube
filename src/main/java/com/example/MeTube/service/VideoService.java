@@ -8,9 +8,7 @@ import com.example.MeTube.repository.VideoRepository;
 import org.springframework.stereotype.Service;
 
 import java.sql.Blob;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class VideoService {
@@ -38,8 +36,14 @@ public class VideoService {
         return result;
     }
 
-    public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword) {
-        List<VideoEntity> list = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+    public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keywords) {
+        String[] keywordList = keywords.split(" ");
+        Set<VideoEntity> result = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywordList[0]);
+        for (var keyword : keywordList) {
+            Set<VideoEntity> set = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+            result.retainAll(set);
+        }
+        List<VideoEntity> list = result.stream().toList();
         return mapVideoEntitiesToVideoInfos(list);
     }
 

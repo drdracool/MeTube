@@ -3,6 +3,8 @@ import { GiEgyptianProfile } from "react-icons/gi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { search } from './api';
+import Header from './Header';
+import SearchResultVideoCard from './SearchResultVideoCard';
 
 export default function SearchResultPage(){
     let [searchParams] = useSearchParams();
@@ -11,8 +13,8 @@ export default function SearchResultPage(){
     useEffect(() => {
         const handleSearch = async() => {
             try {
-                const queryString = searchParams.toString();
-                const response = await fetch(`http://localhost:8080/search?${queryString}`);
+                const keyword = searchParams.toString();
+                const response = await fetch(`http://localhost:8080/search?${keyword}`);
                 const data = await response.json();
                 setVideoInfos(data);
             } catch (error) {
@@ -22,27 +24,13 @@ export default function SearchResultPage(){
         handleSearch();
     }, [searchParams])
 
-    function handleSearch() {
-    search()
-        .then(result => {
-        console.log(result);
-        setVideoInfos(result);
-        })
-    }
-
     return (
-        // <div id='content'>
-        //     <Header />
-        //     {videoInfos.map((videoInfo) => {
-        //         return <SearchResultPage key={videoInfo.id} videoInfo={videoInfo} />
-        //     })}
-        // </div>
-        <div>
-      <p>
-        You searched for <i>{searchParams.get("search")}</i>
-      </p>
-    </div>
-        
+        <div id='content'>
+            <Header />
+            {videoInfos.map((videoInfo) => {
+                return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
+            })}
+        </div>
     )
 }
 

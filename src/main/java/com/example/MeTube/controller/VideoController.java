@@ -121,9 +121,9 @@ public class VideoController {
 
     @CrossOrigin(origins = "*")
     @GetMapping("/search")
-    public List<VideoInfo> search(@RequestParam String keyword) {
-        System.out.println("Received get request /search" + keyword);
-        return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+    public List<VideoInfo> search(@RequestParam(name="search") String keywords) {
+        System.out.println("Received get request /search " + keywords);
+        return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywords);
     }
 
 }
