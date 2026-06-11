@@ -39,10 +39,13 @@ public class VideoService {
     public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keywords) {
         String[] keywordList = keywords.split(" ");
         Set<VideoEntity> result = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywordList[0]);
-        for (var keyword : keywordList) {
-            Set<VideoEntity> set = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
-            result.retainAll(set);
+        if (keywordList.length > 1) {
+            for (var keyword : keywordList) {
+                Set<VideoEntity> set = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+                result.retainAll(set);
+            }
         }
+
         List<VideoEntity> list = result.stream().toList();
         return mapVideoEntitiesToVideoInfos(list);
     }

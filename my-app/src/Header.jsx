@@ -2,6 +2,9 @@ import { PiYoutubeLogoBold } from "react-icons/pi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState } from "react";
 import { IoIosSearch } from "react-icons/io";
+import { BsPersonCircle } from "react-icons/bs";
+import { RxCross1 } from "react-icons/rx";
+import './Header.css'
 
 export default function Header() {
     let navigate = useNavigate();
@@ -17,23 +20,46 @@ export default function Header() {
             newParams.delete('search');
         }
         setSearchParams(newParams);
-        navigate(`/results/?${newParams.toString()}`);
+        if (newParams.size > 0) {
+            console.log(newParams);
+            
+            navigate(`/results/?${newParams.toString()}`);
+        }
+        
+    }
+
+    const clearFilters = () => {
+        setSearchParams({});
+        setInput("");
     }
 
     return (
         <div id='headerSection' onClick={() => navigate("/")}>
-            <div id="logoSection">
+            <div id="headerStart">
                 <PiYoutubeLogoBold/>
                 <h1>MeTube</h1>
             </div>
-            <form className="searchForm" onSubmit={handleSubmit}>
-                <input type="search" name="q" id="search" 
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    minLength={0}
-                    required />
-                <button type="submit"><IoIosSearch /></button>
-            </form>
+            <div id="headCenter">
+                <div id="searchBoxContainer">
+                    <form id="searchForm" onSubmit={handleSubmit}>
+                        <input type="search" name="q" id="searchInput" 
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            minLength={0}
+                            placeholder="Search"
+                        />
+                        <button id="clearButton" onClick={clearFilters}><RxCross1 /></button>
+                    </form>
+                    
+                </div>
+                <div id="searchButtonContainer">
+                    <button type="submit" id="searchButton"><IoIosSearch /></button>
+                </div>
+                
+            </div>
+            <div id="headEnd">
+                <button id="signIn"><BsPersonCircle /> Sign in</button>
+            </div>
             
         </div>
     )
