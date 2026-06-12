@@ -16,16 +16,13 @@ export default function Header() {
         const newParams = new URLSearchParams(searchParams);
         if (input.trim()) {
             newParams.set('search', input);
+            setSearchParams(newParams);
+            if (newParams.size > 0) {
+                console.log(newParams.get("search"))
+                navigate(`/results/?${newParams.toString()}`);
+            }
         } else {
             newParams.delete('search');
-        }
-        setSearchParams(newParams);
-        if (newParams.size > 0) {
-            console.log(newParams);
-            console.log("should navigate")
-            navigate("/fwqaf");
-            navigate("/videos/99999");
-            navigate(`/results/?${newParams.toString()}`);
         }
         
     }
@@ -50,6 +47,9 @@ export default function Header() {
                             onChange={(e) => setInput(e.target.value)}
                             minLength={0}
                             placeholder="Search"
+                            onKeyDown={(e) => {
+                                if (e.key == "Enter") {handleSubmit(e);};
+                            }}
                         />
                         <button id="clearButton" onClick={clearFilters}><RxCross1 /></button>
                     </form>
