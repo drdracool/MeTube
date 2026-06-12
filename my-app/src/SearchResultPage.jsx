@@ -2,7 +2,6 @@ import './SearchResultPage.css';
 import { GiEgyptianProfile } from "react-icons/gi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState, useEffect } from 'react';
-import { search } from './api';
 import Header from './Header';
 import SearchResultVideoCard from './SearchResultVideoCard';
 
@@ -27,7 +26,7 @@ export default function SearchResultPage(){
     return (
         <div id='content'>
             <Header />
-            {videoInfos.map((videoInfo) => {
+            {videoInfos?.map((videoInfo) => {
                 return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
             })}
         </div>

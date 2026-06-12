@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { getAllVideoInfo, search } from './api'
-import SearchResultPage from './SearchResultPage'
+import { getAllVideoInfo } from './api'
+import MainPageVideoCard from './MainPageVideoCard'
 import Header from './Header'
 
 
@@ -13,6 +13,8 @@ function App() {
   }, [])
 
   function handleGetAllVideoInfo() {
+    console.log("getting data");
+    
     getAllVideoInfo()
       .then(result => {
         console.log(result);
@@ -24,6 +26,11 @@ function App() {
   return (
     <div id='content'>
       <Header />
+      <div id="cardsSection">
+        {videoInfos?.map((videoInfo) => {
+          return <MainPageVideoCard key={videoInfo.id} videoInfo={videoInfo} />
+      })}
+      </div>
       
       
     </div>

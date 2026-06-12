@@ -22,25 +22,28 @@ export default function Header() {
         setSearchParams(newParams);
         if (newParams.size > 0) {
             console.log(newParams);
-            
+            console.log("should navigate")
+            navigate("/fwqaf");
+            navigate("/videos/99999");
             navigate(`/results/?${newParams.toString()}`);
         }
         
     }
 
-    const clearFilters = () => {
-        setSearchParams({});
+    const clearFilters = (e) => {
+        e.preventDefault();
         setInput("");
     }
 
     return (
-        <div id='headerSection' onClick={() => navigate("/")}>
-            <div id="headerStart">
+        <div id='headerSection'>
+            <div id="headerStart" onClick={() => navigate("/")}>
                 <PiYoutubeLogoBold/>
                 <h1>MeTube</h1>
             </div>
             <div id="headCenter">
                 <div id="searchBoxContainer">
+                    <IoIosSearch id="searchIcon"/>
                     <form id="searchForm" onSubmit={handleSubmit}>
                         <input type="search" name="q" id="searchInput" 
                             value={input}
@@ -53,12 +56,15 @@ export default function Header() {
                     
                 </div>
                 <div id="searchButtonContainer">
-                    <button type="submit" id="searchButton"><IoIosSearch /></button>
+                    <button type="submit" id="searchButton" form="searchForm" onClick={handleSubmit}><IoIosSearch /></button>
                 </div>
                 
             </div>
             <div id="headEnd">
-                <button id="signIn"><BsPersonCircle /> Sign in</button>
+                <button id="signIn" onClick={() => {
+                    console.log("clicked")
+                    navigate("/videos/99999")
+                    }}><BsPersonCircle /> Sign in</button>
             </div>
             
         </div>

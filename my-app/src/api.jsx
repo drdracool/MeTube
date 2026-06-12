@@ -18,17 +18,3 @@ export async function getAllVideoInfo() {
         console.log(error);
     }
 }
-
-export async function search(keyword) {
-    try {
-        const response = await fetch("http://localhost:8080/search", {
-            method:"POST",
-            headers: textHeaders,
-            body: keyword
-        })
-        if (!response.ok) throw new Error("Response status: " + response.status);
-        return response.json();
-    } catch (error) {
-        console.log(error);
-    }
-}

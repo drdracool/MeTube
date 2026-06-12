@@ -31,7 +31,7 @@ export default function SearchResultVideoCard(videoInfo) {
     )
 }
 
-function calculateUploadedTime(uploadedTime) {
+export function calculateUploadedTime(uploadedTime) {
         const delta = (Date.now() - Date.parse(uploadedTime)) / 1000;
         
         if (delta < 60 * 60) {
