@@ -23,6 +23,13 @@
     height: 200px;
     background-color: var(--gold-brown);
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mainPageVideo {
+    height: 200px;
 }
 
 .mainPageVideoInfo {

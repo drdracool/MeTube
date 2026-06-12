@@ -12,6 +12,8 @@ export default function VideoPage() {
 
     const videoRef = useRef();
     const intervalRef = useRef();
+    
+
 
     const [videoProgress, setVideoProgress] = useState(0);
     const [isPlaying, setIsPlaying] = useState(true);
@@ -47,6 +49,7 @@ export default function VideoPage() {
             videoRef.current.play();
             setVideoProgress(videoRef.current.currentTime);
             startTimer();
+
         } else {
             videoRef.current.pause();
         }
