@@ -29,19 +29,12 @@ public class VideoService {
         return videoRepository.findVideoById(id).getVideoContent();
     }
 
+    public Blob getOneVideoThumbnail(long id) {return videoRepository.findVideoById(id).getThumbnail();}
+
     public List<VideoInfo> getAllVideoInfo() {
         List<VideoEntity> list = videoRepository.findAll();
         List<VideoInfo> result = mapVideoEntitiesToVideoInfos(list);
         result.sort(Comparator.comparing(VideoInfo::uploadedTime).reversed());
-        return result;
-    }
-
-    public HashMap<Long, Blob> getAllThumbnails() {
-        List<VideoEntity> list = videoRepository.findAll();
-        HashMap<Long, Blob> result = new HashMap<>();
-        for (var video : list) {
-            result.put(video.getId(), video.getThumbnail());
-        }
         return result;
     }
 
