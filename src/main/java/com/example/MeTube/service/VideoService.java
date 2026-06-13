@@ -36,6 +36,15 @@ public class VideoService {
         return result;
     }
 
+    public HashMap<Long, Blob> getAllThumbnails() {
+        List<VideoEntity> list = videoRepository.findAll();
+        HashMap<Long, Blob> result = new HashMap<>();
+        for (var video : list) {
+            result.put(video.getId(), video.getThumbnail());
+        }
+        return result;
+    }
+
     public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keywords) {
         String[] keywordList = keywords.split(" ");
         Set<VideoEntity> result = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywordList[0]);

@@ -22,6 +22,7 @@ import java.io.InputStream;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import static org.springframework.http.HttpHeaders.*;
@@ -126,4 +127,10 @@ public class VideoController {
         return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywords);
     }
 
+    @CrossOrigin(origins = "*")
+    @GetMapping("/getAllThumbnails")
+    public HashMap<Long, Blob> getAllThumbnails() {
+        System.out.println("Received get request /getAllThumbnails ");
+        return videoService.getAllThumbnails();
+    }
 }
