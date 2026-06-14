@@ -28,9 +28,12 @@ export default function SearchResultPage(){
               <Header />
             <div id='content'>
                 <Header />
-                {videoInfos?.map((videoInfo) => {
-                    return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
-                })}
+                <div id="resultList">
+                    {videoInfos?.map((videoInfo) => {
+                        return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
+                    })}
+                </div>
+                
             </div>
         </div>
     )

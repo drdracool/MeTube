@@ -4,7 +4,8 @@
     background-color: rgba(98, 75, 28, 0.7);
     border-radius: 28px;
     padding: 36px;
-    width:80%;
+    width:200%;
+    height: 300px;
     color: var(--light-yellow)
 }
 

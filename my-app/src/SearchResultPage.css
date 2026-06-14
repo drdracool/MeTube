@@ -13,7 +13,6 @@
 .videoCard:hover {
     transform: scale(1.02) perspective(0px);
     box-shadow: 0 0 11px rgba(33,33,33,.2); 
-
 }
 
 .thumbnail {
@@ -54,4 +53,12 @@
 
 .profileLogo {
     font-size: 30px;
+}
+
+#resultList {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: 20px 100px;
 }
