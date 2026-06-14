@@ -24,11 +24,14 @@ export default function SearchResultPage(){
     }, [searchParams])
 
     return (
-        <div id='content'>
-            <Header />
-            {videoInfos?.map((videoInfo) => {
-                return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
-            })}
+        <div id='bodyContent'>
+              <Header />
+            <div id='content'>
+                <Header />
+                {videoInfos?.map((videoInfo) => {
+                    return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
+                })}
+            </div>
         </div>
     )
 }

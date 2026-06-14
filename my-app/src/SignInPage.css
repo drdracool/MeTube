@@ -1,0 +1,14 @@
+#signInModal {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(98, 75, 28, 0.7);
+    border-radius: 28px;
+    padding: 36px;
+    width:80%;
+    color: var(--light-yellow)
+}
+
+#signInDown {
+    display: flex;
+    flex-direction: row;
+}

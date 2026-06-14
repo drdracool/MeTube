@@ -3,6 +3,12 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    position: fixed;
+    top: 0;
+    z-index: 2050;
+    width: 55%;
+    background-color: rgba(239, 207, 131, 0.9);
+
 }
 
 #headerStart {
@@ -25,6 +31,8 @@
   justify-content: end;
   width: 500px;
   
+  position: relative;
+  left: -50px;
 }
 
 #searchBoxContainer {
@@ -66,8 +74,6 @@
 #searchForm:focus-within {
     border: none;
 }
-
-
 
 #searchForm:has(#searchInput:focus-visible) {
     border: none;
@@ -122,3 +128,24 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     align-items: center;
     justify-content: center;
 }
+
+#signInButton {
+    height: 40px;
+    border: 1px solid var(--gold-brown);
+    border-radius: 45px;
+    padding: 10px 16px;
+    background-color: transparent;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--gold-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#signInIcon {
+    margin-right: 6px;
+    margin-left: -6px;
+    font-size: 1.5em;
+}
+

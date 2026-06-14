@@ -24,7 +24,6 @@ export default function Header() {
         } else {
             newParams.delete('search');
         }
-        
     }
 
     const clearFilters = (e) => {
@@ -61,10 +60,10 @@ export default function Header() {
                 
             </div>
             <div id="headEnd">
-                <button id="signIn" onClick={() => {
+                <button id="signInButton" onClick={() => {
                     console.log("clicked")
-                    navigate("/videos/99999")
-                    }}><BsPersonCircle /> Sign in</button>
+                    navigate("/signin")
+                    }}><BsPersonCircle id="signInIcon"/> Sign in</button>
             </div>
             
         </div>

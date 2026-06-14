@@ -24,16 +24,17 @@ function App() {
 
 
   return (
-    <div id='content'>
+    <div id='bodyContent'>
       <Header />
-      <div id="cardsSection">
-        {videoInfos?.map((videoInfo) => {
-          return <MainPageVideoCard key={videoInfo.id} videoInfo={videoInfo} />
-      })}
+      <div id='content'>
+        <div id="cardsSection">
+          {videoInfos?.map((videoInfo) => {
+            return <MainPageVideoCard key={videoInfo.id} videoInfo={videoInfo} />
+        })}
+        </div>
       </div>
-      
-      
     </div>
+    
   )
 }
 
