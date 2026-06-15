@@ -1,12 +1,20 @@
 :root{
   --grey-yellow: rgb(222, 209, 141);
   --light-yellow: rgba(239, 207, 131);
+  --light-yellow-darker: rgba(239, 207, 131, 0.9);
   --orange-red: rgba(170, 87, 37);
   --orange-red-grayer: rgb(170, 113, 58);
 
 
   --green: rgb(84, 120, 106);
+  --green-bright: rgb(117 189 161);
+
+
   --gold-brown: rgb(98, 75, 28);
+  --gold-brown-grayer: rgb(114, 91, 44);
+
+  --hover-background: rgba(135, 135, 135, 0.17);
+  --box-shadow: rgba(135, 135, 135, 0.17);
 }
 
 #root {
@@ -52,4 +60,13 @@ h2 {
 }
 p {
   margin: 0;
+}
+
+button {
+    border-radius: 20px;
+    border: none;
+    padding: 10px 16px;
+    font-family: "Georgia", serif;
+    letter-spacing: .4px;
+    font-size: 16px;
 }

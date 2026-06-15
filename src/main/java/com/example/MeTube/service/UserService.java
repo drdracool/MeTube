@@ -38,8 +38,6 @@ public class UserService {
         System.out.println("databaseUser for login: " + databaseUser);
         if (databaseUser == null) {
             return ProblemDetail.forStatus(404);
-        } else if (!databaseUser.isActivated()) {
-            return ProblemDetail.forStatus(403);
         } else {
             Timestamp lastLoginTime = Timestamp.from(Instant.now());
             databaseUser.setLastLoginTime(lastLoginTime);

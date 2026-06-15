@@ -1,15 +1,32 @@
 import { PiYoutubeLogoBold } from "react-icons/pi";
 import { useNavigate, useSearchParams } from 'react-router';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoIosSearch } from "react-icons/io";
 import { BsPersonCircle } from "react-icons/bs";
 import { RxCross1 } from "react-icons/rx";
+import { GiEgyptianProfile } from "react-icons/gi";
+import { FaPlus } from "react-icons/fa6";
 import './Header.css'
 
 export default function Header() {
     let navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
+    const [username, setUsername] = useState("");
+
+    useEffect(() => {
+        const username = sessionStorage.getItem("username");
+        if (username) {
+            setUsername(username);
+        }
+    }, [username])
+
+    function isLoggedIn() {
+        const username = sessionStorage.getItem("username");
+        if (username) {
+            setUsername(username);
+        }
+    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -29,6 +46,10 @@ export default function Header() {
     const clearFilters = (e) => {
         e.preventDefault();
         setInput("");
+    }
+
+    const handleLogout = () => {
+        setUsername("");
     }
 
     return (
@@ -60,12 +81,29 @@ export default function Header() {
                 
             </div>
             <div id="headEnd">
-                <button id="signInButton" onClick={() => {
+                {username 
+                ? <LoggedinSection username={username} handleLogout={handleLogout}/>
+                : <button id="signInButton" onClick={() => {
                     console.log("clicked")
                     navigate("/signin")
-                    }}><BsPersonCircle id="signInIcon"/> Sign in</button>
+                    }}><BsPersonCircle id="signInIcon"/> Sign in</button>}
+                
             </div>
             
         </div>
+    )
+}
+
+const LoggedinSection = ({username, handleLogout}) => {
+    return (
+         <div id="LoggedinSectionWrapper">
+            <button id="createButton"><FaPlus id="createIcon"/>Create</button>
+            <GiEgyptianProfile id="profileIcon"/>
+            {/* <button id="LoggedinSectionButton" onClick={() => {
+                sessionStorage.clear();
+                handleLogout();
+            }}>log out</button> */}
+        </div>
+        
     )
 }

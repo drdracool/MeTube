@@ -7,7 +7,7 @@
     top: 0;
     z-index: 2050;
     width: 55%;
-    background-color: rgba(239, 207, 131, 0.9);
+    background-color: var(--light-yellow-darker);
 
 }
 
@@ -147,5 +147,45 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     margin-right: 6px;
     margin-left: -6px;
     font-size: 1.5em;
+}
+
+#LoggedinSectionWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#createIcon {
+    font-size: 1.3em;
+}
+
+#createButton {
+    background-color: var(--orange-red);
+    color: var(--light-yellow);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+#profileIcon {
+    color: var(--light-yellow);
+    background-color: var(--green);
+    width: 25px;
+    height: 25px;
+    padding: 5px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+#profileIcon:active {
+    outline-color: var(--orange-red);
+}
+
+#createButton:hover {
+    background-color: var(--orange-red-grayer);
 }
 
