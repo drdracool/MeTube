@@ -98,7 +98,8 @@ const LoggedinSection = ({username, handleLogout}) => {
     return (
          <div id="LoggedinSectionWrapper">
             <button id="createButton"><FaPlus id="createIcon"/>Create</button>
-            <GiEgyptianProfile id="profileIcon"/>
+            <button id="profileButton"><GiEgyptianProfile id="profileIcon"/></button>
+            
             {/* <button id="LoggedinSectionButton" onClick={() => {
                 sessionStorage.clear();
                 handleLogout();

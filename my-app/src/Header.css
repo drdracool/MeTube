@@ -171,18 +171,25 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     cursor: pointer;
 }
 
-#profileIcon {
-    color: var(--light-yellow);
+#profileButton {
     background-color: var(--green);
-    width: 25px;
-    height: 25px;
-    padding: 5px;
+    padding: 7px;
+    font-size: 25px;
     border-radius: 50px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-#profileIcon:active {
+#profileIcon {
+    color: var(--light-yellow);
+}
+
+#profileButton:active {
+    outline-style: solid;
     outline-color: var(--orange-red);
+    outline-offset: 1px;
 }
 
 #createButton:hover {
