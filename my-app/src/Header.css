@@ -171,6 +171,14 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     cursor: pointer;
 }
 
+#createButton:hover {
+    background-color: var(--orange-red-grayer);
+}
+
+#createButton:active {
+    background-color: var(--orange-red);
+}
+
 #profileButton {
     background-color: var(--green);
     padding: 7px;
@@ -192,7 +200,5 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     outline-offset: 1px;
 }
 
-#createButton:hover {
-    background-color: var(--orange-red-grayer);
-}
+
 

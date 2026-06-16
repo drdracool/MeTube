@@ -7,12 +7,14 @@ import { RxCross1 } from "react-icons/rx";
 import { GiEgyptianProfile } from "react-icons/gi";
 import { FaPlus } from "react-icons/fa6";
 import './Header.css'
+import PopUp from "./PopUp";
 
 export default function Header() {
     let navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
     const [username, setUsername] = useState("");
+    const [showPopUp, setShowPopUp] = useState(false);
 
     useEffect(() => {
         const username = sessionStorage.getItem("username");
@@ -99,7 +101,7 @@ const LoggedinSection = ({username, handleLogout}) => {
          <div id="LoggedinSectionWrapper">
             <button id="createButton"><FaPlus id="createIcon"/>Create</button>
             <button id="profileButton"><GiEgyptianProfile id="profileIcon"/></button>
-            
+            <PopUp username={username} handleLogout={handleLogout}/>
             {/* <button id="LoggedinSectionButton" onClick={() => {
                 sessionStorage.clear();
                 handleLogout();

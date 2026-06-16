@@ -1,0 +1,8 @@
+#popUpContainer {
+    position: fixed;
+    left: 1122px;
+    top: 17px;
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 12px;
+}
