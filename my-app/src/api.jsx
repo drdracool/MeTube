@@ -12,7 +12,6 @@ export async function getAllVideoInfo() {
         if (!response.ok) {
             throw new Error("Response status: " + response.status);
         }
-        console.log(response);
         return response.json();
     } catch (error) {
         console.log(error);

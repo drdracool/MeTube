@@ -2,7 +2,7 @@ import './SearchResultPage.css';
 import { GiEgyptianProfile } from "react-icons/gi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState, useEffect } from 'react';
-import Header from './Header';
+import Header from '../header/Header'
 import SearchResultVideoCard from './SearchResultVideoCard';
 
 export default function SearchResultPage(){

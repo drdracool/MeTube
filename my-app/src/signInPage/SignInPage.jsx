@@ -1,7 +1,7 @@
 import { FaCat } from "react-icons/fa";
 import { useRef, useState } from "react";
 import "./SignInPage.css"
-import { UserModel } from "./UserModel";
+import { UserModel } from "../models/UserModel";
 import { useNavigate } from "react-router";
 
 export default function SignInPage() {

@@ -1,4 +1,4 @@
-import { calculateUploadedTime } from "./SearchResultVideoCard";
+import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
 import { GiEgyptianProfile } from "react-icons/gi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState, useEffect, useRef } from 'react';

@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import './VideoPage.css';
-import Header from "./Header";
+import Header from '../header/Header'
 import { FaCirclePlay, FaRegCirclePause, FaExpand } from "react-icons/fa6";
 import { TbViewportWide } from "react-icons/tb";
 import { IoVolumeMedium, IoVolumeMute } from "react-icons/io5";

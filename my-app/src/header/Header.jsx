@@ -24,7 +24,6 @@ export default function Header() {
     }, [username])
 
     function togglePopUp () {
-        console.log("togglePopUp called");
         setShowPopUp(!showPopUp);
     }
 

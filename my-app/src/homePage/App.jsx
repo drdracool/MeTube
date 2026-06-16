@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { getAllVideoInfo } from './api'
+import { getAllVideoInfo } from '../api'
 import MainPageVideoCard from './MainPageVideoCard'
-import Header from './Header'
+import Header from '../header/Header'
 
 
 function App() {
