@@ -23,6 +23,11 @@ export default function Header() {
         }
     }, [username])
 
+    function togglePopUp () {
+        console.log("togglePopUp called");
+        setShowPopUp(!showPopUp);
+    }
+
     function isLoggedIn() {
         const username = sessionStorage.getItem("username");
         if (username) {
@@ -84,7 +89,7 @@ export default function Header() {
             </div>
             <div id="headEnd">
                 {username 
-                ? <LoggedinSection username={username} handleLogout={handleLogout}/>
+                ? <LoggedinSection username={username} handleLogout={handleLogout} togglePopUp={togglePopUp} showPopUp={showPopUp}/>
                 : <button id="signInButton" onClick={() => {
                     console.log("clicked")
                     navigate("/signin")
@@ -96,12 +101,13 @@ export default function Header() {
     )
 }
 
-const LoggedinSection = ({username, handleLogout}) => {
+const LoggedinSection = ({username, handleLogout, togglePopUp, showPopUp}) => {
     return (
          <div id="LoggedinSectionWrapper">
             <button id="createButton"><FaPlus id="createIcon"/>Create</button>
-            <button id="profileButton"><GiEgyptianProfile id="profileIcon"/></button>
-            <PopUp username={username} handleLogout={handleLogout}/>
+            <button id="profileButton" onClick={togglePopUp}><GiEgyptianProfile id="profileIcon"/></button>
+            {showPopUp && <PopUp username={username} handleLogout={handleLogout}/>}
+            
             {/* <button id="LoggedinSectionButton" onClick={() => {
                 sessionStorage.clear();
                 handleLogout();

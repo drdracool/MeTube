@@ -17,7 +17,6 @@ function App() {
     
     getAllVideoInfo()
       .then(result => {
-        console.log(result);
         setVideoInfos(result);
       })
   }
@@ -34,7 +33,6 @@ function App() {
         </div>
       </div>
     </div>
-    
   )
 }
 

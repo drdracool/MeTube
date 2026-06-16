@@ -1,8 +1,63 @@
 #popUpContainer {
     position: fixed;
-    left: 1122px;
+    left: 1095px;
     top: 17px;
     background-color: #fff;
-    padding: 16px;
     border-radius: 12px;
+}
+
+#popUpUserInfoContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 16px;
+    padding-bottom: 10px;
+}
+
+#popUpProfileIcon {
+    background-color: var(--green);
+    padding: 7px;
+    font-size: 30px;
+    border-radius: 50px;
+    color: var(--light-yellow);
+}
+
+#popUpUserInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+}
+
+#popUpUsername {
+    font-size: 20px;
+}
+
+#popUpUserPage {
+    color: var(--green);
+    background-color: transparent;
+    transition: background-color .15s linear;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+#popUpSignOutContainer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    height: 40px;
+    align-content: center;
+}
+
+#popUoSignOutButtonContainer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 5px 0;
+}
+
+#popUoSignOutButtonContainer:hover {
+    background-color: var(--hover-background);
+}
+
+#popUoSignOutButtonContainer:active {
+    background-color: #fff;
 }
