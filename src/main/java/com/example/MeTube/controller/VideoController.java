@@ -4,21 +4,14 @@ import com.example.MeTube.model.Video;
 import com.example.MeTube.model.VideoInfo;
 import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.service.VideoService;
-import org.apache.coyote.Response;
-import org.hibernate.Hibernate;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.ResourceRegion;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.*;
 import java.sql.Blob;
@@ -104,5 +97,10 @@ public class VideoController {
 
         Long videoId = videoService.upload(video, thumbnail, title, creatorName);
         return new ResponseEntity<>(videoId, HttpStatus.CREATED);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public void maxUploadSizeExceeded(MaxUploadSizeExceededException e) {
+        System.out.println(e);
     }
 }

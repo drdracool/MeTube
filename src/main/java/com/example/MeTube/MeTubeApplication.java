@@ -1,13 +1,8 @@
 package com.example.MeTube;
 
-import jdk.swing.interop.SwingInterOpUtils;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.Arrays;
 
 @SpringBootApplication
 public class MeTubeApplication {
