@@ -5,7 +5,7 @@ import { UserModel } from "../models/UserModel";
 import { useNavigate } from "react-router";
 
 export default function SignInPage() {
-    const [showMessage, setShowMessage] = useState(0);
+    const [showMessage, setShowMessage] = useState(false);
     const usernameRef = useRef();
     const passwordRef = useRef();
     let navigate = useNavigate();
@@ -15,8 +15,7 @@ export default function SignInPage() {
         
         const userInput = new UserModel(usernameRef.current.value, passwordRef.current.value);
         
-        const handleSearch = async() => {
-            
+        const handleLogin = async() => {
             try {
                 const response = await fetch("http://localhost:8080/login", {
                     method: "POST",
@@ -26,7 +25,7 @@ export default function SignInPage() {
                     body: JSON.stringify(userInput)
                 });
                 if (response.status == 404) {
-                    setShowMessage(2);
+                    setShowMessage(true);
                 } else {
                     const data = await response.json();
                     sessionStorage.setItem("username", data.username);
@@ -35,10 +34,10 @@ export default function SignInPage() {
                 }
                 
             } catch (error) {
-                console.log(error)
+                console.log(error);
             }
         }
-        handleSearch();
+        handleLogin();
     }
 
     return (
@@ -59,11 +58,11 @@ export default function SignInPage() {
                                     logIn();
                                 }}>
                                 <div className="inputGroup">
-                                    <input type="text" id="signUpUsernameInput" className="signInInput" placeholder=" " name="username" form="signInInputArea" ref={usernameRef}/>
+                                    <input type="text" id="signUpUsernameInput" className="signInInput" required maxLength="20" placeholder=" " name="username" form="signInInputArea" ref={usernameRef}/>
                                     <div id="signUpUsernameLabel" className="signInLabel">Username</div>
                                 </div>
                                 <div className="inputGroup">
-                                    <input type="password" id="signUpPasswordInput" className="signInInput" placeholder=" " name="password" form="signInInputArea" ref={passwordRef}/>
+                                    <input type="password" id="signUpPasswordInput" className="signInInput" required maxLength="20" placeholder=" " name="password" form="signInInputArea" ref={passwordRef}/>
                                     <div id="signUpPasswordLabel" className="signInLabel">Password</div>
                                 </div>
                                 {showMessage != 0 && (
@@ -74,7 +73,9 @@ export default function SignInPage() {
                             </form>
                             
                             <div id="signUpButtonArea">
-                                <button id="signUpButton" className="signInButton">Create account</button>
+                                <button id="signUpButton" className="signInButton" onClick={() => {
+                                    navigate("/signup");
+                                }}>Create account</button>
                                 <button id="signUpSubmit" className="signInButton" form="signInInputArea" type="submit">Submit</button>
                             </div>
                         </div>

@@ -56,63 +56,65 @@ export default function VideoPage() {
     }, [isPlaying]);
 
     return (
-        <div id="content">
+        <div id='bodyContent'>
             <Header />
-            <div id="videoContainer">
-                <video 
-                    src={sourceLink} 
-                    ref={videoRef}
-                    onDurationChange={onDurationChangeHandler}
-                    onEnded={onEnded}
-                    muted={isMute}
-                    // autoPlay={true}
-                ></video>
-                <div className="videoBottom">
-                    <div className="progressBarContainer">
-                        <div className="progressBar"></div>
-                    </div>
-                    <div className="videoControls" >
-                        <div className="leftControls">
-                            {isPlaying ? 
-                            <button className="pauseButton videoControlButton" onClick={() => {
-                                setIsPlaying(false);
-                            }}><FaRegCirclePause /></button> 
-                            : <button className="playButton videoControlButton" onClick={() => {
-                                setIsPlaying(true);
-                            } }><FaCirclePlay /></button> }
-                            
-                            <span className="volumnArea"></span>
-                            <div className="muteButton videoControlButton">
-                                {isMute ? <button className="muteIcon" onClick={() => {setIsMute(true)}}><IoVolumeMute /></button>
-                                : <button className="volumnIcon" onClick={() => {setIsMute(false)}}><IoVolumeMedium /></button>}
+            <div id="content">
+                <Header />
+                <div id="videoContainer">
+                    <video 
+                        src={sourceLink} 
+                        ref={videoRef}
+                        onDurationChange={onDurationChangeHandler}
+                        onEnded={onEnded}
+                        muted={isMute}
+                        // autoPlay={true}
+                    ></video>
+                    <div className="videoBottom">
+                        <div className="progressBarContainer">
+                            <div className="progressBar"></div>
+                        </div>
+                        <div className="videoControls" >
+                            <div className="leftControls">
+                                {isPlaying ? 
+                                <button className="pauseButton videoControlButton" onClick={() => {
+                                    setIsPlaying(false);
+                                }}><FaRegCirclePause /></button> 
+                                : <button className="playButton videoControlButton" onClick={() => {
+                                    setIsPlaying(true);
+                                } }><FaCirclePlay /></button> }
                                 
-                            </div>
-                            <div className="volumnPanel" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
-                                <div className="volumnSlider">
-                                    <div className="volumnSliderHandle"></div>
+                                <span className="volumnArea"></span>
+                                <div className="muteButton videoControlButton">
+                                    {isMute ? <button className="muteIcon" onClick={() => {setIsMute(true)}}><IoVolumeMute /></button>
+                                    : <button className="volumnIcon" onClick={() => {setIsMute(false)}}><IoVolumeMedium /></button>}
+                                    
+                                </div>
+                                <div className="volumnPanel" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
+                                    <div className="volumnSlider">
+                                        <div className="volumnSliderHandle"></div>
+                                    </div>
+                                </div>
+                                <div className="timeDisplay">
+                                    <div className="timeContents">
+                                        <span className="timeCurrent"></span>
+                                        <span className="timeSeparator">/</span>
+                                        <span className="timeDuration"></span>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="timeDisplay">
-                                <div className="timeContents">
-                                    <span className="timeCurrent"></span>
-                                    <span className="timeSeparator">/</span>
-                                    <span className="timeDuration"></span>
-                                </div>
+                            <div className="rightControlsRight">
+                                <button className="cinemaButton videoControlButton"><TbViewportWide /></button>
+                                <button className="fullScreenButton videoControlButton"><FaExpand /></button>
                             </div>
+                            
                         </div>
-                        <div className="rightControlsRight">
-                            <button className="cinemaButton videoControlButton"><TbViewportWide /></button>
-                            <button className="fullScreenButton videoControlButton"><FaExpand /></button>
-                        </div>
-                        
+                    
+
                     </div>
-                
-
                 </div>
-            </div>
 
-            
+                
+            </div>
         </div>
-        
     )
 }

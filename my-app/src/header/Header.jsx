@@ -5,17 +5,17 @@ import { IoIosSearch } from "react-icons/io";
 import { BsPersonCircle } from "react-icons/bs";
 import { RxCross1 } from "react-icons/rx";
 import { GiEgyptianProfile } from "react-icons/gi";
-import { FaPlus } from "react-icons/fa6";
+
 import './Header.css'
 import PopUp from "./PopUp";
+import LoggedinSection from "./LoggedinSection";
 
 export default function Header() {
     let navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
     const [username, setUsername] = useState("");
-    const [showPopUp, setShowPopUp] = useState(false);
-
+    
     useEffect(() => {
         const username = sessionStorage.getItem("username");
         if (username) {
@@ -23,9 +23,7 @@ export default function Header() {
         }
     }, [username])
 
-    function togglePopUp () {
-        setShowPopUp(!showPopUp);
-    }
+    
 
     function isLoggedIn() {
         const username = sessionStorage.getItem("username");
@@ -77,7 +75,8 @@ export default function Header() {
                                 if (e.key == "Enter") {handleSubmit(e);};
                             }}
                         />
-                        <button id="clearButton" onClick={clearFilters}><RxCross1 /></button>
+                        {input && <button id="clearButton" onClick={clearFilters}><RxCross1 /></button>}
+                        
                     </form>
                     
                 </div>
@@ -88,9 +87,8 @@ export default function Header() {
             </div>
             <div id="headEnd">
                 {username 
-                ? <LoggedinSection username={username} handleLogout={handleLogout} togglePopUp={togglePopUp} showPopUp={showPopUp}/>
+                ? <LoggedinSection username={username} handleLogout={handleLogout}/>
                 : <button id="signInButton" onClick={() => {
-                    console.log("clicked")
                     navigate("/signin")
                     }}><BsPersonCircle id="signInIcon"/> Sign in</button>}
                 
@@ -100,18 +98,3 @@ export default function Header() {
     )
 }
 
-const LoggedinSection = ({username, handleLogout, togglePopUp, showPopUp}) => {
-    return (
-         <div id="LoggedinSectionWrapper">
-            <button id="createButton"><FaPlus id="createIcon"/>Create</button>
-            <button id="profileButton" onClick={togglePopUp}><GiEgyptianProfile id="profileIcon"/></button>
-            {showPopUp && <PopUp username={username} handleLogout={handleLogout}/>}
-            
-            {/* <button id="LoggedinSectionButton" onClick={() => {
-                sessionStorage.clear();
-                handleLogout();
-            }}>log out</button> */}
-        </div>
-        
-    )
-}

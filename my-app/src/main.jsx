@@ -6,6 +6,8 @@ import VideoPage from './singleVideoPage/VideoPage.jsx'
 import SearchResultPage from './searchResultPage/SearchResultPage.jsx'
 import SignInPage from './signInPage/SignInPage.jsx'
 import { BrowserRouter, Routes, Route } from "react-router";
+import SignUpPage from './signInPage/SignUpPage.jsx'
+import UploadPage from './uploadPage/UploadPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -15,6 +17,8 @@ createRoot(document.getElementById('root')).render(
         <Route path='/videos/:videoId' element={<VideoPage />}/>
         <Route path='/results' element={<SearchResultPage />}/>
         <Route path='/signin' element={<SignInPage />}/>
+        <Route path='/signup' element={<SignUpPage />}/>
+        <Route path='/upload' element={<UploadPage />}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>

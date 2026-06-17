@@ -5,9 +5,14 @@ import com.example.MeTube.model.Video;
 import com.example.MeTube.model.VideoInfo;
 import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.repository.VideoRepository;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.sql.Blob;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.*;
 
 @Service
@@ -50,6 +55,28 @@ public class VideoService {
 
         List<VideoEntity> list = result.stream().toList();
         return mapVideoEntitiesToVideoInfos(list);
+    }
+
+    public Long upload(MultipartFile video, MultipartFile thumbnail, String title, String creatorName) {
+        try {
+            byte[] videoBytes = video.getBytes();
+            Blob videoBlob = Hibernate.getLobHelper().createBlob(videoBytes);
+            Long creatorId = userRepository.findByUsername(creatorName).getId();
+            Timestamp uploadedTime = Timestamp.from(Instant.now());
+            byte[] thumbnailBytes = thumbnail.getBytes();
+            Blob thumbnailBlob = Hibernate.getLobHelper().createBlob(thumbnailBytes);
+            VideoEntity newVideo = new VideoEntity();
+            newVideo.setTitle(title);
+            newVideo.setCreatorId(creatorId);
+            newVideo.setUploadedTime(uploadedTime);
+            newVideo.setThumbnail(thumbnailBlob);
+            newVideo.setVideoContent(videoBlob);
+            VideoEntity savedVideo = videoRepository.save(newVideo);
+            return savedVideo.getId();
+        } catch (IOException e) {
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+        return 0L;
     }
 
     public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {

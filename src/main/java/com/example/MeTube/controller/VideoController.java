@@ -2,7 +2,10 @@ package com.example.MeTube.controller;
 
 import com.example.MeTube.model.Video;
 import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.service.VideoService;
+import org.apache.coyote.Response;
+import org.hibernate.Hibernate;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.InputStreamResource;
@@ -14,15 +17,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import java.io.*;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
@@ -31,9 +35,12 @@ import static org.springframework.http.HttpHeaders.*;
 @RestController
 public class VideoController {
     private final VideoService videoService;
+    private final UserRepository userRepository;
 
-    public VideoController (VideoService videoService) {
+    public VideoController (VideoService videoService,
+                            UserRepository userRepository) {
         this.videoService = videoService;
+        this.userRepository = userRepository;
     }
 
     @CrossOrigin(origins = "*")
@@ -87,6 +94,15 @@ public class VideoController {
         return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywords);
     }
 
+    @CrossOrigin(origins = "*")
+    @PostMapping("/upload")
+    public ResponseEntity<?> videoUpload(@RequestParam("video")MultipartFile video,
+                                         @RequestParam("thumbnail")MultipartFile thumbnail,
+                                         @RequestParam("title") String title,
+                                         @RequestParam("creatorName") String creatorName) {
+        System.out.println("Received get request /upload: " + title);
 
-
+        Long videoId = videoService.upload(video, thumbnail, title, creatorName);
+        return new ResponseEntity<>(videoId, HttpStatus.CREATED);
+    }
 }

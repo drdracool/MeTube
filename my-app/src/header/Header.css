@@ -83,10 +83,16 @@
     border: none;
     background-color: transparent;
     font-size: 22px;
+    padding: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--orange-red);
+}
+
+#clearButton:hover {
+    background-color: var(--hover-background);
+    border-radius: 50px;
 }
 
 #searchInput {
@@ -141,6 +147,14 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+#signInButton:hover {
+    background-color: var(--hover-background);
+}
+
+#signInButton:active {
+    background-color: transparent;
 }
 
 #signInIcon {
