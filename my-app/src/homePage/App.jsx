@@ -13,8 +13,6 @@ function App() {
   }, [])
 
   function handleGetAllVideoInfo() {
-    console.log("getting data");
-    
     getAllVideoInfo()
       .then(result => {
         setVideoInfos(result);
@@ -24,7 +22,7 @@ function App() {
 
   return (
     <div id='bodyContent'>
-      <Header />
+      <Header setShowModal={() => {return;}}/>
       <div id='content'>
         <div id="cardsSection">
           {videoInfos?.map((videoInfo) => {

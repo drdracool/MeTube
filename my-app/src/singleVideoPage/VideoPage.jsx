@@ -57,9 +57,8 @@ export default function VideoPage() {
 
     return (
         <div id='bodyContent'>
-            <Header />
+            <Header setShowModal={() => {return;}} />
             <div id="content">
-                <Header />
                 <div id="videoContainer">
                     <video 
                         src={sourceLink} 

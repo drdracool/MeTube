@@ -25,9 +25,8 @@ export default function SearchResultPage(){
 
     return (
         <div id='bodyContent'>
-              <Header />
+              <Header setShowModal={() => {return;}}/>
             <div id='content'>
-                <Header />
                 <div id="resultList">
                     {videoInfos?.map((videoInfo) => {
                         return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />

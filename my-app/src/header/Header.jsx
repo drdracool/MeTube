@@ -10,7 +10,7 @@ import './Header.css'
 import PopUp from "./PopUp";
 import LoggedinSection from "./LoggedinSection";
 
-export default function Header() {
+export default function Header({setShowModal}) {
     let navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
@@ -87,7 +87,7 @@ export default function Header() {
             </div>
             <div id="headEnd">
                 {username 
-                ? <LoggedinSection username={username} handleLogout={handleLogout}/>
+                ? <LoggedinSection username={username} handleLogout={handleLogout} setShowModal={setShowModal}/>
                 : <button id="signInButton" onClick={() => {
                     navigate("/signin")
                     }}><BsPersonCircle id="signInIcon"/> Sign in</button>}
