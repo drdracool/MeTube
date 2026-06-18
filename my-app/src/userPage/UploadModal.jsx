@@ -5,13 +5,24 @@ import { RxCross1 } from "react-icons/rx";
 import { FiUpload } from "react-icons/fi";
 import { AiOutlinePicture } from "react-icons/ai";
 
-export default function UploadModal({setShowModal}) {
+export default function UploadModal({setShowModal, reset}) {
     const [title, setTitle] = useState("");
     const [video, setVideo] = useState("");
     const [image, setImage] = useState("");
 
     const imgRef = useRef();
     const videoRef = useRef();
+
+    const submit = async(data) =>  {
+        const response = await fetch("http://localhost:8080/upload", {
+            method: "POST",
+            body: data,
+        });
+        if (response.status == 201) {
+            reset();
+        }
+    }
+        
 
     function handleForm(e) {
         e.preventDefault();
@@ -25,16 +36,11 @@ export default function UploadModal({setShowModal}) {
         data.append("thumbnail", image)
 
         console.log("uploading");
-        
-        fetch("http://localhost:8080/upload", {
-            method: "POST",
-            body: data,
-        });
+        setShowModal(false);
+        submit(data);  
     }
 
     function handleVideoChange(event) {
-        
-        
         if (event.target.files && event.target.files[0]) {
             setVideo(event.target.files[0]);
             var reader = new FileReader();
@@ -48,9 +54,6 @@ export default function UploadModal({setShowModal}) {
     }
 
     function handleImageChange(e) {
-        console.log("upload image");
-        
-        console.log(event.target.files[0]);
         if (e.target.files && e.target.files[0]) {
             setImage(e.target.files[0]);
             imgRef.current.src = URL.createObjectURL(e.target.files[0]);
@@ -101,6 +104,7 @@ export default function UploadModal({setShowModal}) {
                     id="titleUploadInput"
                     placeholder="Add a title that describes your video"
                     maxLength={100}
+                    required
                     />
                 </div>
                 

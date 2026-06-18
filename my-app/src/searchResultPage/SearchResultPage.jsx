@@ -32,7 +32,6 @@ export default function SearchResultPage(){
                         return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
                     })}
                 </div>
-                
             </div>
         </div>
     )
