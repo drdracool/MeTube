@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { getAllVideoInfo } from '../api'
 import MainPageVideoCard from './MainPageVideoCard'
 import Header from '../header/Header'
 
@@ -9,16 +8,25 @@ function App() {
   const [videoInfos, setVideoInfos] = useState();
 
   useEffect(() => {
+    const handleGetAllVideoInfo = async() => { {
+    try {
+        const response = await fetch("http://localhost:8080/getAllVideoInfo", {
+            method:"GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+        });
+        if (!response.ok) {
+            throw new Error("Response status: " + response.status);
+        }
+        const data = await response.json();
+        setVideoInfos(data);
+    } catch (error) {
+        console.log(error);
+    }
+    }}
     handleGetAllVideoInfo();
-  }, [])
-
-  function handleGetAllVideoInfo() {
-    getAllVideoInfo()
-      .then(result => {
-        setVideoInfos(result);
-      })
-  }
-
+  }, []);
 
   return (
     <div id='bodyContent'>
