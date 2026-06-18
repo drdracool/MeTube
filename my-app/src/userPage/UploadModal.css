@@ -11,7 +11,7 @@
   left: calc(50% - 300px);
 
   background-color: var(--green);
-  opacity: 0.9;
+  opacity: 0.97;
   color: var(--grey-yellow);
 }
 
@@ -75,6 +75,11 @@
 
 .uploadIcon {
   font-size: 30px;
+}
+
+#imgPreview {
+  width: 200px;
+  height: auto;
 }
 
 #titleUploadInput {

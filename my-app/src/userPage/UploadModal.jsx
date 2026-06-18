@@ -1,5 +1,5 @@
 import Header from "../header/Header"
-import { useState } from "react"
+import { useState, useRef } from "react"
 import "./UploadModal.css"
 import { RxCross1 } from "react-icons/rx";
 import { FiUpload } from "react-icons/fi";
@@ -9,6 +9,8 @@ export default function UploadModal({setShowModal}) {
     const [title, setTitle] = useState("");
     const [video, setVideo] = useState("");
     const [image, setImage] = useState("");
+
+    const imgRef = useRef();
 
     function handleForm(e) {
         e.preventDefault();
@@ -21,6 +23,8 @@ export default function UploadModal({setShowModal}) {
         data.append("creatorName", username);
         data.append("thumbnail", image)
 
+        console.log("uploading");
+        
         fetch("http://localhost:8080/upload", {
             method: "POST",
             body: data,
@@ -32,7 +36,14 @@ export default function UploadModal({setShowModal}) {
     }
 
     function handleImageChange(e) {
-        if (e.target.files && e.target.files[0]) setImage(e.target.files[0]);
+        if (e.target.files && e.target.files[0]) {
+            setImage(e.target.files[0]);
+            imgRef.current.src = URL.createObjectURL(e.target.files[0]);
+            imgRef.current.onload = function() {
+                URL.revokeObjectURL(imgRef.current.src); 
+            }
+        } 
+
     }
 
     return (
@@ -56,10 +67,12 @@ export default function UploadModal({setShowModal}) {
                 <div className="uploadGroup">
                     <div className="uploadTitle">Thumbnail</div>
                     <label className="customUpload">
+                        {!image && <AiOutlinePicture className="uploadIcon"/>}
+                        {!image && <div>Upload Image</div>}
                         <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput"/>
-                        <AiOutlinePicture className="uploadIcon"/>
-                        <div>Upload Image</div>
+                        <img id="imgPreview" ref={imgRef}/>
                     </label>
+
                 </div>
                 
                 <div className="uploadGroup">
@@ -72,11 +85,12 @@ export default function UploadModal({setShowModal}) {
                     onKeyUp={(e) => setTitle(e.target.value)}
                     id="titleUploadInput"
                     placeholder="Add a title that describes your video"
+                    maxLength={100}
                     />
                 </div>
                 
                 <div id="modalSubmitButtonContainer">
-                    <button type="submit" Click={(e) => handleForm(e)} id="modalSubmitButton">
+                    <button type="submit" onClick={(e) => handleForm(e)} id="modalSubmitButton">
                     Submit
                     </button>
                 </div>
