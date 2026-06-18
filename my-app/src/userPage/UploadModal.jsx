@@ -11,6 +11,7 @@ export default function UploadModal({setShowModal}) {
     const [image, setImage] = useState("");
 
     const imgRef = useRef();
+    const videoRef = useRef();
 
     function handleForm(e) {
         e.preventDefault();
@@ -31,11 +32,25 @@ export default function UploadModal({setShowModal}) {
         });
     }
 
-    function handleVideoChange(e) {
-        if (e.target.files && e.target.files[0]) setVideo(e.target.files[0]);
+    function handleVideoChange(event) {
+        
+        
+        if (event.target.files && event.target.files[0]) {
+            setVideo(event.target.files[0]);
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                videoRef.current.src = e.target.result;
+                videoRef.current.load();
+            }.bind(this);
+
+            reader.readAsDataURL(event.target.files[0]);
+        } 
     }
 
     function handleImageChange(e) {
+        console.log("upload image");
+        
+        console.log(event.target.files[0]);
         if (e.target.files && e.target.files[0]) {
             setImage(e.target.files[0]);
             imgRef.current.src = URL.createObjectURL(e.target.files[0]);
@@ -43,7 +58,6 @@ export default function UploadModal({setShowModal}) {
                 URL.revokeObjectURL(imgRef.current.src); 
             }
         } 
-
     }
 
     return (
@@ -59,8 +73,9 @@ export default function UploadModal({setShowModal}) {
                     <div className="uploadTitle">Video</div>
                     <label className="customUpload">
                         <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput"/>
-                        <FiUpload className="uploadIcon"/>
-                        <div>Upload Video</div>
+                        {!video && <FiUpload className="uploadIcon"/>}
+                        {!video && <div>Upload Video</div>}
+                        {video && <video controls id="videoPreview" ref={videoRef}></video>}
                     </label>
                 </div>
                 

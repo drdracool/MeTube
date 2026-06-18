@@ -77,8 +77,13 @@
   font-size: 30px;
 }
 
+#videoPreview {
+  width: 350px;
+  height: auto;
+}
+
 #imgPreview {
-  width: 200px;
+  width: 300px;
   height: auto;
 }
 
