@@ -6,7 +6,7 @@
   border-radius: 12px;
   position: absolute;
   width: 600px;
-  height: 400px;
+  height: auto;
   top: 200px;
   left: calc(50% - 300px);
 
@@ -28,14 +28,87 @@
   background-color: transparent;
   color: var(--grey-yellow);
   font-size: 30px;
-  padding-top: 13px;
-  padding-right: 13px;
+  padding-top: 20px;
+  padding-right: 20px;
 }
 
 #uploadForm {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: center;
+  width: 100%;
   gap: 20px;
+  padding: 20px;
+  padding-bottom: 0;
 }
 
+.uploadGroup {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.uploadTitle {
+  align-self: self-start;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.uploadInput {
+  display: none;
+}
+
+.customUpload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: transparent;
+  border: 1px dashed var(--grey-yellow-transparent);
+  width: 100%;
+  padding: 20px 0;
+}
+
+.uploadIcon {
+  font-size: 30px;
+}
+
+#titleUploadInput {
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1px solid var(--grey-yellow-transparent);
+  width: 100%;
+  color: var(--grey-yellow);
+  padding: 15px;
+  font-size: 18px;
+}
+
+#titleUploadInput::placeholder {
+  color: var(--grey-yellow-transparent);
+}
+
+#titleUploadInput:focus {
+  outline: 1px solid var(--grey-yellow);
+}
+
+#modalSubmitButtonContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: end;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+#modalSubmitButton {
+  background-color: var(--grey-yellow-transparent);
+  color: var(--green);
+  font-size: 20px;
+  padding: 10px 15px;
+}

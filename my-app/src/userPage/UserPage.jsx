@@ -6,6 +6,18 @@ import { useLocation } from "react-router";
 export default function UserPage() {
     const {state} = useLocation();
     const [showModal, setShowModal] = useState(state.showModalValue);
+    const [videoInfos, setVideoInfos] = useState();
+    
+    useEffect(() => {
+        handleGetAllVideoInfo();
+    }, [])
+
+    function handleGetAllVideoInfo() {
+    getAllVideoInfo()
+        .then(result => {
+        setVideoInfos(result);
+        })
+    }
     
     return (
         <div id='bodyContent'>

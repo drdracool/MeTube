@@ -66,12 +66,10 @@
     border: 1px solid  var(--light-yellow-darker);
     caret-color: var(--light-yellow-darker);
     color: var(--light-yellow-darker);
-    font-family: "Georgia", serif;
 }
 
 .signInInput::placeholder {
     color: var(--light-yellow-darker);
-    font-family: "Georgia", serif;
 }
 
 .signInInput:focus {

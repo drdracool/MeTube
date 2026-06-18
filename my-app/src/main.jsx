@@ -18,7 +18,7 @@ createRoot(document.getElementById('root')).render(
         <Route path='/results' element={<SearchResultPage />}/>
         <Route path='/signin' element={<SignInPage />}/>
         <Route path='/signup' element={<SignUpPage />}/>
-        <Route path='/userPage' element={<UserPage />}/>
+        <Route path='/userPage/:username' element={<UserPage />}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>

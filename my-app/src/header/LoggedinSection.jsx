@@ -18,7 +18,7 @@ export default function LoggedinSection ({username, handleLogout, setShowModal})
          <div id="LoggedinSectionWrapper">
             <button id="createButton" onClick={() => {
                 if (window.location.pathname != "/userPage") {
-                    navigate("/userPage", { state: { showModalValue: true } });
+                    navigate(`/userPage/${username}`, { state: { showModalValue: true } });
                 } 
                 setShowModal(true);
             }}><FaPlus id="createIcon"/>Create</button>

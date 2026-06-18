@@ -2,6 +2,8 @@ import Header from "../header/Header"
 import { useState } from "react"
 import "./UploadModal.css"
 import { RxCross1 } from "react-icons/rx";
+import { FiUpload } from "react-icons/fi";
+import { AiOutlinePicture } from "react-icons/ai";
 
 export default function UploadModal({setShowModal}) {
     const [title, setTitle] = useState("");
@@ -42,25 +44,43 @@ export default function UploadModal({setShowModal}) {
             </div>
             
             <form id="uploadForm">
-                <label htmlFor="videoUploadInput" id="videoUploadLabel">Video</label>
-                <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput"/>
-                <label htmlFor="imageUploadInput" id="imageUploadLabel">Thumbnail</label>
-                <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput"/>
-                <label htmlFor="titleUploadInput" id="titleUploadLabel">Title
-                </label>
-                <input
-                type="text"
-                name="title"
-                placeholder="title"
-                onKeyUp={(e) => setTitle(e.target.value)}
-                id="titleUploadInput"
-                />
+                <div className="uploadGroup">
+                    <div className="uploadTitle">Video</div>
+                    <label className="customUpload">
+                        <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput"/>
+                        <FiUpload className="uploadIcon"/>
+                        <div>Upload Video</div>
+                    </label>
+                </div>
                 
+                <div className="uploadGroup">
+                    <div className="uploadTitle">Thumbnail</div>
+                    <label className="customUpload">
+                        <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput"/>
+                        <AiOutlinePicture className="uploadIcon"/>
+                        <div>Upload Image</div>
+                    </label>
+                </div>
                 
+                <div className="uploadGroup">
+                    <label htmlFor="titleUploadInput" className="uploadTitle">Title
+                    </label>
+                    <input
+                    type="text"
+                    name="title"
+                    placeholder="title"
+                    onKeyUp={(e) => setTitle(e.target.value)}
+                    id="titleUploadInput"
+                    placeholder="Add a title that describes your video"
+                    />
+                </div>
                 
-                <button type="submit" onClick={(e) => handleForm(e)}>
-                Submit
-                </button>
+                <div id="modalSubmitButtonContainer">
+                    <button type="submit" Click={(e) => handleForm(e)} id="modalSubmitButton">
+                    Submit
+                    </button>
+                </div>
+                
             </form>
         </div>
     )
