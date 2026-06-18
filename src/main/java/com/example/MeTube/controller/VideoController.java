@@ -99,8 +99,10 @@ public class VideoController {
         return new ResponseEntity<>(videoId, HttpStatus.CREATED);
     }
 
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public void maxUploadSizeExceeded(MaxUploadSizeExceededException e) {
-        System.out.println(e);
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getUserVideos")
+    public List<VideoInfo> getUserVideos(@RequestBody String username) {
+        System.out.println("Received get request /getUserVideos " + username);
+        return videoService.findByCreatorIdOrderByUploadedTimeDesc(username);
     }
 }

@@ -79,6 +79,11 @@ public class VideoService {
         return 0L;
     }
 
+    public List<VideoInfo> findByCreatorIdOrderByUploadedTimeDesc(String creatorName) {
+        Long creatorId = userRepository.findByUsername(creatorName).getId();
+        return mapVideoEntitiesToVideoInfos(videoRepository.findByCreatorIdOrderByUploadedTimeDesc(creatorId));
+    }
+
     public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
         list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));

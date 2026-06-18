@@ -1,6 +1,7 @@
 package com.example.MeTube.repository;
 
 import com.example.MeTube.entity.VideoEntity;
+import com.example.MeTube.model.Video;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -17,5 +18,5 @@ public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
 
     Set<VideoEntity> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword);
 
-
+    List<VideoEntity> findByCreatorIdOrderByUploadedTimeDesc(Long creatorId);
 }
