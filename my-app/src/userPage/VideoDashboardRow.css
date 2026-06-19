@@ -3,8 +3,9 @@
     grid-template-columns: 1fr 0.5fr 0.5fr;
     width: 100%;
     text-align: start;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--green-transparent);
     padding: 20px 0;
+     align-items: center;
 }
 
 .tableRow:hover {

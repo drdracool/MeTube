@@ -45,7 +45,7 @@ export default function UserPage() {
         <div id='bodyContent'>
             <Header setShowModal={setShowModal}/>
             <div id="userPageTable">
-                <h1 id="userPageTitle">Channel content</h1>
+                <h2 id="userPageTitle">Channel content</h2>
                 <div id="contentDashboard">
                     <div id="tableHeader">
                         <div>Video</div>

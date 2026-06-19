@@ -16,7 +16,7 @@ export default function VideoDashboardRow({videoInfo}) {
                 </div>
             </div>
             <div className="tableUploadedTime">
-                {videoInfo.uploadedTime}
+                {formatDate(videoInfo.uploadedTime)}
             </div>
             <div className="tableViews">
                 {videoInfo.views}
@@ -31,4 +31,10 @@ function limitTitleLength (title) {
     } else {
         return title;
     }
+}
+
+function formatDate(date) {
+    const uploadedDate = new Date(Date.parse(date));
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return uploadedDate.getDate() + " " + monthNames[uploadedDate.getMonth()] + " " + uploadedDate.getFullYear();
 }
