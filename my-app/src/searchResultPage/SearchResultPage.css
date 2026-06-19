@@ -60,7 +60,10 @@
     display: flex;
     flex-direction: column;
     align-items: start;
-    justify-content: center;
+    justify-content: start;
+    min-height: 100vh;
+    width: stretch;
+    padding: 30px 80px;
 }
 
 .sarchPageVideo {

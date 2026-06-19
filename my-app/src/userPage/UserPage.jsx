@@ -51,24 +51,23 @@ export default function UserPage() {
     return (
         <div id='bodyContent'>
             <Header setShowModal={setShowModal}/>
-            <div id="userPageTable">
-                <h2 id="userPageTitle">Channel content</h2>
-                <div id="contentDashboard">
-                    <div id="tableHeader">
-                        <div id="videoHeader">Video</div>
-                        <div>Date</div>
-                        <div>Views</div>
-                    </div>
-                    <div id="userPageResultList" key={seed}>
-                        {videoInfos?.map((videoInfo) => {
-                            return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} />
-                        })}
+            <div id='content'>
+                <div id="userPageTable">
+                    <h2 id="userPageTitle">Channel content</h2>
+                    <div id="contentDashboard">
+                        <div id="tableHeader">
+                            <div id="videoHeader">Video</div>
+                            <div>Date</div>
+                            <div>Views</div>
+                        </div>
+                        <div id="userPageResultList" key={seed}>
+                            {videoInfos?.map((videoInfo) => {
+                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} />
+                            })}
+                        </div>
                     </div>
                 </div>
-                
-            </div>
-                
-            
+             </div>
                 {showModal && <UploadModal setShowModal={setShowModal} reset={reset}/>}
         </div>
     )

@@ -2,6 +2,12 @@
     box-sizing: border-box;
     width: 100%;
     padding: 50px;
+
+    align-items: start;
+    justify-content: start;
+    min-height: 100vh;
+    width: stretch;
+    padding: 0px 80px;
 }
 
 #contentDashboard {
