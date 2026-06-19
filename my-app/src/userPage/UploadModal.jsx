@@ -49,6 +49,11 @@ export default function UploadModal({setShowModal, reset}) {
             }.bind(this);
 
             reader.readAsDataURL(event.target.files[0]);
+            const originalName = event.target.files[0].name;
+            const name = originalName.substring(0, originalName.length - 4);
+            console.log(name);
+            
+            setTitle(name);
         } 
     }
 
@@ -102,6 +107,7 @@ export default function UploadModal({setShowModal, reset}) {
                     onKeyUp={(e) => setTitle(e.target.value)}
                     id="titleUploadInput"
                     placeholder="Add a title that describes your video"
+                    value={title}
                     maxLength={100}
                     required
                     />

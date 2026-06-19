@@ -4,7 +4,7 @@
   align-items: center;
   box-shadow: rgba(0, 0, 0, 0.14) 0px 24px 38px 3px;
   border-radius: 12px;
-  position: absolute;
+  position: fixed;
   width: 600px;
   height: auto;
   top: 200px;
