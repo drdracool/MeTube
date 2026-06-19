@@ -71,6 +71,7 @@ public class VideoService {
             newVideo.setUploadedTime(uploadedTime);
             newVideo.setThumbnail(thumbnailBlob);
             newVideo.setVideoContent(videoBlob);
+            newVideo.setViews(0);
             VideoEntity savedVideo = videoRepository.save(newVideo);
             return savedVideo.getId();
         } catch (IOException e) {

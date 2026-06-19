@@ -23,7 +23,6 @@ export default function UploadModal({setShowModal, reset}) {
         }
     }
         
-
     function handleForm(e) {
         e.preventDefault();
 

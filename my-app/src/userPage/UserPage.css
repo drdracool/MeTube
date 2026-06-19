@@ -1,5 +1,30 @@
+#userPageTable {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 50px;
+}
+
 #userPageTitle {
     margin-top: 80px;
-    align-self: flex-start;
-    padding: 0px 100px;
+    text-align: left;
+}
+
+#userPageResultList {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+#contentDashboard {
+    padding: 0px 20px;
+}
+
+#tableHeader {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 0.5fr;
+    text-align: start;
+    height: 50px;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }

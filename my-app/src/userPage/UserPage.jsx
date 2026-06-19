@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import Header from "../header/Header"
 import UploadModal from "./UploadModal"
 import { useLocation } from "react-router";
-import SearchResultVideoCard from "../searchResultPage/SearchResultVideoCard";
+import VideoDashboardRow from "./VideoDashboardRow";
 import "./UserPage.css";
 
 export default function UserPage() {
@@ -44,16 +44,25 @@ export default function UserPage() {
     return (
         <div id='bodyContent'>
             <Header setShowModal={setShowModal}/>
-            <div id='content'>
-                <h2 id="userPageTitle">Channel content</h2>
-                <div id="resultList" key={seed}>
-                    {videoInfos?.map((videoInfo) => {
-                        return <SearchResultVideoCard key={videoInfo.id} videoInfo={videoInfo} />
-                    })}
+            <div id="userPageTable">
+                <h1 id="userPageTitle">Channel content</h1>
+                <div id="contentDashboard">
+                    <div id="tableHeader">
+                        <div>Video</div>
+                        <div>Date</div>
+                        <div>Views</div>
+                    </div>
+                    <div id="userPageResultList" key={seed}>
+                        {videoInfos?.map((videoInfo) => {
+                            return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} />
+                        })}
+                    </div>
                 </div>
+                
+            </div>
+                
             
                 {showModal && <UploadModal setShowModal={setShowModal} reset={reset}/>}
-            </div>
         </div>
     )
     

@@ -1,0 +1,28 @@
+.tableRow {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 0.5fr;
+    width: 100%;
+    text-align: start;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+}
+
+.tableRow:hover {
+    background-color: var(--hover-background);
+}
+
+.tableThumbnailContainer {
+    width: 150px;
+    border-radius: 12px;
+}
+
+.tableThumbnail {
+    width: 100px;
+    border-radius: 12px;
+}
+
+.videoCell {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}

@@ -4,25 +4,27 @@ import { GiEgyptianProfile } from "react-icons/gi";
 import { useNavigate, useSearchParams } from 'react-router';
 import { useState, useEffect } from 'react';
 
-export default function SearchResultVideoCard(videoInfo) {
+export default function SearchResultVideoCard({videoInfo}) {
     let navigate = useNavigate();
     
-    const uploadedTimeDisplay = calculateUploadedTime(videoInfo.videoInfo.uploadedTime);
+    const uploadedTimeDisplay = calculateUploadedTime(videoInfo.uploadedTime);
+    const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
+
 
     return (
-        <div className="videoCard" onClick={() => navigate(`/videos/${videoInfo.videoInfo.id}`)}>
+        <div className="videoCard" onClick={() => navigate(`/videos/${videoInfo.id}`)}>
             <div className="thumbnail">
-
+                <img src={imgLink} className="sarchPageVideo"/>
             </div>
             <div className="videoInfo">
-                <div className="videoInfoTitle">{videoInfo.videoInfo.title}</div>
+                <div className="videoInfoTitle">{videoInfo.title}</div>
                 <div className='videoInfoViewsAndTime'>
-                    <span className="videoInfoViews">{videoInfo.videoInfo.views} Views</span>
+                    <span className="videoInfoViews">{videoInfo.views} Views</span>
                     <span className="videoInfoUploadedTime">{uploadedTimeDisplay}</span>
                 </div>
                 <div className='videoInfoCreator'>
                     <GiEgyptianProfile className='profileLogo'/>
-                    <span className="videoInfoCreatorId">{videoInfo.videoInfo.creatorName}</span>
+                    <span className="videoInfoCreatorId">{videoInfo.creatorName}</span>
                 </div>
                 
                 
