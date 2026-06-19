@@ -1,7 +1,6 @@
 import "./VideoDashboardRow.css"
 
 export default function VideoDashboardRow({videoInfo}) {
-    console.log(videoInfo);
     
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
 
@@ -26,8 +25,8 @@ export default function VideoDashboardRow({videoInfo}) {
 }
 
 function limitTitleLength (title) {
-    if (title.length > 39) {
-        return title.substring(0, 36) + "...";
+    if (title.length > 34) {
+        return title.substring(0, 31) + "...";
     } else {
         return title;
     }
