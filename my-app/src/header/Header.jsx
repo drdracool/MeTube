@@ -1,5 +1,5 @@
 import { PiYoutubeLogoBold } from "react-icons/pi";
-import { useNavigate, useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams, useLocation } from 'react-router';
 import { useEffect, useState } from "react";
 import { IoIosSearch } from "react-icons/io";
 import { BsPersonCircle } from "react-icons/bs";
@@ -12,6 +12,7 @@ import LoggedinSection from "./LoggedinSection";
 
 export default function Header({setShowModal}) {
     let navigate = useNavigate();
+    const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
     const [username, setUsername] = useState("");
@@ -22,8 +23,6 @@ export default function Header({setShowModal}) {
             setUsername(username);
         }
     }, [username])
-
-    
 
     function isLoggedIn() {
         const username = sessionStorage.getItem("username");
@@ -53,7 +52,12 @@ export default function Header({setShowModal}) {
     }
 
     const handleLogout = () => {
+        console.log("Signing out");
+        
         setUsername("");
+        if (location.pathname.substring(0, 9) == "/userPage") {
+            navigate("/signin");
+        }
     }
 
     return (
