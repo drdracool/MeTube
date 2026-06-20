@@ -17,7 +17,11 @@ public class VideoEntity {
 
     private Long creatorId;
 
+    private Integer views;
+
     private Timestamp uploadedTime;
+
+    private Blob thumbnail;
 
     private Blob videoContent;
 
@@ -60,5 +64,21 @@ public class VideoEntity {
 
     public void setVideoContent(Blob videoContent) {
         this.videoContent = videoContent;
+    }
+
+    public Integer getViews() {
+        return views;
+    }
+
+    public void setViews(Integer views) {
+        this.views = views;
+    }
+
+    public Blob getThumbnail() {
+        return thumbnail;
+    }
+
+    public void setThumbnail(Blob thumbnail) {
+        this.thumbnail = thumbnail;
     }
 }

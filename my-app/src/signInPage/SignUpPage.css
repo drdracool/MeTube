@@ -1,0 +1,21 @@
+#signUpModal {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background-color: var(--gold-brown-grayer);
+    border-radius: 28px;
+    padding: 50px;
+    width:800px;
+    height: 380px;
+    color: var(--light-yellow)
+}
+
+#signUpMessageContainer {
+    position: absolute;
+    width: 331px;
+    top: 220px;
+}
+
+a {
+    color: var(--green-bright);
+}

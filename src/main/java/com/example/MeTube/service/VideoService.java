@@ -2,19 +2,27 @@ package com.example.MeTube.service;
 
 import com.example.MeTube.entity.VideoEntity;
 import com.example.MeTube.model.Video;
+import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.repository.VideoRepository;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.sql.Blob;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.*;
 
 @Service
 public class VideoService {
     private final VideoRepository videoRepository;
+    private final UserRepository userRepository;
 
-    public VideoService(VideoRepository videoRepository) {
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository){
         this.videoRepository = videoRepository;
+        this.userRepository = userRepository;
     }
 
     public List<Video> getAllVideos() {
@@ -23,8 +31,75 @@ public class VideoService {
     }
 
     public Blob getOneVideo(long id) {
-        Video video =  mapVideoEntityToVideo(videoRepository.findVideoById(id));
-        return video.videoContent();
+        return videoRepository.findVideoById(id).getVideoContent();
+    }
+
+    public Blob getOneVideoThumbnail(long id) {return videoRepository.findVideoById(id).getThumbnail();}
+
+    public List<VideoInfo> getAllVideoInfo() {
+        List<VideoEntity> list = videoRepository.findAll();
+        List<VideoInfo> result = mapVideoEntitiesToVideoInfos(list);
+        result.sort(Comparator.comparing(VideoInfo::uploadedTime).reversed());
+        return result;
+    }
+
+    public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keywords) {
+        String[] keywordList = keywords.split(" ");
+        Set<VideoEntity> result = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywordList[0]);
+        if (keywordList.length > 1) {
+            for (var keyword : keywordList) {
+                Set<VideoEntity> set = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keyword);
+                result.retainAll(set);
+            }
+        }
+
+        List<VideoEntity> list = result.stream().toList();
+        return mapVideoEntitiesToVideoInfos(list);
+    }
+
+    public Long upload(MultipartFile video, MultipartFile thumbnail, String title, String creatorName) {
+        try {
+            byte[] videoBytes = video.getBytes();
+            Blob videoBlob = Hibernate.getLobHelper().createBlob(videoBytes);
+            Long creatorId = userRepository.findByUsername(creatorName).getId();
+            Timestamp uploadedTime = Timestamp.from(Instant.now());
+            byte[] thumbnailBytes = thumbnail.getBytes();
+            Blob thumbnailBlob = Hibernate.getLobHelper().createBlob(thumbnailBytes);
+            VideoEntity newVideo = new VideoEntity();
+            newVideo.setTitle(title);
+            newVideo.setCreatorId(creatorId);
+            newVideo.setUploadedTime(uploadedTime);
+            newVideo.setThumbnail(thumbnailBlob);
+            newVideo.setVideoContent(videoBlob);
+            newVideo.setViews(0);
+            VideoEntity savedVideo = videoRepository.save(newVideo);
+            return savedVideo.getId();
+        } catch (IOException e) {
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+        return 0L;
+    }
+
+    public List<VideoInfo> findByCreatorIdOrderByUploadedTimeDesc(String creatorName) {
+        Long creatorId = userRepository.findByUsername(creatorName).getId();
+        return mapVideoEntitiesToVideoInfos(videoRepository.findByCreatorIdOrderByUploadedTimeDesc(creatorId));
+    }
+
+    public void updateVideo(Long id, Optional<MultipartFile> thumbnail, Optional<String> title) throws IOException {
+        VideoEntity video = videoRepository.findVideoById(id);
+        if (thumbnail.isPresent()) {
+            byte[] thumbnailBytes = thumbnail.get().getBytes();
+            Blob thumbnailBlob = Hibernate.getLobHelper().createBlob(thumbnailBytes);
+            video.setThumbnail(thumbnailBlob);
+        }
+        title.ifPresent(video::setTitle);
+        videoRepository.save(video);
+    }
+
+    public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
+        List<VideoInfo> result = new ArrayList<>();
+        list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));
+        return result;
     }
 
     private List<Video> mapVideoEntitiesToVideos(List<VideoEntity> videoEntities) {
@@ -34,6 +109,8 @@ public class VideoService {
     }
 
     private Video mapVideoEntityToVideo(VideoEntity videoEntity) {
-        return new Video(videoEntity.getId(), videoEntity.getTitle(), videoEntity.getCreatorId(), videoEntity.getUploadedTime(), videoEntity.getVideoContent());
+        return new Video(videoEntity.getId(), videoEntity.getTitle(), videoEntity.getCreatorId(), videoEntity.getViews(), videoEntity.getUploadedTime(), videoEntity.getVideoContent());
     }
+
+
 }

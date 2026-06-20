@@ -1,0 +1,218 @@
+#headerSection {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    z-index: 2050;
+    width: 55%;
+    height: 80px;
+    background-color: var(--light-yellow-darker);
+}
+
+#headerStart {
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 30px;
+  margin-left: 20px;
+}
+
+#headerStart:hover {
+  cursor: pointer;
+}
+
+#headCenter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: end;
+  width: 500px;
+  
+  position: relative;
+  left: -50px;
+}
+
+#searchBoxContainer {
+    width: 400px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: end;
+}
+
+#searchBoxContainer:has(#searchForm:focus-within) {
+    border: 1px solid var(--green);
+    border-radius: 45px 0 0 45px;
+}
+
+#searchIcon {
+    font-size: 25px;
+    margin-left: 10px;
+    display: none;
+}
+
+#searchIcon:has(+ #searchForm:focus-within) {
+    font-size: 25px;
+    margin-left: 10px;
+    display:block;
+}
+
+#searchForm {
+    border: 1px solid var(--orange-red-grayer);
+    border-radius: 45px 0 0 45px;
+    height: 40px;
+    width: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding-left: 15px;
+}
+
+#searchForm:focus-within {
+    border: none;
+}
+
+#searchForm:has(#searchInput:focus-visible) {
+    border: none;
+}
+
+#clearButton {
+    border: none;
+    background-color: transparent;
+    font-size: 22px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange-red);
+}
+
+#clearButton:hover {
+    background-color: var(--hover-background);
+    border-radius: 50px;
+}
+
+#searchInput {
+    border: none;
+    width: 350px;
+    height: 40px;
+    font-size: 20px;
+    background-color: transparent;
+    color: var(--orange-red);
+}
+
+#searchInput:focus-visible {
+    outline: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration { display: none; }
+
+#searchButtonContainer {
+    border: 1px solid var(--orange-red-grayer);
+    border-left: none;
+    border-radius: 0 45px 45px 0;
+    height: 40px;
+    width: 60px;
+    background-color: var(--orange-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#searchButton {
+    background-color: transparent;
+    border: none;
+    color: var(--light-yellow);
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#signInButton {
+    height: 40px;
+    border: 1px solid var(--gold-brown);
+    border-radius: 45px;
+    padding: 10px 16px;
+    background-color: transparent;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--gold-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#signInButton:hover {
+    background-color: var(--hover-background);
+}
+
+#signInButton:active {
+    background-color: transparent;
+}
+
+#signInIcon {
+    margin-right: 6px;
+    margin-left: -6px;
+    font-size: 1.5em;
+}
+
+#LoggedinSectionWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#createIcon {
+    font-size: 1.3em;
+}
+
+#createButton {
+    background-color: var(--orange-red);
+    color: var(--light-yellow);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+#createButton:hover {
+    background-color: var(--orange-red-grayer);
+}
+
+#createButton:active {
+    background-color: var(--orange-red);
+}
+
+#profileButton {
+    background-color: var(--green);
+    padding: 7px;
+    font-size: 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#profileIcon {
+    color: var(--light-yellow);
+}
+
+#profileButton:active {
+    outline-style: solid;
+    outline-color: var(--orange-red);
+    outline-offset: 1px;
+}
+
+
+

@@ -1,0 +1,75 @@
+import { useState, useEffect } from "react"
+import Header from "../header/Header"
+import UploadModal from "./UploadModal"
+import { useLocation, useNavigate } from "react-router";
+import VideoDashboardRow from "./VideoDashboardRow";
+import "./UserPage.css";
+
+export default function UserPage() {
+    const [seed, setSeed] = useState(1);
+    let navigate = useNavigate();
+
+    const reset = () => {
+        setSeed(Math.random());
+    }
+
+    const {state} = useLocation();
+    const [showModal, setShowModal] = useState(state ? state.showModalValue : false);
+    const [videoInfos, setVideoInfos] = useState();
+
+    useEffect(() => {
+        if (!sessionStorage.getItem("username")) {
+            navigate("/signin");
+        } else {
+            console.log("fetching all user videos");
+        
+            const handleGetAllVideoInfo = async() => { {
+            try {
+                const response = await fetch("http://localhost:8080/getUserVideos", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "text/plain",
+                    },
+                    body: sessionStorage.getItem("username")
+                });
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.json();
+                setVideoInfos(data);
+            } catch (error) {
+                console.log(error);
+            }
+            }}
+            if (seed) handleGetAllVideoInfo();
+            console.log(videoInfos);
+        }
+      }, [seed]);
+
+    
+        
+    return (
+        <div id='bodyContent'>
+            <Header setShowModal={setShowModal}/>
+            <div id='content'>
+                <div id="userPageTable">
+                    <h2 id="userPageTitle">Channel content</h2>
+                    <div id="contentDashboard">
+                        <div id="tableHeader">
+                            <div id="videoHeader">Video</div>
+                            <div>Date</div>
+                            <div>Views</div>
+                        </div>
+                        <div id="userPageResultList" key={seed}>
+                            {videoInfos?.map((videoInfo) => {
+                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} />
+                            })}
+                        </div>
+                    </div>
+                </div>
+             </div>
+                {showModal && <UploadModal setShowModal={setShowModal} reset={reset}/>}
+        </div>
+    )
+    
+}

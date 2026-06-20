@@ -1,35 +1,36 @@
 package com.example.MeTube.controller;
 
 import com.example.MeTube.model.Video;
+import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.service.VideoService;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.ResourceRegion;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import java.io.*;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.List;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.*;
 
 import static org.springframework.http.HttpHeaders.*;
 
 @RestController
 public class VideoController {
     private final VideoService videoService;
+    private final UserRepository userRepository;
 
-    public VideoController (VideoService videoService) {
+    public VideoController (VideoService videoService,
+                            UserRepository userRepository) {
         this.videoService = videoService;
+        this.userRepository = userRepository;
     }
 
     @CrossOrigin(origins = "*")
@@ -39,58 +40,6 @@ public class VideoController {
         System.out.println("Received get request /getAllVideos");
         return videoService.getAllVideos();
     }
-
-    /*
-    @Transactional(readOnly = true)
-    @CrossOrigin(origins = "*")
-    @GetMapping(value = "/getOneVideo/{id}", produces = "video/mp4")
-    @ResponseBody
-    public ResponseEntity<byte[]> streamVideo(@RequestHeader(value = "Range", required = false) String rangeHeader,
-                                              @PathVariable Long id) throws Exception {
-        Blob blob = videoService.getOneVideo(id);
-        if (blob == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        long totalLength = blob.length();
-
-        // 1. Handle standard full video load (No Range Header)
-        if (rangeHeader == null || !rangeHeader.startsWith("bytes=")) {
-            byte[] allBytes = blob.getBytes(1, (int) totalLength);
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.ACCEPT_RANGES, "bytes")
-                    .contentLength(totalLength)
-                    .body(allBytes);
-        }
-
-        // 2. Parse range requests safely
-        String[] parts = rangeHeader.replace("bytes=", "").split("-");
-        long start = Long.parseLong(parts[0]);
-        long end;
-
-        // Define a maximum chunk size (1MB) to keep memory usage low
-        long maxChunkSize = 1024 * 1024;
-
-        if (parts.length > 1 && !parts[1].isEmpty()) {
-            end = Long.parseLong(parts[1]);
-        } else {
-            end = start + maxChunkSize;
-        }
-
-        int chunkSize = (int) (end - start + 1);
-
-        // 3. Extract the exact byte array from the DB (JDBC Blobs are 1-indexed)
-        byte[] videoChunk = blob.getBytes(start + 1, chunkSize);
-
-        // 4. Return partial content with explicit, accurate headers matching the chunk
-        return ResponseEntity.status(HttpStatus.PARTIAL_CONTENT)
-                .header(HttpHeaders.ACCEPT_RANGES, "bytes")
-                .header(HttpHeaders.CONTENT_RANGE, "bytes " + start + "-" + end + "/" + totalLength)
-                .contentLength(chunkSize)
-                .body(videoChunk);
-    }
-
-     */
 
     @Transactional(readOnly = true)
     @GetMapping(value = "/getOneVideo/{id}", produces = "video/mp4")
@@ -110,5 +59,58 @@ public class VideoController {
 
     }
 
+    @CrossOrigin(origins = "*")
+    @GetMapping(value = "/getOneVideoThumbnail/{id}", produces = {"image/jpg", "image/jpeg", "image/png"})
+    public ResponseEntity<Resource> getOneVideoThumbnail(@PathVariable Long id) throws SQLException {
+        System.out.println("Received get request /getOneVideoThumbnail: " + id);
+        Blob thumbnailBlob = videoService.getOneVideoThumbnail(id);
+        int blobLength = (int) thumbnailBlob.length();
+        ByteArrayResource resource = new ByteArrayResource(thumbnailBlob.getBytes(1, blobLength));
+        thumbnailBlob.free();
+        return ResponseEntity.ok().body(resource);
+    }
 
+    @CrossOrigin(origins = "*")
+    @GetMapping("/getAllVideoInfo")
+    public List<VideoInfo> getAllVideoInfo() {
+        System.out.println("Received get request /getAllVideoInfo");
+        return videoService.getAllVideoInfo();
+    }
+
+    @CrossOrigin(origins = "*")
+    @GetMapping("/search")
+    public List<VideoInfo> search(@RequestParam(name="search") String keywords) {
+        System.out.println("Received get request /search " + keywords);
+        return videoService.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywords);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/upload")
+    public ResponseEntity<?> videoUpload(@RequestParam("video")MultipartFile video,
+                                         @RequestParam("thumbnail")MultipartFile thumbnail,
+                                         @RequestParam("title") String title,
+                                         @RequestParam("creatorName") String creatorName) {
+        System.out.println("Received get request /upload: " + title);
+
+        Long videoId = videoService.upload(video, thumbnail, title, creatorName);
+        return new ResponseEntity<>(videoId, HttpStatus.CREATED);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/updateVideo")
+    public ResponseEntity<?> updateVideo(@RequestParam("id")Long id,
+                                         @RequestParam(value="thumbnail") Optional<MultipartFile> thumbnail,
+                                         @RequestParam(value="title") Optional<String> title) throws IOException {
+        System.out.println("Received get request /updateVideo: " + title);
+
+        videoService.updateVideo(id, thumbnail, title);
+        return new ResponseEntity<>(HttpStatus.ACCEPTED);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getUserVideos")
+    public List<VideoInfo> getUserVideos(@RequestBody String username) {
+        System.out.println("Received get request /getUserVideos " + username);
+        return videoService.findByCreatorIdOrderByUploadedTimeDesc(username);
+    }
 }

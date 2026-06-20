@@ -1,0 +1,23 @@
+#bodyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--light-yellow);
+  width: 60%;
+}
+
+#content {
+  min-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 60px;
+  width: stretch;
+}
+
+#cardsSection {
+  column-count: 2;
+  padding: 20px 100px;
+}
