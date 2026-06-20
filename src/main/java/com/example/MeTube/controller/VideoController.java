@@ -18,10 +18,7 @@ import java.sql.Blob;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import static org.springframework.http.HttpHeaders.*;
 
@@ -97,6 +94,17 @@ public class VideoController {
 
         Long videoId = videoService.upload(video, thumbnail, title, creatorName);
         return new ResponseEntity<>(videoId, HttpStatus.CREATED);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/updateVideo")
+    public ResponseEntity<?> updateVideo(@RequestParam("id")Long id,
+                                         @RequestParam(value="thumbnail") Optional<MultipartFile> thumbnail,
+                                         @RequestParam(value="title") Optional<String> title) throws IOException {
+        System.out.println("Received get request /updateVideo: " + title);
+
+        videoService.updateVideo(id, thumbnail, title);
+        return new ResponseEntity<>(HttpStatus.ACCEPTED);
     }
 
     @CrossOrigin(origins = "*")

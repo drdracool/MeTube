@@ -85,6 +85,17 @@ public class VideoService {
         return mapVideoEntitiesToVideoInfos(videoRepository.findByCreatorIdOrderByUploadedTimeDesc(creatorId));
     }
 
+    public void updateVideo(Long id, Optional<MultipartFile> thumbnail, Optional<String> title) throws IOException {
+        VideoEntity video = videoRepository.findVideoById(id);
+        if (thumbnail.isPresent()) {
+            byte[] thumbnailBytes = thumbnail.get().getBytes();
+            Blob thumbnailBlob = Hibernate.getLobHelper().createBlob(thumbnailBytes);
+            video.setThumbnail(thumbnailBlob);
+        }
+        title.ifPresent(video::setTitle);
+        videoRepository.save(video);
+    }
+
     public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
         list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));
