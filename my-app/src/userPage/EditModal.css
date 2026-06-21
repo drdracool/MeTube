@@ -1,0 +1,6 @@
+#editModalVideo {
+    width: 350px;
+    height: auto;
+    outline: 1px dashed var(--grey-yellow-transparent);
+    outline-offset: 5px;
+}

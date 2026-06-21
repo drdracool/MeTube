@@ -1,11 +1,14 @@
 import "./VideoDashboardRow.css"
 
-export default function VideoDashboardRow({videoInfo}) {
+export default function VideoDashboardRow({videoInfo, setShowEditModal, setEditModalInfo}) {
     
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
 
     return (
-        <div className="tableRow">
+        <div className="tableRow" onClick={() => {
+            setEditModalInfo(videoInfo);
+            setShowEditModal(true);
+        }}>
             <div className="videoCell">
                 <div className="tableThumbnailContainer">
                     <img src={imgLink} className="tableThumbnail"/>
