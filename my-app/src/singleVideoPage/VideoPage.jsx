@@ -5,6 +5,7 @@ import Header from '../header/Header'
 import { FaCirclePlay, FaRegCirclePause, FaExpand } from "react-icons/fa6";
 import { TbViewportWide } from "react-icons/tb";
 import { IoVolumeMedium, IoVolumeMute } from "react-icons/io5";
+import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
 
 export default function VideoPage() {
     const { videoId } = useParams();
@@ -12,12 +13,13 @@ export default function VideoPage() {
 
     const videoRef = useRef();
     const intervalRef = useRef();
-    
+    const iconContainerRef = useRef();
 
 
     const [videoProgress, setVideoProgress] = useState(0);
     const [isPlaying, setIsPlaying] = useState(true);
     const [isMute, setIsMute] = useState(false);
+    const [volumn, setVolumn] = useState(1);
 
     const onDurationChangeHandler = e => { const seconds = Math.floor(e.target.duration); setDuration(seconds); };
     const onEnded = () => { clearInterval(intervalRef.current);};
@@ -44,6 +46,25 @@ export default function VideoPage() {
         startTimer();
     }
 
+    const handleIsPlaying = () => {
+        console.log("handleisplaying");
+        
+        setIsPlaying(!isPlaying);
+        if (iconContainerRef.current) {
+            iconContainerRef.current.style.display = "block";
+        }
+
+        const timerId = setTimeout(() => {
+            if (iconContainerRef.current) {
+                iconContainerRef.current.style.display = "none";
+            }
+        }, 500);
+
+        return () => {
+            clearTimeout(timerId);
+        };
+    }
+
     useEffect(() => {
         if (isPlaying) {
             videoRef.current.play();
@@ -59,7 +80,7 @@ export default function VideoPage() {
         <div id='bodyContent'>
             <Header setShowModal={() => {return;}} />
             <div id="content">
-                <div id="videoContainer">
+                <div id="videoContainer" onClick={handleIsPlaying}>
                     <video 
                         src={sourceLink} 
                         ref={videoRef}
@@ -68,6 +89,9 @@ export default function VideoPage() {
                         muted={isMute}
                         // autoPlay={true}
                     ></video>
+                    <div id="bezelContainer" ref={iconContainerRef}>
+                        {isPlaying ? <HiMiniPlay size="35px" /> : <HiMiniPause size="35px" />}
+                    </div>
                     <div className="videoBottom">
                         <div className="progressBarContainer">
                             <div className="progressBar"></div>
@@ -75,12 +99,14 @@ export default function VideoPage() {
                         <div className="videoControls" >
                             <div className="leftControls">
                                 {isPlaying ? 
-                                <button className="pauseButton videoControlButton" onClick={() => {
-                                    setIsPlaying(false);
+                                <button className="pauseButton videoControlButton" onClick={(e) => {
+                                    e.stopPropagation();
+                                    setIsPlaying(!isPlaying)
                                 }}><FaRegCirclePause /></button> 
-                                : <button className="playButton videoControlButton" onClick={() => {
-                                    setIsPlaying(true);
-                                } }><FaCirclePlay /></button> }
+                                : <button className="playButton videoControlButton" onClick={(e) => {
+                                    e.stopPropagation();
+                                    setIsPlaying(!isPlaying)
+                                }}><FaCirclePlay /></button> }
                                 
                                 <span className="volumnArea"></span>
                                 <div className="muteButton videoControlButton">
