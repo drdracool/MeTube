@@ -15,7 +15,7 @@ export default function VideoContainer ({videoId}) {
     const [videoProgress, setVideoProgress] = useState(0);
     const [isPlaying, setIsPlaying] = useState(true);
     const [isMute, setIsMute] = useState(false);
-    const [volumn, setVolumn] = useState(1);
+    const [volume, setVolume] = useState(1);
 
     useEffect(() => {
         if (isPlaying) {
@@ -81,6 +81,11 @@ export default function VideoContainer ({videoId}) {
         containerRef.current.classList.add(`${!isPlaying}`);
     }
 
+    const handleSetMute = (e) => {
+        e.stopPropagation();
+        setIsMute(!isMute);
+    }
+
     return (
         <div id="videoContainer" className="true" onClick={handleIsPlayingBezel} ref={containerRef}>
             
@@ -104,7 +109,9 @@ export default function VideoContainer ({videoId}) {
                     isPlaying={isPlaying}
                     handleIsPlayingButton={handleIsPlayingButton}
                     isMute={isMute} 
-                    setIsMute={setIsMute}
+                    handleSetMute={handleSetMute}
+                    volume={volume}
+                    setVolume={setVolume}
                 />
             </div>
         </div>

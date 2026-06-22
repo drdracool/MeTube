@@ -73,3 +73,21 @@ video {
       transform: scale(2);
     }
 }
+
+.videoControlbutton {
+    background-color: transparent;
+    border: none;
+    width: 45px;
+    float: left;
+    margin-bottom: 3px;
+    color: inherit;
+}
+
+.volumnControl {
+    width: 20%;
+    display: flex;
+}
+
+.volumnControlPath {
+    transition: all 0.4s ease;
+}
