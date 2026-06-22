@@ -103,11 +103,9 @@ export default function UploadModal({setShowModal, reset}) {
                     <input
                     type="text"
                     name="title"
-                    placeholder="title"
-                    onKeyUp={(e) => setTitle(e.target.value)}
+                    onChange={(e) => setTitle(e.target.value)}
                     id="titleUploadInput"
                     placeholder="Add a title that describes your video"
-                    value={title}
                     maxLength={100}
                     required
                     />

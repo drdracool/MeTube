@@ -4,6 +4,7 @@ import UploadModal from "./UploadModal"
 import { useLocation, useNavigate } from "react-router";
 import VideoDashboardRow from "./VideoDashboardRow";
 import "./UserPage.css";
+import EditModal from "./EditModal";
 
 export default function UserPage() {
     const [seed, setSeed] = useState(1);
@@ -14,7 +15,9 @@ export default function UserPage() {
     }
 
     const {state} = useLocation();
-    const [showModal, setShowModal] = useState(state ? state.showModalValue : false);
+    const [showUploadModal, setShowUploadModal] = useState(state ? state.showModalValue : false);
+    const [showEditModal, setShowEditModal] = useState();
+    const [editModalInfo, setEditModalInfo] = useState();
     const [videoInfos, setVideoInfos] = useState();
 
     useEffect(() => {
@@ -50,7 +53,7 @@ export default function UserPage() {
         
     return (
         <div id='bodyContent'>
-            <Header setShowModal={setShowModal}/>
+            <Header setShowModal={setShowUploadModal}/>
             <div id='content'>
                 <div id="userPageTable">
                     <h2 id="userPageTitle">Channel content</h2>
@@ -62,13 +65,14 @@ export default function UserPage() {
                         </div>
                         <div id="userPageResultList" key={seed}>
                             {videoInfos?.map((videoInfo) => {
-                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} />
+                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} setShowEditModal={setShowEditModal} setEditModalInfo={setEditModalInfo}/>
                             })}
                         </div>
                     </div>
                 </div>
              </div>
-                {showModal && <UploadModal setShowModal={setShowModal} reset={reset}/>}
+                {showUploadModal && <UploadModal setShowModal={setShowUploadModal} reset={reset}/>}
+                {showEditModal && <EditModal setShowModal={setShowEditModal} reset={reset} setShowEditModal={setShowEditModal} videoInfo={editModalInfo}/>}
         </div>
     )
     

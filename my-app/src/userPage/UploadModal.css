@@ -13,23 +13,41 @@
   background-color: var(--green);
   opacity: 0.97;
   color: var(--grey-yellow);
+
+  overflow-y: scroll;
+  max-height: 700px;
+  scrollbar-color: var(--grey-yellow) var(--green);
+  scrollbar-width: thin;
+
 }
 
 #closeModalButtonContainer {
   width: 100%;
+  background-color: var(--green-transparent);
   display: flex;
   flex-direction: row;
   align-items: end;
   justify-content: end;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  position: sticky;
+  top: 0;
 }
 
 #closeModalButton {
   background-color: transparent;
   color: var(--grey-yellow);
-  font-size: 30px;
-  padding-top: 20px;
-  padding-right: 20px;
+  font-size: 25px;
+  padding-top: 15px;
+  padding-right: 15px;
+}
+
+#closeModalButton:hover {
+  color: var(--grey-yellow-transparent);
+}
+
+#closeModalButton:active {
+  color: var(--grey-yellow);
 }
 
 #uploadForm {
@@ -107,18 +125,30 @@
 
 #modalSubmitButtonContainer {
   width: 100%;
+  background-color: var(--green-transparent);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: end;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  padding: 15px;
   margin-top: 20px;
+
+  position: sticky;
+  bottom: 0;
 }
 
 #modalSubmitButton {
-  background-color: var(--grey-yellow-transparent);
+  background-color: var(--grey-yellow);
   color: var(--green);
   font-size: 20px;
-  padding: 10px 15px;
+  padding: 7px 10px;
+}
+
+#modalSubmitButton:hover {
+  background-color: var(--grey-yellow-transparent);
+}
+
+#modalSubmitButton:active {
+  background-color: var(--grey-yellow);
 }
