@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
 import VideoControls from "./VideoControls";
+import Slider from "./Slider";
 
 
 export default function VideoContainer ({videoId}) {
@@ -103,7 +104,7 @@ export default function VideoContainer ({videoId}) {
             </div>
             <div className="videoBottom">
                 <div className="progressBarContainer">
-                    <div className="progressBar"></div>
+                    <Slider />
                 </div>
                 <VideoControls 
                     isPlaying={isPlaying}
