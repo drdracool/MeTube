@@ -1,6 +1,39 @@
+#videoContainer {
+    position: relative;
+    width: fit-content;
+    background-color: var(--gold-brown);
+
+    
+}
+
+#videoContainer.true {
+    .videoControls {
+        opacity: 0;
+    }
+
+    &:hover .videoControls {
+        opacity: 1;
+    }
+}
+
+#videoContainer.false {
+    .videoControls {
+        opacity: 1;
+    }
+}
+
 video {
     width: 600px;
     height: 400px;
+}
+
+.videoControls {
+    position: absolute;
+    width: 100%;
+    color: #eee;
+    bottom: 0rem;
+    background: #ffffff00;
+    background: linear-gradient(180deg, #ffffff00, #010101);
 }
 
 
