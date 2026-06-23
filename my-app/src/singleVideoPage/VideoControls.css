@@ -12,7 +12,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-around;
-
 }
 
 .leftControls{
@@ -46,10 +45,22 @@
     color: #eee;
 }
 
-
-.videoControlbutton {
+.videoControl {
     background-color: rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(16px);
+    border-radius: 28px;
+    padding: 10px 16px;
+
+
+
+    &:hover::after {
+        background-color: rgba(255, 255, 255, 0.1);
+        transition: background-color .2s cubic-bezier(.05,0,0,1);
+    }
+}
+
+
+.playButton {
     text-shadow: 0 0 2px #000;
     border: none;
     border-radius: 50%;
@@ -61,11 +72,9 @@
     cursor: pointer;
     margin-left: 18px;
 
-    transition: background-color .2s cubic-bezier(.05,0,0,1);
-
-    &:hover::after {
-        background-color: rgba(255, 255, 255, 0.1);
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     &::after {
         content: "";
@@ -75,16 +84,32 @@
         pointer-events: none;
         border-radius: 27px;
     }
-
 }
 
 .volumeControl {
-    width: 20%;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
     display: flex;
     margin: 8px 0px 8px 12px;
+    direction: ltr;
+
+    display: flex;
+    align-items: center;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        background: transparent;
+        pointer-events: none;
+        border-radius: 28px;
+    }
 
     &:hover { 
+        padding-right: 16px;
         & .volumeSliderContainer {
+            opacity: 1;
             width: 60px;
             margin-right: 3px;
         }
@@ -93,6 +118,10 @@
 
 .volumeIcon {
     cursor: pointer;
+    width: 40px;
+    position: relative;
+    transform: translateX(5.5px);
+    transition: transform .2s cubic-bezier(.05,0,0,1);
 }
 
 .volumeControlPath {

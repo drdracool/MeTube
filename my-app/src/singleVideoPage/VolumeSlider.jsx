@@ -1,19 +1,23 @@
 import { useEffect, useRef } from "react";
 import Slider from "./Slider";
+import "./Slider.css";
 
 export default function VolumeSlider({setVolume}) {
     const sliderRef = useRef();
 
-    const onPositionChangeByDrag = (currentPercentage) => {
+    const onPositionChangeByDrag = (e, currentPercentage) => {
         let newVolume = currentPercentage / 100;
         if (newVolume <= 0.03) newVolume = 0;
         if (newVolume > 1) newVolume = 1;
-        setVolumn(newVolume);
+        console.log("setting new volume: " + newVolume);
+        if (newVolume) setVolume(newVolume);
     }
 
-    const onPositionChangeByClick = (currentPercentage) => {
+    const onPositionChangeByClick = (e, urrentPercentage) => {
         const newVolume = currentPercentage / 100;
-        setVolume(newVolume);
+        console.log("setting new volume: " + newVolume);
+        
+        if (newVolume) setVolume(newVolume);
     }
 
     useEffect(() => {

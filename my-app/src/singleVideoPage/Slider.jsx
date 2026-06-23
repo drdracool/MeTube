@@ -25,25 +25,26 @@ const Slider = ({ref, onClick, onDrag}) => {
         if (elem) {
             const rect = elem.getBoundingClientRect();
             const fillWidth = computeWidth(e.pageX, rect.left, rect.right - rect.left);
-            // if (fillWidth < 0) return 0;
-            // if (fillWidth > 100) return 100;
-            if (fillWidth < 0 || fillWidth > 100) { // limit
-                return;
-            }
+            if (fillWidth < 0) return 0;
+            if (fillWidth > 100) return 100;
+
             rootRef.current?.style.setProperty("--slider-fill", `${fillWidth}%`);
             return fillWidth;
         }
     }
 
     const handleClick = (e) => {
+        e.stopPropagation();
         if(rootRef.current) {
             updateSliderFillByEvent(e);
             const width = updateSliderFillByEvent(e);
+            
             onClick?.(width);
         }
     }
 
     const handleContainderMouseMove = (e) => {
+        e.stopPropagation();
         if (rootRef.current?.getAttribute("data-dragging")) {
             const width = updateSliderFillByEvent(e);
             onDrag?.(width);

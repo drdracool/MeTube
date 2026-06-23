@@ -6,6 +6,10 @@
     flex-direction: column;
     justify-content: center;
     z-index: 2050;
+
+    &.slider-thumb {
+        opacity: 1;
+    }
 }
 
 .slider-track {
@@ -36,11 +40,12 @@
     left: var(--slider-fill, 0%);
     transform: translate(-50%, 15%);
     transition: transform .2s cubic-bezier(.05,0,0,1);
-
 }
 
 .volumeSliderContainer {
-    width: 0px;
+    opacity: 0;
+    width: 0;
     transition: margin .2s cubic-bezier(.4,0,1,1),width .2s cubic-bezier(.4,0,1,1);
     cursor: pointer;
+    
 }
