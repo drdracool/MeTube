@@ -7,7 +7,7 @@ import VolumeSlider from "./VolumeSlider";
 import "./VideoControls.css";
 
 export default function VideoControls({isPlaying, handleIsPlayingButton, isMute, handleSetMute, volume, setVolume}) {
-
+        
     return (
         <div className="videoControls" onClick={(e) => e.stopPropagation()}>
             <div className="leftControls">
@@ -16,7 +16,7 @@ export default function VideoControls({isPlaying, handleIsPlayingButton, isMute,
                 </button>
                 
                 <div className="volumeControl videoControl">
-                    {volume < 0.09 || isMute ? <MuteButton handleSetMute={handleSetMute}/> : <NonMuteButton handleSetMute={handleSetMute} volume={volume} isMute={isMute}/>}
+                    {(volume <= 0.05 || isMute) ? <MuteButton handleSetMute={handleSetMute}/> : <NonMuteButton handleSetMute={handleSetMute} volume={volume} isMute={isMute}/>}
                     <VolumeSlider setVolume={setVolume}/>
                 </div>
                 
@@ -49,12 +49,20 @@ const NonMuteButton = ({handleSetMute, volume}) => {
     const innerBarRef = useRef();
 
     useEffect(() => {
+        console.log("for non mute button, the volume is: " + volume);
+        
         if (volume > 0.5) {
+            outerBarRef.current.style.scale = 1;
             outerBarRef.current.style.opacity = 1;
-        } else if (volume > 0.3) {
+        } else if (volume > 0.05) {
+            outerBarRef.current.style.scale = 0;
             outerBarRef.current.style.opacity = 0;
+            innerBarRef.current.style.scale = 1;
             innerBarRef.current.style.opacity = 1;
         } else {
+            outerBarRef.current.style.scale = 0;
+            outerBarRef.current.style.opacity = 0;
+            innerBarRef.current.style.opacity = 0;
             innerBarRef.current.style.opacity = 0;
         }
     }, [volume])
@@ -68,11 +76,13 @@ const NonMuteButton = ({handleSetMute, volume}) => {
             className="inner-bar volumeControlPath" ref={innerBarRef}
             d=" M 15.53 7.05 C 15.35 7.22 15.25 7.45 15.24 7.70 C 15.23 7.95 15.31 8.19 15.46 8.38 L 15.53 8.46 L 15.70 8.64 C 16.09 9.06 16.39 9.55 16.61 10.08 L 16.70 10.31 C 16.90 10.85 17 11.42 17 12 L 16.99 12.24 C 16.96 12.73 16.87 13.22 16.70 13.68 L 16.61 13.91 C 16.36 14.51 15.99 15.07 15.53 15.53 C 15.35 15.72 15.25 15.97 15.26 16.23 C 15.26 16.49 15.37 16.74 15.55 16.92 C 15.73 17.11 15.98 17.21 16.24 17.22 C 16.50 17.22 16.76 17.12 16.95 16.95 C 17.6 16.29 18.11 15.52 18.46 14.67 L 18.59 14.35 C 18.82 13.71 18.95 13.03 18.99 12.34 L 19 12 C 18.99 11.19 18.86 10.39 18.59 9.64 L 18.46 9.32 C 18.15 8.57 17.72 7.89 17.18 7.3 L 16.95 7.05 L 16.87 6.98 C 16.68 6.82 16.43 6.74 16.19 6.75 C 15.94 6.77 15.71 6.87 15.53 7.05" 
             fill="#fff" 
-            transform="translate(18, 12) scale(1) translate(-18,-12)"></path>
+            // transform="translate(18, 12) translate(-18,-12)"
+            ></path>
             <path className="outer-bar volumeControlPath" ref={outerBarRef}
             d="M18.36 4.22C18.18 4.39 18.08 4.62 18.07 4.87C18.05 5.12 18.13 5.36 18.29 5.56L18.36 5.63L18.66 5.95C19.36 6.72 19.91 7.60 20.31 8.55L20.47 8.96C20.82 9.94 21 10.96 21 11.99L20.98 12.44C20.94 13.32 20.77 14.19 20.47 15.03L20.31 15.44C19.86 16.53 19.19 17.52 18.36 18.36C18.17 18.55 18.07 18.80 18.07 19.07C18.07 19.33 18.17 19.59 18.36 19.77C18.55 19.96 18.80 20.07 19.07 20.07C19.33 20.07 19.59 19.96 19.77 19.77C20.79 18.75 21.61 17.54 22.16 16.20L22.35 15.70C22.72 14.68 22.93 13.62 22.98 12.54L23 12C22.99 10.73 22.78 9.48 22.35 8.29L22.16 7.79C21.67 6.62 20.99 5.54 20.15 4.61L19.77 4.22L19.70 4.15C19.51 3.99 19.26 3.91 19.02 3.93C18.77 3.94 18.53 4.04 18.36 4.22 Z" 
             fill="#fff" 
-            transform="translate(22, 12) scale(0) translate(-22,-12)"></path>
+            // transform="translate(22, 12) translate(-22,-12)"
+            ></path>
         </svg>
     )
 }

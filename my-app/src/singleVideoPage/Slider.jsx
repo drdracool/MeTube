@@ -34,25 +34,25 @@ const Slider = ({ref, onClick, onDrag}) => {
     }
 
     const handleClick = (e) => {
-        e.stopPropagation();
         if(rootRef.current) {
-            updateSliderFillByEvent(e);
             const width = updateSliderFillByEvent(e);
+            console.log("1 the calculated slider fill width is: " + width);
             
             onClick?.(width);
         }
     }
 
-    const handleContainderMouseMove = (e) => {
-        e.stopPropagation();
+    const handleContainerMouseMove = (e) => {
         if (rootRef.current?.getAttribute("data-dragging")) {
             const width = updateSliderFillByEvent(e);
+
+            console.log("1 the calculated slider fill width is: " + width);
             onDrag?.(width);
         }
     }
 
     return(
-        <div className="slider" ref={rootRef} onMouseUp={handleContainerMouseUp} onMouseMove={handleContainderMouseMove}>
+        <div className="slider" ref={rootRef} onMouseUp={handleContainerMouseUp} onMouseMove={handleContainerMouseMove}>
             <div className="slider-track" onClick={handleClick}></div>
             <div className="slider-fill"></div>
             <div className="slider-thumb" onMouseDown={handleThumbMouseDown}></div>

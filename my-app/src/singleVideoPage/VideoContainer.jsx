@@ -28,7 +28,14 @@ export default function VideoContainer ({videoId}) {
 
     useEffect(() => {
         if (videoRef.current) {
+            console.log("3 setting new volume to the video: " + volume);
+            
             videoRef.current.volume = volume;
+            if (volume > 0.03) {
+                setIsMute(false);
+            } else {
+                setIsMute(true);
+            }
         }
     }, [volume])
 
@@ -80,7 +87,6 @@ export default function VideoContainer ({videoId}) {
             </div>
             <div className="videoBottom">
                 <div className="progressBarContainer">
-                    {/* <Slider /> */}
                 </div>
                 <VideoControls 
                     isPlaying={isPlaying}

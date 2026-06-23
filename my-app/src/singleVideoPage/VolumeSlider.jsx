@@ -5,17 +5,17 @@ import "./Slider.css";
 export default function VolumeSlider({setVolume}) {
     const sliderRef = useRef();
 
-    const onPositionChangeByDrag = (e, currentPercentage) => {
+    const onPositionChangeByDrag = (currentPercentage) => {
         let newVolume = currentPercentage / 100;
         if (newVolume <= 0.03) newVolume = 0;
         if (newVolume > 1) newVolume = 1;
-        console.log("setting new volume: " + newVolume);
+        console.log("2 setting new volume: " + newVolume);
         if (newVolume) setVolume(newVolume);
     }
 
-    const onPositionChangeByClick = (e, urrentPercentage) => {
+    const onPositionChangeByClick = (currentPercentage) => {
         const newVolume = currentPercentage / 100;
-        console.log("setting new volume: " + newVolume);
+        console.log("2 setting new volume: " + newVolume);
         
         if (newVolume) setVolume(newVolume);
     }

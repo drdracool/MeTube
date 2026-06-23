@@ -51,14 +51,11 @@
     border-radius: 28px;
     padding: 10px 16px;
 
-
-
     &:hover::after {
         background-color: rgba(255, 255, 255, 0.1);
         transition: background-color .2s cubic-bezier(.05,0,0,1);
     }
 }
-
 
 .playButton {
     text-shadow: 0 0 2px #000;
@@ -120,10 +117,10 @@
     cursor: pointer;
     width: 40px;
     position: relative;
-    transform: translateX(5.5px);
-    transition: transform .2s cubic-bezier(.05,0,0,1);
+    transform: translateX(4.5px);
+    transition: opacity .1s cubic-bezier(.4,0,1,1);
 }
 
 .volumeControlPath {
-    transition: all 0.4s ease;
+    transition: scale, opacity .5s cubic-bezier(.4,0,1,1);
 }

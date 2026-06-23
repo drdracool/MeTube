@@ -45,6 +45,7 @@
 .volumeSliderContainer {
     opacity: 0;
     width: 0;
+    transform: translateX(5px);
     transition: margin .2s cubic-bezier(.4,0,1,1),width .2s cubic-bezier(.4,0,1,1);
     cursor: pointer;
     
