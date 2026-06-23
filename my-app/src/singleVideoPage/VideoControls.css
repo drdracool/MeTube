@@ -1,0 +1,76 @@
+
+.videoControls {
+    position: absolute;
+    width: 100%;
+    color: #eee;
+    bottom: 0rem;
+    background: #ffffff00;
+    background: linear-gradient(180deg, #ffffff00, #010101);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.leftControls{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    flex: 1;
+}
+
+.rightControlsRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+
+.volumnPanel {
+    width: 52px;
+    margin-right: 3px;
+    transition: margin .2s cubic-bezier(.4,0,1,1),width .2s cubic-bezier(.4,0,1,1);
+    cursor: pointer;
+    outline: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-shadow: 0 0 2px #000;
+    color: #eee;
+}
+
+
+.videoControlbutton {
+    background-color: transparent;
+    border: none;
+    width: 45px;
+    float: left;
+    margin-bottom: 3px;
+    color: inherit;
+}
+
+.volumeControl {
+    width: 20%;
+    display: flex;
+    margin: 8px 0px 8px 12px;
+
+    &:hover { 
+        & .volumeSliderContainer {
+            width: 60px;
+            margin-right: 3px;
+        }
+    }
+}
+
+.volumeIcon {
+    cursor: pointer;
+}
+
+.volumeControlPath {
+    transition: all 0.4s ease;
+}

@@ -1,0 +1,6 @@
+import { forwardRef, Ref, useImperativeHandle, useRef } from "react"; 
+import styled from "styled-components"; ... ... ... 
+export interface SliderRefProps { // <---------- updateSliderFill: (completedPercentage: number) => void; } 
+    const Slider = (props: SliderProps, ref: Ref<SliderRefProps>) => { ... ... 
+        useImperativeHandle( 
+            () => { return { updateSliderFill(percentageCompleted: number) { rootRef.current?.style.setProperty( "--slider-fill", `${percentageCompleted}%` ); }, }; }, [] ); return ( <StyledContainer className="slider" $fillColor={$fillColor} onMouseUp={handleContainerMouseUp} onMouseMove={handleContainerMouseMove} ref={rootRef} total={total} > <StyledTrack className="slider-track" onClick={handleClick}></StyledTrack> <StyledSliderFill className="slider-fill"></StyledSliderFill> <StyledThumb className="slider-thumb" onMouseDown={handleThumbMouseDown} ></StyledThumb> </StyledContainer> ); }; export default forwardRef(Slider); 

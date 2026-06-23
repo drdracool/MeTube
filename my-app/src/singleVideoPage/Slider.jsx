@@ -1,10 +1,18 @@
-import { useRef } from "react";
+import { forwardRef, Ref, useRef, useImperativeHandle } from "react";
 import "./Slider.css";
 
-export default function Slider() {
+const Slider = ({ref, onClick, onDrag}) => {
+    useImperativeHandle(ref, () => { 
+        return { 
+            updateSliderFill(percentageCompleted){ 
+                rootRef.current?.style.setProperty( "--slider-fill", `${percentageCompleted}%` );
+            }
+        }; 
+    }, []); 
+
     const rootRef = useRef();
 
-    const handleThumbMouseDown = () => {
+    const handleThumbMouseDown = () => { 
         if (rootRef.current) rootRef.current.setAttribute("data-dragging", "true");
     }
 
@@ -12,7 +20,7 @@ export default function Slider() {
         if (rootRef.current) rootRef.current.removeAttribute("data-dragging", "true");
     }
 
-    const updateSliderFill = (e) => {
+    function updateSliderFillByEvent (e) {
         const elem = rootRef.current;
         if (elem) {
             const rect = elem.getBoundingClientRect();
@@ -29,13 +37,16 @@ export default function Slider() {
 
     const handleClick = (e) => {
         if(rootRef.current) {
-            updateSliderFill(e);
+            updateSliderFillByEvent(e);
+            const width = updateSliderFillByEvent(e);
+            onClick?.(width);
         }
     }
 
     const handleContainderMouseMove = (e) => {
         if (rootRef.current?.getAttribute("data-dragging")) {
-            updateSliderFill(e);
+            const width = updateSliderFillByEvent(e);
+            onDrag?.(width);
         }
     }
 
@@ -49,3 +60,5 @@ export default function Slider() {
 }
 
 const computeWidth = (xDistance, left, totalWidth) => ((xDistance - left) / totalWidth) * 100;
+
+export default Slider;

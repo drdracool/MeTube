@@ -13,46 +13,24 @@ export default function VideoContainer ({videoId}) {
     const iconContainerRef = useRef();
     const containerRef = useRef();
 
-    const [videoProgress, setVideoProgress] = useState(0);
     const [isPlaying, setIsPlaying] = useState(true);
     const [isMute, setIsMute] = useState(false);
-    const [volume, setVolume] = useState(1);
+    const [volume, setVolume] = useState(0.92);
 
     useEffect(() => {
         if (isPlaying) {
             videoRef.current.play();
-            setVideoProgress(videoRef.current.currentTime);
-            startTimer();
 
         } else {
             videoRef.current.pause();
         }
     }, [isPlaying]);
 
-    const onDurationChangeHandler = e => { const seconds = Math.floor(e.target.duration); setDuration(seconds); };
-    const onEnded = () => { clearInterval(intervalRef.current);};
-    const startTimer = () => {
-        clearInterval(intervalRef.current);
-
-        intervalRef.current = setInterval(() => {
+    useEffect(() => {
         if (videoRef.current) {
-            setVideoProgress(videoRef.current.currentTime);
+            videoRef.current.volume = volume;
         }
-        }, [1000]);
-    };
-
-    const onScrub = value => {
-        clearInterval(intervalRef.current);
-        videoRef.current.currentTime = value;
-        setVideoProgress(videoRef.current.currentTime);
-    }
-
-    const onScrubEnd = () => {
-        if (!isPlaying) {
-            setIsPlaying(true);
-        }
-        startTimer();
-    }
+    }, [volume])
 
     const handleIsPlayingBezel = () => {
         setIsPlaying(!isPlaying);
@@ -93,8 +71,6 @@ export default function VideoContainer ({videoId}) {
             <video 
                 src={sourceLink} 
                 ref={videoRef}
-                onDurationChange={onDurationChangeHandler}
-                onEnded={onEnded}
                 muted={isMute}
                 // autoPlay={true}
             ></video>
@@ -104,7 +80,7 @@ export default function VideoContainer ({videoId}) {
             </div>
             <div className="videoBottom">
                 <div className="progressBarContainer">
-                    <Slider />
+                    {/* <Slider /> */}
                 </div>
                 <VideoControls 
                     isPlaying={isPlaying}

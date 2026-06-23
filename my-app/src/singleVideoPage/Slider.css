@@ -6,21 +6,11 @@
     flex-direction: column;
     justify-content: center;
     z-index: 2050;
-
-    &:hover {
-        & .slider-thumb {
-            transform: scale(1.67);
-        }
-        & .slider-track, .slider-fill {
-            height: 8px;
-        }
-    }
-
 }
 
 .slider-track {
     width: 100%;
-    height: 5px;
+    height: 2px;
     background-color: #cacaca;
     position: absolute;
     pointer-events: auto;
@@ -28,8 +18,8 @@
 }
 
 .slider-fill {
-    height: 5px;
-    background-color: var(--green);
+    height: 2px;
+    background-color: #eee;
     width: var(--slider-fill, 0%);
     position: absolute;
     pointer-events: none;
@@ -40,10 +30,17 @@
     height: 12px;
     width: 12px;
     border-radius: 50%;
-    background-color: var(--green);
+    background-color: #eee;
     position: absolute;
     bottom: 35%;
     left: var(--slider-fill, 0%);
     transform: translate(-50%, 15%);
     transition: transform .2s cubic-bezier(.05,0,0,1);
+
+}
+
+.volumeSliderContainer {
+    width: 0px;
+    transition: margin .2s cubic-bezier(.4,0,1,1),width .2s cubic-bezier(.4,0,1,1);
+    cursor: pointer;
 }
