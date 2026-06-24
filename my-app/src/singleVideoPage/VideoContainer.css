@@ -1,0 +1,56 @@
+#videoContainer {
+    position: relative;
+    width: fit-content;
+    background-color: var(--gold-brown);
+
+    
+}
+
+#videoContainer.true {
+    .videoControls {
+        opacity: 0;
+    }
+
+    &:hover .videoControls {
+        opacity: 1;
+    }
+}
+
+#videoContainer.false {
+    .videoControls {
+        opacity: 1;
+    }
+}
+
+video {
+    width: 800px;
+    height: 600px;
+}
+
+#bezelContainer {
+    position: absolute;
+    top: 44%;
+    left: 44%;
+    color: #cacaca;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 12px;
+    border-radius: 50%;
+    animation: bezelFadeoutKeyframe 0.5s linear 1 normal forwards;
+    display: none;
+}
+
+@keyframes bezelFadeoutKeyframe {
+    0% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(2);
+    }
+}
+
+.videoBottom {
+    display: flex;
+    justify-content: center;
+}

@@ -5,34 +5,47 @@ import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
 import { useEffect, useRef } from "react";
 import VolumeSlider from "./VolumeSlider";
 import "./VideoControls.css";
+import Seekbar from "./Seekbar";
 
-export default function VideoControls({isPlaying, handleIsPlayingButton, isMute, handleSetMute, volume, setVolume}) {
+export default function VideoControls({isPlaying, 
+                    handleIsPlayingButton,isMute, 
+                    handleSetMute, volume, setVolume,
+                    currentTime, totalDuration, isSeeking, setCurrentTime, setIsSeeking}) {
 
     return (
         <div className="videoControls" onClick={(e) => e.stopPropagation()}>
-            <div className="leftControls">
-                <button className="playButton videoControl" onClick={handleIsPlayingButton}>
-                    {isPlaying ? <HiMiniPause /> : <HiMiniPlay />}
-                </button>
+            <Seekbar currentTime={currentTime}
+                    totalDuration={totalDuration}
+                    isSeeking={isSeeking}
+                    setCurrentTime={setCurrentTime}
+                    setIsSeeking={setIsSeeking}
+            />
+            <div className="videoBottomControl">
+                <div className="leftControls">
+                    <button className="playButton videoControl" onClick={handleIsPlayingButton}>
+                        {isPlaying ? <HiMiniPause /> : <HiMiniPlay />}
+                    </button>
+                    
+                    <div className="volumeControl videoControl">
+                        {(volume <= 0.05 || isMute) ? <MuteButton handleSetMute={handleSetMute}/> : <NonMuteButton handleSetMute={handleSetMute} volume={volume} isMute={isMute}/>}
+                        <VolumeSlider setVolume={setVolume} volume={volume} isMute={isMute}/>
+                    </div>
+                    
                 
-                <div className="volumeControl videoControl">
-                    {(volume <= 0.05 || isMute) ? <MuteButton handleSetMute={handleSetMute}/> : <NonMuteButton handleSetMute={handleSetMute} volume={volume} isMute={isMute}/>}
-                    <VolumeSlider setVolume={setVolume} volume={volume} isMute={isMute}/>
-                </div>
-                
-               
-                <div className="timeDisplay">
-                    <div className="timeContents">
-                        <span className="timeCurrent"></span>
-                        <span className="timeSeparator">/</span>
-                        <span className="timeDuration"></span>
+                    <div className="timeDisplay">
+                        <div className="timeContents">
+                            <span className="timeCurrent"></span>
+                            <span className="timeSeparator">/</span>
+                            <span className="timeDuration"></span>
+                        </div>
                     </div>
                 </div>
+                <div className="rightControlsRight">
+                    <button className="cinemaButton videoControlButton"><TbViewportWide /></button>
+                    <button className="fullScreenButton videoControlButton"><FaExpand /></button>
+                </div>
             </div>
-            <div className="rightControlsRight">
-                <button className="cinemaButton videoControlButton"><TbViewportWide /></button>
-                <button className="fullScreenButton videoControlButton"><FaExpand /></button>
-            </div>
+            
             
         </div>
     )

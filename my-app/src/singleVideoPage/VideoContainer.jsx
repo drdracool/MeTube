@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
 import VideoControls from "./VideoControls";
 import Slider from "./Slider";
+import { LiaGalacticRepublic } from "react-icons/lia";
+import "./VideoContainer.css";
 
 
 export default function VideoContainer ({videoId}) {
@@ -17,20 +19,42 @@ export default function VideoContainer ({videoId}) {
     const [isMute, setIsMute] = useState(false);
     const [volume, setVolume] = useState(0.92);
 
+    const [totalDuration, setTotalDuration] = useState(0);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [isSeeking, setIsSeeking] = useState(false);
+
     useEffect(() => {
         if (isPlaying) {
             videoRef.current.play();
-
         } else {
             videoRef.current.pause();
         }
     }, [isPlaying]);
 
+    const handleOnLoad = () => {
+        setTotalDuration(videoRef.current.duration);
+    }
+
+    const handleTimeUpdate = () => {
+        if (videoRef.current && isPlaying && !isSeeking) {
+            console.log("updating current time: " + videoRef.current.currentTime);
+            
+            setCurrentTime(videoRef.current.currentTime);
+        }
+    }
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video && (isSeeking || !isPlaying)) {
+            video.currentTime = currentTime;
+        }
+    }, [currentTime, isSeeking])
+
+    
+
     useEffect(() => {
         if (videoRef.current) {
-            console.log("3 setting new volume to the video: " + volume);
             videoRef.current.volume = volume;
-            console.log("3.5 new video volume: " + videoRef.current.volume);
             if (volume > 0.03) {
                 setIsMute(false);
             } else {
@@ -76,6 +100,8 @@ export default function VideoContainer ({videoId}) {
         setIsMute(!isMute);
     }
 
+
+
     return (
         <div id="videoContainer" className="true" onClick={handleIsPlayingBezel} ref={containerRef}>
             
@@ -83,6 +109,8 @@ export default function VideoContainer ({videoId}) {
                 src={sourceLink} 
                 ref={videoRef}
                 muted={isMute}
+                onLoadedMetadata={handleOnLoad}
+                onTimeUpdate={handleTimeUpdate}
                 // autoPlay={true}
             ></video>
 
@@ -90,8 +118,6 @@ export default function VideoContainer ({videoId}) {
                 {isPlaying ? <HiMiniPlay size="35px" /> : <HiMiniPause size="35px" />}
             </div>
             <div className="videoBottom">
-                <div className="progressBarContainer">
-                </div>
                 <VideoControls 
                     isPlaying={isPlaying}
                     handleIsPlayingButton={handleIsPlayingButton}
@@ -99,6 +125,11 @@ export default function VideoContainer ({videoId}) {
                     handleSetMute={handleSetMute}
                     volume={volume}
                     setVolume={setVolume}
+                    currentTime={currentTime}
+                    totalDuration={totalDuration}
+                    isSeeking={isSeeking}
+                    setCurrentTime={setCurrentTime}
+                    setIsSeeking={setIsSeeking}
                 />
             </div>
         </div>
