@@ -46,15 +46,17 @@ const Slider = ({ref, onClick, onDrag}) => {
         if (rootRef.current?.getAttribute("data-dragging")) {
             const width = updateSliderFillByEvent(e);
 
-            console.log("1 the calculated slider fill width is: " + width);
             onDrag?.(width);
         }
     }
 
     return(
         <div className="slider" ref={rootRef} onMouseUp={handleContainerMouseUp} onMouseMove={handleContainerMouseMove}>
-            <div className="slider-track" onClick={handleClick}></div>
-            <div className="slider-fill"></div>
+            <div className="sliderTrackContainer" onClick={handleClick}>
+                <div className="slider-track"></div>
+                <div className="slider-fill"></div>
+            </div>
+            
             <div className="slider-thumb" onMouseDown={handleThumbMouseDown}></div>
         </div>
     )

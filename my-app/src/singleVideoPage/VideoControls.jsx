@@ -7,7 +7,7 @@ import VolumeSlider from "./VolumeSlider";
 import "./VideoControls.css";
 
 export default function VideoControls({isPlaying, handleIsPlayingButton, isMute, handleSetMute, volume, setVolume}) {
-        
+
     return (
         <div className="videoControls" onClick={(e) => e.stopPropagation()}>
             <div className="leftControls">
@@ -17,7 +17,7 @@ export default function VideoControls({isPlaying, handleIsPlayingButton, isMute,
                 
                 <div className="volumeControl videoControl">
                     {(volume <= 0.05 || isMute) ? <MuteButton handleSetMute={handleSetMute}/> : <NonMuteButton handleSetMute={handleSetMute} volume={volume} isMute={isMute}/>}
-                    <VolumeSlider setVolume={setVolume}/>
+                    <VolumeSlider setVolume={setVolume} volume={volume} isMute={isMute}/>
                 </div>
                 
                
@@ -49,7 +49,6 @@ const NonMuteButton = ({handleSetMute, volume}) => {
     const innerBarRef = useRef();
 
     useEffect(() => {
-        console.log("for non mute button, the volume is: " + volume);
         
         if (volume > 0.5) {
             outerBarRef.current.style.scale = 1;
@@ -68,9 +67,8 @@ const NonMuteButton = ({handleSetMute, volume}) => {
     }, [volume])
 
     return (
-        <svg height="24" viewBox="0 0 24 24" width="24" className="volumeIcon">
+        <svg height="24" viewBox="0 0 24 24" width="24" className="volumeIcon" onClick={handleSetMute}>
             <path 
-            onClick={handleSetMute}
             d="M 11.60 2.08 L 11.48 2.14 L 3.91 6.68 C 3.02 7.21 2.28 7.97 1.77 8.87 C 1.26 9.77 1.00 10.79 1 11.83 V 12.16 L 1.01 12.56 C 1.07 13.52 1.37 14.46 1.87 15.29 C 2.38 16.12 3.08 16.81 3.91 17.31 L 11.48 21.85 C 11.63 21.94 11.80 21.99 11.98 21.99 C 12.16 22.00 12.33 21.95 12.49 21.87 C 12.64 21.78 12.77 21.65 12.86 21.50 C 12.95 21.35 13 21.17 13 21 V 3 C 12.99 2.83 12.95 2.67 12.87 2.52 C 12.80 2.37 12.68 2.25 12.54 2.16 C 12.41 2.07 12.25 2.01 12.08 2.00 C 11.92 1.98 11.75 2.01 11.60 2.08 Z" fill="#fff"></path>
             <path 
             className="inner-bar volumeControlPath" ref={innerBarRef}

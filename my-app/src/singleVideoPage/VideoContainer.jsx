@@ -29,8 +29,8 @@ export default function VideoContainer ({videoId}) {
     useEffect(() => {
         if (videoRef.current) {
             console.log("3 setting new volume to the video: " + volume);
-            
             videoRef.current.volume = volume;
+            console.log("3.5 new video volume: " + videoRef.current.volume);
             if (volume > 0.03) {
                 setIsMute(false);
             } else {
@@ -68,7 +68,11 @@ export default function VideoContainer ({videoId}) {
     }
 
     const handleSetMute = (e) => {
-        e.stopPropagation();
+        if (!isMute) {
+            videoRef.current.volume = 0;
+        } else {
+            videoRef.current.volume = volume;
+        }
         setIsMute(!isMute);
     }
 
