@@ -37,7 +37,6 @@ export default function VideoContainer ({videoId}) {
 
     const handleTimeUpdate = () => {
         if (videoRef.current && isPlaying && !isSeeking) {
-            console.log("updating current time: " + videoRef.current.currentTime);
             
             setCurrentTime(videoRef.current.currentTime);
         }
@@ -99,8 +98,6 @@ export default function VideoContainer ({videoId}) {
         }
         setIsMute(!isMute);
     }
-
-
 
     return (
         <div id="videoContainer" className="true" onClick={handleIsPlayingBezel} ref={containerRef}>

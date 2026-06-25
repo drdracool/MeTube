@@ -14,6 +14,8 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
     }, [currentTime, isSeeking])
 
     const handleMouseUp = () => {
+        console.log("detect mouseup");
+        
         setIsSeeking(false);
     }
 
@@ -36,7 +38,8 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
             <Slider ref={sliderRef} 
             onClick={onPositionChangeByClick} 
             onMouseUp={handleMouseUp}
-            onDrag={onPositionChangeByDrag}/>
+            onDrag={onPositionChangeByDrag}
+            onDragEnd={handleMouseUp}/>
         </div>
     )
 }

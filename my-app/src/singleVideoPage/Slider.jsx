@@ -1,7 +1,7 @@
 import { forwardRef, Ref, useRef, useImperativeHandle } from "react";
 import "./Slider.css";
 
-const Slider = ({ref, onClick, onDrag}) => {
+export default function Slider ({ref, onClick, onDrag, onDragEnd}) {
     useImperativeHandle(ref, () => { 
         return { 
             updateSliderFill(percentageCompleted){ 
@@ -18,6 +18,7 @@ const Slider = ({ref, onClick, onDrag}) => {
 
     const handleContainerMouseUp = () => {
         if (rootRef.current) rootRef.current.removeAttribute("data-dragging", "true");
+        if (onDragEnd) onDragEnd();
     }
 
     function updateSliderFillByEvent (e) {
@@ -45,7 +46,6 @@ const Slider = ({ref, onClick, onDrag}) => {
     const handleContainerMouseMove = (e) => {
         if (rootRef.current?.getAttribute("data-dragging")) {
             const width = updateSliderFillByEvent(e);
-
             onDrag?.(width);
         }
     }
@@ -64,4 +64,3 @@ const Slider = ({ref, onClick, onDrag}) => {
 
 const computeWidth = (xDistance, left, totalWidth) => ((xDistance - left) / totalWidth) * 100;
 
-export default Slider;
