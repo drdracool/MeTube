@@ -14,8 +14,6 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
     }, [currentTime, isSeeking])
 
     const handleMouseUp = () => {
-        console.log("detect mouseup");
-        
         setIsSeeking(false);
     }
 

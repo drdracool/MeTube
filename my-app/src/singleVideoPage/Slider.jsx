@@ -1,4 +1,4 @@
-import { forwardRef, Ref, useRef, useImperativeHandle } from "react";
+import { forwardRef, Ref, useRef, useImperativeHandle, createElement, useState } from "react";
 import "./Slider.css";
 
 export default function Slider ({ref, onClick, onDrag, onDragEnd}) {
@@ -10,15 +10,19 @@ export default function Slider ({ref, onClick, onDrag, onDragEnd}) {
         }; 
     }, []); 
 
+    const [showModal, setShowModal] = useState(false);
+
     const rootRef = useRef();
 
     const handleThumbMouseDown = () => { 
-        if (rootRef.current) rootRef.current.setAttribute("data-dragging", "true");
+        setShowModal(true);
     }
 
     const handleContainerMouseUp = () => {
-        if (rootRef.current) rootRef.current.removeAttribute("data-dragging", "true");
+        console.log("detect mouseup");
+        
         if (onDragEnd) onDragEnd();
+        setShowModal(false);
     }
 
     function updateSliderFillByEvent (e) {
@@ -35,23 +39,23 @@ export default function Slider ({ref, onClick, onDrag, onDragEnd}) {
     }
 
     const handleClick = (e) => {
-        if(rootRef.current) {
+        if(showModal) {
             const width = updateSliderFillByEvent(e);
-            console.log("1 the calculated slider fill width is: " + width);
-            
             onClick?.(width);
         }
     }
 
     const handleContainerMouseMove = (e) => {
-        if (rootRef.current?.getAttribute("data-dragging")) {
+        if (showModal) {
+            console.log("showModal inside handleContainerMouseMove: " + showModal);
             const width = updateSliderFillByEvent(e);
             onDrag?.(width);
         }
     }
 
     return(
-        <div className="slider" ref={rootRef} onMouseUp={handleContainerMouseUp} onMouseMove={handleContainerMouseMove}>
+        <div className="slider" ref={rootRef} onMouseMove={handleContainerMouseMove} onMouseUp={handleContainerMouseUp}>
+            {showModal && <div className="fullScreenModal"></div>}
             <div className="sliderTrackContainer" onClick={handleClick}>
                 <div className="slider-track"></div>
                 <div className="slider-fill"></div>

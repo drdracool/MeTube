@@ -36,6 +36,8 @@ export default function VideoContainer ({videoId}) {
     }
 
     const handleTimeUpdate = () => {
+        console.log("isPlaying: " + isPlaying + " is Seeking: " + isSeeking);
+        
         if (videoRef.current && isPlaying && !isSeeking) {
             
             setCurrentTime(videoRef.current.currentTime);
