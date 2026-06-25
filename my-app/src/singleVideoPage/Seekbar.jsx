@@ -14,6 +14,8 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
     }, [currentTime, isSeeking])
 
     const handleMouseUp = () => {
+        console.log("setting is seeking to false");
+        
         setIsSeeking(false);
     }
 
@@ -27,6 +29,7 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
     const onPositionChangeByDrag = (completedPercentage) => {
         let newCurrentTime = (completedPercentage * totalDuration) / 100;
         newCurrentTime.toFixed(4);
+        
         setCurrentTime(newCurrentTime);
         setIsSeeking(true);
     }
@@ -36,8 +39,7 @@ export default function Seekbar({currentTime, totalDuration, isSeeking, setCurre
             <Slider ref={sliderRef} 
             onClick={onPositionChangeByClick} 
             onMouseUp={handleMouseUp}
-            onDrag={onPositionChangeByDrag}
-            onDragEnd={handleMouseUp}/>
+            onDrag={onPositionChangeByDrag}/>
         </div>
     )
 }
