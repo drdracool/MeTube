@@ -2,7 +2,7 @@ import { FaExpand } from "react-icons/fa6";
 import { IoVolumeMedium, IoVolumeMute } from "react-icons/io5";
 import { TbViewportWide } from "react-icons/tb";
 import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import VolumeSlider from "./VolumeSlider";
 import "./VideoControls.css";
 import Seekbar from "./Seekbar";
@@ -11,6 +11,8 @@ export default function VideoControls({isPlaying,
                     handleIsPlayingButton,isMute, 
                     handleSetMute, volume, setVolume,
                     currentTime, totalDuration, isSeeking, setCurrentTime, setIsSeeking}) {
+
+    const [timeMode, setTimeMode] = useState(true);
 
     return (
         <div className="videoControls" onClick={(e) => e.stopPropagation()}>
@@ -23,7 +25,7 @@ export default function VideoControls({isPlaying,
             <div className="videoBottomControl">
                 <div className="leftControls">
                     <button className="playButton videoControl" onClick={handleIsPlayingButton}>
-                        {isPlaying ? <HiMiniPause /> : <HiMiniPlay />}
+                        {isPlaying ? <HiMiniPause className="pauseIcon controlIcon"/> : <HiMiniPlay className="playIcon controlIcon"/>}
                     </button>
                     
                     <div className="volumeControl videoControl">
@@ -32,17 +34,17 @@ export default function VideoControls({isPlaying,
                     </div>
                     
                 
-                    <div className="timeDisplay">
-                        <div className="timeContents">
-                            <span className="timeCurrent"></span>
+                    <div className="timeDisplay" onClick={() => setTimeMode(!timeMode)}>
+                        <div className="timeContents videoControl">
+                            <span className="timeCurrent">{timeMode ?  convertVideoTimeToDisplay(currentTime) : `-${convertVideoTimeToDisplay(totalDuration - currentTime)}`}</span>
                             <span className="timeSeparator">/</span>
-                            <span className="timeDuration"></span>
+                            <span className="timeDuration">{convertVideoTimeToDisplay(totalDuration)}</span>
                         </div>
                     </div>
                 </div>
                 <div className="rightControlsRight">
-                    <button className="cinemaButton videoControlButton"><TbViewportWide /></button>
-                    <button className="fullScreenButton videoControlButton"><FaExpand /></button>
+                    <button className="cinemaButton rightButton"><TbViewportWide className="controlIcon"/></button>
+                    <button className="fullScreenButton rightButton"><FaExpand className="controlIcon"/></button>
                 </div>
             </div>
             
@@ -51,9 +53,19 @@ export default function VideoControls({isPlaying,
     )
 }
 
+function convertVideoTimeToDisplay(time) {
+    let minutes = Math.floor(time / 60);
+    let seconds = Math.floor(time - minutes * 60);
+    if (seconds < 10) {
+        return `${minutes}:0${seconds}`;
+    } else {
+        return `${minutes}:${seconds}`;
+    }
+}
+
 const MuteButton = ({handleSetMute}) => {
     return (
-        <svg height="24" className="volumeIcon" onClick={handleSetMute} viewBox="0 0 24 24" width="24"><path d="M11.60 2.08L11.48 2.14L3.91 6.68C3.02 7.21 2.28 7.97 1.77 8.87C1.26 9.77 1.00 10.79 1 11.83V12.16L1.01 12.56C1.07 13.52 1.37 14.46 1.87 15.29C2.38 16.12 3.08 16.81 3.91 17.31L11.48 21.85C11.63 21.94 11.80 21.99 11.98 21.99C12.16 22.00 12.33 21.95 12.49 21.87C12.64 21.78 12.77 21.65 12.86 21.50C12.95 21.35 13 21.17 13 21V3C12.99 2.83 12.95 2.67 12.87 2.52C12.80 2.37 12.68 2.25 12.54 2.16C12.41 2.07 12.25 2.01 12.08 2.00C11.92 1.98 11.75 2.01 11.60 2.08ZM4.94 8.4V8.40L11 4.76V19.23L4.94 15.6C4.38 15.26 3.92 14.80 3.58 14.25C3.24 13.70 3.05 13.07 3.00 12.43L3 12.17V11.83C2.99 11.14 3.17 10.46 3.51 9.86C3.85 9.25 4.34 8.75 4.94 8.4ZM21.29 8.29L19 10.58L16.70 8.29L16.63 8.22C16.43 8.07 16.19 7.99 15.95 8.00C15.70 8.01 15.47 8.12 15.29 8.29C15.12 8.47 15.01 8.70 15.00 8.95C14.99 9.19 15.07 9.43 15.22 9.63L15.29 9.70L17.58 12L15.29 14.29C15.19 14.38 15.12 14.49 15.06 14.61C15.01 14.73 14.98 14.87 14.98 15.00C14.98 15.13 15.01 15.26 15.06 15.39C15.11 15.51 15.18 15.62 15.28 15.71C15.37 15.81 15.48 15.88 15.60 15.93C15.73 15.98 15.86 16.01 15.99 16.01C16.12 16.01 16.26 15.98 16.38 15.93C16.50 15.87 16.61 15.80 16.70 15.70L19 13.41L21.29 15.70L21.36 15.77C21.56 15.93 21.80 16.01 22.05 15.99C22.29 15.98 22.53 15.88 22.70 15.70C22.88 15.53 22.98 15.29 22.99 15.05C23.00 14.80 22.93 14.56 22.77 14.36L22.70 14.29L20.41 12L22.70 9.70C22.80 9.61 22.87 9.50 22.93 9.38C22.98 9.26 23.01 9.12 23.01 8.99C23.01 8.86 22.98 8.73 22.93 8.60C22.88 8.48 22.81 8.37 22.71 8.28C22.62 8.18 22.51 8.11 22.39 8.06C22.26 8.01 22.13 7.98 22.00 7.98C21.87 7.98 21.73 8.01 21.61 8.06C21.49 8.12 21.38 8.19 21.29 8.29Z" fill="white"></path></svg>
+        <svg height="24" className="volumeIcon controlIcon" onClick={handleSetMute} viewBox="0 0 24 24" width="24"><path d="M11.60 2.08L11.48 2.14L3.91 6.68C3.02 7.21 2.28 7.97 1.77 8.87C1.26 9.77 1.00 10.79 1 11.83V12.16L1.01 12.56C1.07 13.52 1.37 14.46 1.87 15.29C2.38 16.12 3.08 16.81 3.91 17.31L11.48 21.85C11.63 21.94 11.80 21.99 11.98 21.99C12.16 22.00 12.33 21.95 12.49 21.87C12.64 21.78 12.77 21.65 12.86 21.50C12.95 21.35 13 21.17 13 21V3C12.99 2.83 12.95 2.67 12.87 2.52C12.80 2.37 12.68 2.25 12.54 2.16C12.41 2.07 12.25 2.01 12.08 2.00C11.92 1.98 11.75 2.01 11.60 2.08ZM4.94 8.4V8.40L11 4.76V19.23L4.94 15.6C4.38 15.26 3.92 14.80 3.58 14.25C3.24 13.70 3.05 13.07 3.00 12.43L3 12.17V11.83C2.99 11.14 3.17 10.46 3.51 9.86C3.85 9.25 4.34 8.75 4.94 8.4ZM21.29 8.29L19 10.58L16.70 8.29L16.63 8.22C16.43 8.07 16.19 7.99 15.95 8.00C15.70 8.01 15.47 8.12 15.29 8.29C15.12 8.47 15.01 8.70 15.00 8.95C14.99 9.19 15.07 9.43 15.22 9.63L15.29 9.70L17.58 12L15.29 14.29C15.19 14.38 15.12 14.49 15.06 14.61C15.01 14.73 14.98 14.87 14.98 15.00C14.98 15.13 15.01 15.26 15.06 15.39C15.11 15.51 15.18 15.62 15.28 15.71C15.37 15.81 15.48 15.88 15.60 15.93C15.73 15.98 15.86 16.01 15.99 16.01C16.12 16.01 16.26 15.98 16.38 15.93C16.50 15.87 16.61 15.80 16.70 15.70L19 13.41L21.29 15.70L21.36 15.77C21.56 15.93 21.80 16.01 22.05 15.99C22.29 15.98 22.53 15.88 22.70 15.70C22.88 15.53 22.98 15.29 22.99 15.05C23.00 14.80 22.93 14.56 22.77 14.36L22.70 14.29L20.41 12L22.70 9.70C22.80 9.61 22.87 9.50 22.93 9.38C22.98 9.26 23.01 9.12 23.01 8.99C23.01 8.86 22.98 8.73 22.93 8.60C22.88 8.48 22.81 8.37 22.71 8.28C22.62 8.18 22.51 8.11 22.39 8.06C22.26 8.01 22.13 7.98 22.00 7.98C21.87 7.98 21.73 8.01 21.61 8.06C21.49 8.12 21.38 8.19 21.29 8.29Z" fill="white"></path></svg>
     )
 }
 
@@ -80,7 +92,7 @@ const NonMuteButton = ({handleSetMute, volume}) => {
     }, [volume])
 
     return (
-        <svg height="24" viewBox="0 0 24 24" width="24" className="volumeIcon" onClick={handleSetMute}>
+        <svg height="24" viewBox="0 0 24 24" width="24" className="volumeIcon controlIcon" onClick={handleSetMute}>
             <path 
             d="M 11.60 2.08 L 11.48 2.14 L 3.91 6.68 C 3.02 7.21 2.28 7.97 1.77 8.87 C 1.26 9.77 1.00 10.79 1 11.83 V 12.16 L 1.01 12.56 C 1.07 13.52 1.37 14.46 1.87 15.29 C 2.38 16.12 3.08 16.81 3.91 17.31 L 11.48 21.85 C 11.63 21.94 11.80 21.99 11.98 21.99 C 12.16 22.00 12.33 21.95 12.49 21.87 C 12.64 21.78 12.77 21.65 12.86 21.50 C 12.95 21.35 13 21.17 13 21 V 3 C 12.99 2.83 12.95 2.67 12.87 2.52 C 12.80 2.37 12.68 2.25 12.54 2.16 C 12.41 2.07 12.25 2.01 12.08 2.00 C 11.92 1.98 11.75 2.01 11.60 2.08 Z" fill="#fff"></path>
             <path 

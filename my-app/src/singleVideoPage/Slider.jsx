@@ -54,10 +54,8 @@ export default function Slider ({ref, onClick, onMouseUp, onDrag}) {
     return(
         <div className="slider" ref={rootRef} onMouseMove={handleContainerMouseMove} onMouseUp={handleContainerMouseUp}>
             {showModal && <div className="fullScreenModal" onMouseUp={handleContainerMouseUp}></div>}
-            <div className="sliderTrackContainer" onMouseDown={handleClick}>
-                <div className="slider-track"></div>
-                <div className="slider-fill"></div>
-            </div>
+            <div className="slider-track" onMouseDown={handleClick}></div>
+            <div className="slider-fill"></div>
             
             <div className="slider-thumb" onMouseDown={handleThumbMouseDown} onDrag={handleContainerMouseMove} onDragEnd={handleContainerMouseUp}></div>
         </div>

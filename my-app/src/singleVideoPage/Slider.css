@@ -24,6 +24,15 @@
     position: absolute;
     pointer-events: auto;
     transition: height 0.2s ease;
+
+    &::before {
+        content: "";
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        height: 15px;
+        position: absolute;
+    }
 }
 
 .seekBarContainer .slider-track {
@@ -52,14 +61,13 @@
     background-color: #eee;
     position: absolute;
     left: var(--slider-fill);
-    transform: translate(-50%, 10%);
+    transform: translate(-50%, 0);
 }
 
 .seekBarContainer .slider-thumb{
     height: 15px;
     width: 15px;
     background-color: var(--green);
-    transform: translate(-50%, 15%);
     transition: transform .1s cubic-bezier(.4,0,1,1);
 
     &:hover {
