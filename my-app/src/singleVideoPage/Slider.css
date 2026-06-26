@@ -1,7 +1,6 @@
 .slider {
     --slider-fill: 0%;
     position: relative;
-    height: 30px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -10,10 +9,6 @@
     &.slider-thumb {
         opacity: 1;
     }
-}
-
-.sliderTrackContainer {
-    padding: 10px 0;
 }
 
 .slider-track {
