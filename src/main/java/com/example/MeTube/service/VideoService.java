@@ -43,6 +43,11 @@ public class VideoService {
         return result;
     }
 
+    public VideoInfo getOneVideoInfo(Long id) {
+        VideoEntity video = videoRepository.findVideoById(id);
+        return mapVideoEntityToVideoInfo(video);
+    }
+
     public List<VideoInfo> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keywords) {
         String[] keywordList = keywords.split(" ");
         Set<VideoEntity> result = videoRepository.findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(keywordList[0]);
@@ -98,8 +103,12 @@ public class VideoService {
 
     public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
-        list.forEach(videoEntity -> result.add(new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime())));
+        list.forEach(this::mapVideoEntityToVideoInfo);
         return result;
+    }
+
+    public VideoInfo mapVideoEntityToVideoInfo(VideoEntity videoEntity) {
+        return new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime());
     }
 
     private List<Video> mapVideoEntitiesToVideos(List<VideoEntity> videoEntities) {

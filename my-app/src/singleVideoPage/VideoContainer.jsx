@@ -96,6 +96,10 @@ export default function VideoContainer ({videoId}) {
         setIsMute(!isMute);
     }
 
+    const handleFullScreenRequest = (e) => {
+        videoRef.current.requestFullscreen();
+    }
+
     return (
         <div id="videoContainer" className="true" onClick={handleIsPlayingBezel} ref={containerRef}>
             
@@ -124,6 +128,7 @@ export default function VideoContainer ({videoId}) {
                     isSeeking={isSeeking}
                     setCurrentTime={setCurrentTime}
                     setIsSeeking={setIsSeeking}
+                    handleFullScreenRequest={handleFullScreenRequest}
                 />
             </div>
         </div>

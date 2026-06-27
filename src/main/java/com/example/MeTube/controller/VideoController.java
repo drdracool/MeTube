@@ -78,6 +78,13 @@ public class VideoController {
     }
 
     @CrossOrigin(origins = "*")
+    @PostMapping("/getOneVideoInfo")
+    public VideoInfo getOneVideoInfo(@RequestBody Long id) {
+        System.out.println("Received get request /getOneVideoInfo" + id);
+        return videoService.getOneVideoInfo(id);
+    }
+
+    @CrossOrigin(origins = "*")
     @GetMapping("/search")
     public List<VideoInfo> search(@RequestParam(name="search") String keywords) {
         System.out.println("Received get request /search " + keywords);

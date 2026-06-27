@@ -1,6 +1,5 @@
 import { FaExpand } from "react-icons/fa6";
 import { IoVolumeMedium, IoVolumeMute } from "react-icons/io5";
-import { TbViewportWide } from "react-icons/tb";
 import { HiMiniPlay, HiMiniPause } from "react-icons/hi2";
 import { useEffect, useRef, useState } from "react";
 import VolumeSlider from "./VolumeSlider";
@@ -10,7 +9,8 @@ import Seekbar from "./Seekbar";
 export default function VideoControls({isPlaying, 
                     handleIsPlayingButton,isMute, 
                     handleSetMute, volume, setVolume,
-                    currentTime, totalDuration, isSeeking, setCurrentTime, setIsSeeking}) {
+                    currentTime, totalDuration, isSeeking, setCurrentTime, setIsSeeking,
+                    handleFullScreenRequest}) {
 
     const [timeMode, setTimeMode] = useState(true);
 
@@ -43,8 +43,7 @@ export default function VideoControls({isPlaying,
                     </div>
                 </div>
                 <div className="rightControlsRight">
-                    <button className="cinemaButton rightButton"><TbViewportWide className="controlIcon"/></button>
-                    <button className="fullScreenButton rightButton"><FaExpand className="controlIcon"/></button>
+                    <button className="fullScreenButton rightButton" onClick={handleFullScreenRequest}><FaExpand className="controlIcon"/></button>
                 </div>
             </div>
             

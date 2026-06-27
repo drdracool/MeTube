@@ -1,10 +1,4 @@
-#videoContainer {
-    position: relative;
-    width: fit-content;
-    background-color: var(--gold-brown);
 
-    
-}
 
 #videoContainer.true {
     .videoControls {

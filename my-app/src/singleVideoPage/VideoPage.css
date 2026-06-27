@@ -1,3 +1,46 @@
+#videoContainer {
+    position: relative;
+    width: 80%;
+    background-color: var(--gold-brown);
+    height: 600px;
+}
+
+.videoInfo{
+    margin-top: 20px;
+    width: 80%;
+}
+
+.videoTitle{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.creatorInfo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.creatorInfoText{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.creatorName {
+    font-size: 20px;
+}
+
+.viewsAndTime{
+    color: var(--orange-red-grayer);
+}
+
+.videoPageViews{
+
+}
 
 
-
+.videoPageTime{
+    margin-left: 5px;
+}
