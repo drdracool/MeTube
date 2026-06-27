@@ -79,7 +79,7 @@ export default function UploadModal({setShowModal, reset}) {
                 <div className="uploadGroup">
                     <div className="uploadTitle">Video</div>
                     <label className="customUpload">
-                        <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput"/>
+                        <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput" required/>
                         {!video && <FiUpload className="uploadIcon"/>}
                         {!video && <div>Upload Video</div>}
                         {video && <video controls id="videoPreview" ref={videoRef}></video>}
@@ -91,7 +91,7 @@ export default function UploadModal({setShowModal, reset}) {
                     <label className="customUpload">
                         {!image && <AiOutlinePicture className="uploadIcon"/>}
                         {!image && <div>Upload Image</div>}
-                        <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput"/>
+                        <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput" required/>
                         <img id="imgPreview" ref={imgRef}/>
                     </label>
 
@@ -112,7 +112,7 @@ export default function UploadModal({setShowModal, reset}) {
                 </div>
                 
                 <div id="modalSubmitButtonContainer">
-                    <button type="submit" onClick={(e) => handleForm(e)} id="modalSubmitButton">
+                    <button type="submit" onSubmit={(e) => handleForm(e)} id="modalSubmitButton">
                     Submit
                     </button>
                 </div>

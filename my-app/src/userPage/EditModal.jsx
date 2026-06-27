@@ -10,7 +10,7 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
     const imgRef = useRef();
     const videoRef = useRef();
     const titleRef = useRef();
-    const [title, setTitle] = useState("");
+    const [title, setTitle] = useState(videoInfo.title);
     const [image, setImage] = useState();
 
     const sourceLink = "http://localhost:8080/getOneVideo/" + videoInfo.id.toString();
@@ -32,12 +32,13 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
         
         const data = new FormData();
         data.append("id", videoInfo.id);
-
-        if (title)  data.append("title", title);
-        if (image)  data.append("thumbnail", image);
+        
+        if (title != videoInfo.title)  data.append("title", title);
+        if (image) data.append("thumbnail", image);
         
         setShowEditModal(false);
-        if (title || image) {
+        
+        if (data.get("title") || data.get("image")) {
             submit(data);  
         }
     }
@@ -63,7 +64,7 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
                     setShowModal();
                 }}><RxCross1 /></button>
             </div>
-            <form id="uploadForm">
+            <form id="uploadForm" onSubmit={handleForm}>
                 <div className="uploadGroup">
                     <video 
                     controls
@@ -103,7 +104,8 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
                 </div>
                 
                 <div id="modalSubmitButtonContainer">
-                    <button type="submit" onClick={(e) => handleForm(e)} id="modalSubmitButton">
+                    <button type="submit" 
+                        id="modalSubmitButton">
                     Update
                     </button>
                 </div>
