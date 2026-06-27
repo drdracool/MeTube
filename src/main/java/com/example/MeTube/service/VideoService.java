@@ -38,7 +38,9 @@ public class VideoService {
 
     public List<VideoInfo> getAllVideoInfo() {
         List<VideoEntity> list = videoRepository.findAll();
+        System.out.println(list.size());
         List<VideoInfo> result = mapVideoEntitiesToVideoInfos(list);
+        System.out.println(result.size());
         result.sort(Comparator.comparing(VideoInfo::uploadedTime).reversed());
         return result;
     }
@@ -103,7 +105,7 @@ public class VideoService {
 
     public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
-        list.forEach(this::mapVideoEntityToVideoInfo);
+        list.forEach(videoEntity -> result.add(mapVideoEntityToVideoInfo(videoEntity)));
         return result;
     }
 
