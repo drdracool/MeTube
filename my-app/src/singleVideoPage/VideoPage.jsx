@@ -40,8 +40,8 @@ export default function VideoPage() {
             <Header setShowModal={() => {return;}} />
             <div id="content">
                 <VideoContainer videoId={videoId}/>
-                {videoInfo && <div className="videoInfo">
-                    <div className="videoTitle">{videoInfo.title}</div>
+                {videoInfo && <div className="videoPageVideoInfo">
+                    <div className="videoPageVideoTitle">{videoInfo.title}</div>
                     <div className="creatorInfo">
                         <GiEgyptianProfile className='mainPageProfileLogo'/>
                         <div className="creatorInfoText">

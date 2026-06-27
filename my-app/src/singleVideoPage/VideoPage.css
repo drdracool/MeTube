@@ -5,12 +5,16 @@
     height: 600px;
 }
 
-.videoInfo{
+.videoPageVideoInfo{
     margin-top: 20px;
     width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
 }
 
-.videoTitle{
+.videoPageVideoTitle{
     font-size: 30px;
     font-weight: bold;
 }

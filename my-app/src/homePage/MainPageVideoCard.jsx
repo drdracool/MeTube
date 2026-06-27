@@ -23,9 +23,9 @@ export default function MainPageVideoCard(videoInfo) {
                     <img src={imgLink} className="mainPageVideo"/>
                 </div>
                 <div className="mainPageVideoInfo">
-                    <div className="mainPageVideoInfoTitle">{videoInfo.videoInfo.title}</div>
+                    <GiEgyptianProfile className='mainPageProfileLogo'/>
                     <div className="videoTextInfo">
-                        <GiEgyptianProfile className='mainPageProfileLogo'/>
+                        <div className="mainPageVideoInfoTitle">{videoInfo.videoInfo.title}</div>
                         <span className="mainPageVideoInfoCreatorId">{videoInfo.videoInfo.creatorName}</span>
                         <div className='mainPageVideoInfoViewsAndTime'>
                             <span className="mainPageVideoInfoViews">{videoInfo.videoInfo.views} Views</span>
