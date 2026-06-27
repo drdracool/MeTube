@@ -21,6 +21,7 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
             method: "POST",
             body: data,
         });
+        
         if (response.status == 202) {
             reset();
         }

@@ -49,8 +49,6 @@ export default function UserPage() {
         }
       }, [seed]);
 
-    
-        
     return (
         <div id='bodyContent'>
             <Header setShowModal={setShowUploadModal}/>

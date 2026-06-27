@@ -1,7 +1,7 @@
 import "./VideoDashboardRow.css"
 
 export default function VideoDashboardRow({videoInfo, setShowEditModal, setEditModalInfo}) {
-    
+
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
 
     return (
@@ -11,7 +11,7 @@ export default function VideoDashboardRow({videoInfo, setShowEditModal, setEditM
         }}>
             <div className="videoCell">
                 <div className="tableThumbnailContainer">
-                    <img src={imgLink} className="tableThumbnail"/>
+                    <img src={`${imgLink}?${new Date().getTime()}`} className="tableThumbnail"/>
                 </div>
                 <div className="tableTitle">
                     {limitTitleLength(videoInfo.title)}
