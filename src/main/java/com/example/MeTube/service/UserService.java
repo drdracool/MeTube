@@ -1,7 +1,9 @@
 package com.example.MeTube.service;
 
+import com.example.MeTube.entity.FollowerEntity;
 import com.example.MeTube.entity.UserEntity;
 import com.example.MeTube.model.User;
+import com.example.MeTube.repository.FollowerRepository;
 import com.example.MeTube.repository.UserRepository;
 import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Service;
@@ -15,9 +17,11 @@ import java.util.Map;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final FollowerRepository followerRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, FollowerRepository followerRepository) {
         this.userRepository = userRepository;
+        this.followerRepository = followerRepository;
     };
 
     public boolean createNewUser(User userInput) {
@@ -49,6 +53,25 @@ public class UserService {
             result.put("username", userInput.username());
             result.put("token", token);
             return result;
+        }
+    }
+
+    public boolean isFollowing(String userName, String followerName) {
+        Long userId = userRepository.findByUsername(userName).getId();
+        Long followerId = userRepository.findByUsername(followerName).getId();
+        return followerRepository.existsByUserIdAndFollowerId(userId, followerId);
+    }
+
+    public void toggleFollowing(String userName, String followerName) {
+        Long userId = userRepository.findByUsername(userName).getId();
+        Long followerId = userRepository.findByUsername(followerName).getId();
+        if (followerRepository.existsByUserIdAndFollowerId(userId, followerId)) {
+            followerRepository.deleteByUserIdAndFollowerId(userId, followerId);
+        } else {
+            FollowerEntity follower = new FollowerEntity();
+            follower.setUserId(userId);
+            follower.setFollowerId(followerId);
+            followerRepository.save(follower);
         }
     }
 }

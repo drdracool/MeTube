@@ -27,4 +27,18 @@ public class UserController {
         System.out.println("Received post request /login with body: " + user);
         return userService.login(user);
     }
+
+    @CrossOrigin(origins = "*")
+    @GetMapping("/isFollowing")
+    public boolean isFollowing(@RequestBody String userName, String followerName) {
+        System.out.println("Received post request /isFollowing with body: " + userName + " followed by " + followerName);
+        return userService.isFollowing(userName, followerName);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/toggleFollowing")
+    public void toggleFollowing(@RequestBody String userName, String followerName) {
+        System.out.println("Received post request /toggleFollowing with body: " + userName + " followed by " + followerName);
+        userService.toggleFollowing(userName, followerName);
+    }
 }
