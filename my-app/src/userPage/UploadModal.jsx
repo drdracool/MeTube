@@ -29,6 +29,15 @@ export default function UploadModal({setShowModal, reset}) {
         const username = sessionStorage.getItem("username");
 
         const data = new FormData();
+        
+        if (!video) {
+            alert("Please select a video");
+            return;
+        } else if (!image) {
+            alert("Please select an image");
+            return;
+        } 
+        
         data.append("video", video);
         data.append("title", title);
         data.append("creatorName", username);
@@ -75,11 +84,11 @@ export default function UploadModal({setShowModal, reset}) {
                 }}><RxCross1 /></button>
             </div>
             
-            <form id="uploadForm">
+            <form id="uploadForm" onSubmit={handleForm}> 
                 <div className="uploadGroup">
                     <div className="uploadTitle">Video</div>
                     <label className="customUpload">
-                        <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput" required/>
+                        <input type="file" name="video" onChange={handleVideoChange} id="videoUploadInput" className="uploadInput"/>
                         {!video && <FiUpload className="uploadIcon"/>}
                         {!video && <div>Upload Video</div>}
                         {video && <video controls id="videoPreview" ref={videoRef}></video>}
@@ -91,7 +100,7 @@ export default function UploadModal({setShowModal, reset}) {
                     <label className="customUpload">
                         {!image && <AiOutlinePicture className="uploadIcon"/>}
                         {!image && <div>Upload Image</div>}
-                        <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput" required/>
+                        <input type="file" name="image" onChange={handleImageChange} id="imageUploadInput" className="uploadInput"/>
                         <img id="imgPreview" ref={imgRef}/>
                     </label>
 
@@ -112,7 +121,7 @@ export default function UploadModal({setShowModal, reset}) {
                 </div>
                 
                 <div id="modalSubmitButtonContainer">
-                    <button type="submit" onSubmit={(e) => handleForm(e)} id="modalSubmitButton">
+                    <button type="submit" id="modalSubmitButton">
                     Submit
                     </button>
                 </div>
