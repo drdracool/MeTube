@@ -41,11 +41,11 @@ public class VideoController {
         return videoService.getAllVideos();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     @GetMapping(value = "/getOneVideo/{id}", produces = "video/mp4")
     public ResponseEntity<Resource> streamVideo(@RequestHeader(value = "Range", required = false) String rangeHeader,
                                               @PathVariable Long id) throws Exception {
-
+        System.out.println("Received get request /getOneVideo: " + id);
         Blob blob = videoService.getOneVideo(id);
         if (blob == null) {
             return ResponseEntity.notFound().build();

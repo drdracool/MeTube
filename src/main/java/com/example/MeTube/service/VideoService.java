@@ -31,7 +31,11 @@ public class VideoService {
     }
 
     public Blob getOneVideo(long id) {
-        return videoRepository.findVideoById(id).getVideoContent();
+        VideoEntity video = videoRepository.findVideoById(id);
+        Integer newViews = video.getViews() + 1;
+        video.setViews(newViews);
+        videoRepository.save(video);
+        return video.getVideoContent();
     }
 
     public Blob getOneVideoThumbnail(long id) {return videoRepository.findVideoById(id).getThumbnail();}

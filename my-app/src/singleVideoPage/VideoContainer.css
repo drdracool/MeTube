@@ -1,6 +1,7 @@
 
 
 #videoContainer.true {
+    border-radius: 12px;
     .videoControls {
         opacity: 0;
     }
@@ -11,6 +12,7 @@
 }
 
 #videoContainer.false {
+    border-radius: 12px;
     .videoControls {
         opacity: 1;
     }
