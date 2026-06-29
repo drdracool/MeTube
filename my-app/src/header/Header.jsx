@@ -10,7 +10,7 @@ import './Header.css'
 import PopUp from "./PopUp";
 import LoggedinSection from "./LoggedinSection";
 
-export default function Header({setShowModal}) {
+export default function Header({setShowModal=null}) {
     let navigate = useNavigate();
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();

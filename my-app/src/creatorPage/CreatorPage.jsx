@@ -5,6 +5,7 @@ import SubscriptionButton from "../components/SubscriptionButton";
 import "./CreatorPage.css";
 import { TbSeedling } from "react-icons/tb";
 import VideoDashboardRow from "../userPage/VideoDashboardRow";
+import Header from "../header/Header";
 
 export default function CreatorPage() {
     const [subsCount, setSubsCount] = useState();
@@ -100,24 +101,26 @@ const navigateToVideo = ({id}) => {
 }
 
 return (
-    <div>
-        <div className="creatorPageHeader">
-            <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
-            <div className="creatorPageInfo">
-                <div className="creatorPageName"></div>
-                <div className="subsAndVideos">
-                    <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
-                    <span className="creatorPageVideoCount">{videoCount} videos</span>
+    <div id='bodyContent'>
+        <Header/>
+        <div id='content'>
+            <div className="creatorPageHeader">
+                <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
+                <div className="creatorPageInfo">
+                    <div className="creatorPageName"></div>
+                    <div className="subsAndVideos">
+                        <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
+                        <span className="creatorPageVideoCount">{videoCount} videos</span>
+                    </div>
+                    
+                    <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
                 </div>
-                
-                <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
+                <div className="creatorVideos">
+                    {videoInfos?.map((videoInfo) => {
+                        return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo}/>
+                    })}
+                </div>
             </div>
-            <div className="creatorVideos">
-                {videoInfos?.map((videoInfo) => {
-                    return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo}/>
-                })}
-            </div>
-            
         </div>
     </div>
 )
