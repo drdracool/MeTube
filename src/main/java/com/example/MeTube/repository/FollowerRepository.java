@@ -9,4 +9,10 @@ public interface FollowerRepository extends CrudRepository<FollowerEntity, Long>
     long deleteByUserIdAndFollowerId(Long userId, Long followerId);
 
     boolean existsByUserIdAndFollowerId(Long userId, Long followerId);
-}
+
+    long countByUserId(Long userId);
+
+};
+
+
+

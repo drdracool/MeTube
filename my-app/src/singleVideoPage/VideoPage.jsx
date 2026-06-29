@@ -67,7 +67,10 @@ export default function VideoPage() {
                     <div className="creatorInfo">
                         <GiEgyptianProfile className='mainPageProfileLogo'/>
                         <div className="creatorInfoText">
-                            <div className="creatorName">{videoInfo.creatorName}</div>
+                            <div className="creatorName" onClick={(e) => {
+                                e.stopPropagation();
+                                navigate(`/creatorPage/${videoInfo.creatorName}`)
+                            }}>{videoInfo.creatorName}</div>
                             <div className="viewsAndTime">
                                 <span className="videoPageViews">{videoInfo.views} views</span>
                                 <span className="videoPageTime">{calculateUploadedTime(videoInfo.uploadedTime)}</span>

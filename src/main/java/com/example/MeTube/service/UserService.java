@@ -76,4 +76,9 @@ public class UserService {
             return 1;
         }
     }
+
+    public long getSubsCount(String userName) {
+        Long userId = userRepository.findByUsername(userName).getId();
+        return followerRepository.countByUserId(userId);
+    }
 }

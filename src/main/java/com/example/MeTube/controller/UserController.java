@@ -44,4 +44,11 @@ public class UserController {
         System.out.println("Received post request /toggleFollowing with body: " + json.get("userName") + " followed by " + json.get("followerName"));
         return userService.toggleFollowing(json.get("userName").asString(), json.get("followerName").asString());
     }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getSubsCount")
+    public long getSubsCount(@RequestBody String creatorName) {
+        System.out.println("Received post request /getSubsCount with body: " + creatorName);
+        return userService.getSubsCount(creatorName);
+    }
 }

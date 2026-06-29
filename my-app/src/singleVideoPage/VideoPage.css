@@ -35,6 +35,11 @@
 
 .creatorName {
     font-size: 20px;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--gold-brown);
+    }
 }
 
 .viewsAndTime{

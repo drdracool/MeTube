@@ -24,7 +24,10 @@ export default function SearchResultVideoCard({videoInfo}) {
                 </div>
                 <div className='videoInfoCreator'>
                     <GiEgyptianProfile className='profileLogo'/>
-                    <span className="videoInfoCreatorId">{videoInfo.creatorName}</span>
+                    <span className="videoInfoCreatorId creatorName" onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/creatorPage/${videoInfo.creatorName}`)
+                    }}>{videoInfo.creatorName}</span>
                 </div>
                 
                 

@@ -3,7 +3,7 @@ import { GoBell } from "react-icons/go";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
-export default function SubscriptionButton({userName, followerName}) {
+export default function SubscriptionButton({userName, followerName, reset=null}) {
     const [subStatus, setSubStatus] = useState();
 
     const toggleSub = async() => {
@@ -22,6 +22,9 @@ export default function SubscriptionButton({userName, followerName}) {
                 }
                 const data = await response.text();
                 setSubStatus(data);
+                if (reset) {
+                    reset();
+                } 
             } catch (error) {
                 console.log(error);
             }
@@ -30,6 +33,8 @@ export default function SubscriptionButton({userName, followerName}) {
 
     useEffect(() => {
         const handleGetSubStatus = async() => {{
+            console.log(userName);
+            console.log(followerName);
             try {
                 const response = await fetch("http://localhost:8080/isFollowing", {
                     method:"POST",

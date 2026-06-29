@@ -1,8 +1,62 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import { GiEgyptianProfile } from "react-icons/gi";
+import SubscriptionButton from "../components/SubscriptionButton";
 import "./CreatorPage.css";
+import { TbSeedling } from "react-icons/tb";
 
 export default function CreatorPage() {
+    const [subsCount, setSubsCount] = useState();
+    const [seed, setSeed] = useState(1);
+
+    const reset = () => {
+        setSeed(Math.random());
+    }
+
+    const username = sessionStorage.getItem("username");
+    
+    const params = useParams();
+    const creatorName = params.creatorName;
+
+    useEffect(() => {
+        const handleGetSubsCount = async() => {{
+            try {
+                const response = await fetch("http://localhost:8080/getSubsCount", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/text",
+                    },
+                    body: creatorName
+                });
+                
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.json();
+                
+                setSubsCount(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+        handleGetSubsCount();
+    }, [seed]);
 
     return (
-        <div></div>
+        <div>
+            <div className="creatorPageHeader">
+                <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
+                <div className="creatorPageInfo">
+                    <div className="creatorPageName"></div>
+                    <div className="creatorPageSubs">{subsCount}</div>
+                    <div className="creatorPageVideoCount"></div>
+                    <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
+                </div>
+                <div className="creatorVideos">
+
+                </div>
+                
+            </div>
+        </div>
     )
 }
