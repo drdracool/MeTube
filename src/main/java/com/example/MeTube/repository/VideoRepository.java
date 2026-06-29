@@ -19,4 +19,6 @@ public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
     Set<VideoEntity> findByTitleContainsIgnoreCaseOrderByUploadedTimeDesc(String keyword);
 
     List<VideoEntity> findByCreatorIdOrderByUploadedTimeDesc(Long creatorId);
+
+    long countByCreatorId(Long creatorId);
 }

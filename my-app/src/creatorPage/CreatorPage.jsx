@@ -7,6 +7,7 @@ import { TbSeedling } from "react-icons/tb";
 
 export default function CreatorPage() {
     const [subsCount, setSubsCount] = useState();
+    const [videoCount, setVideoCount] = useState();
     const [seed, setSeed] = useState(1);
 
     const reset = () => {
@@ -39,8 +40,34 @@ export default function CreatorPage() {
                 console.log(error);
             }
         }}
+        
         handleGetSubsCount();
+        
     }, [seed]);
+
+    useEffect(() => {
+        const handleGetVideoCount = async() => {{
+            try {
+                const response = await fetch("http://localhost:8080/getCreatorVideoCount", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/text",
+                    },
+                    body: creatorName
+                });
+                
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.json();
+                
+                setVideoCount(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+        handleGetVideoCount();
+    }, [])
 
     return (
         <div>
@@ -48,8 +75,11 @@ export default function CreatorPage() {
                 <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
                 <div className="creatorPageInfo">
                     <div className="creatorPageName"></div>
-                    <div className="creatorPageSubs">{subsCount}</div>
-                    <div className="creatorPageVideoCount"></div>
+                    <div className="subsAndVideos">
+                        <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
+                        <span className="creatorPageVideoCount">{videoCount} videos</span>
+                    </div>
+                    
                     <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
                 </div>
                 <div className="creatorVideos">

@@ -120,4 +120,11 @@ public class VideoController {
         System.out.println("Received get request /getUserVideos " + username);
         return videoService.findByCreatorIdOrderByUploadedTimeDesc(username);
     }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getCreatorVideoCount")
+    public long getCreatorVideoCount(@RequestBody String creatorName) {
+        System.out.println("Received post request /getCreatorVideoCount with body: " + creatorName);
+        return videoService.getCreatorVideoCount(creatorName);
+    }
 }

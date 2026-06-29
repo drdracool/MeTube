@@ -107,13 +107,18 @@ public class VideoService {
         videoRepository.save(video);
     }
 
-    public List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
+    public long getCreatorVideoCount(String creatorName) {
+        Long userId = userRepository.findByUsername(creatorName).getId();
+        return videoRepository.countByCreatorId(userId);
+    }
+
+    private List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
         list.forEach(videoEntity -> result.add(mapVideoEntityToVideoInfo(videoEntity)));
         return result;
     }
 
-    public VideoInfo mapVideoEntityToVideoInfo(VideoEntity videoEntity) {
+    private VideoInfo mapVideoEntityToVideoInfo(VideoEntity videoEntity) {
         return new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime());
     }
 
