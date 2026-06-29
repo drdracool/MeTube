@@ -107,7 +107,7 @@ return (
             <div className="creatorPageHeader">
                 <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
                 <div className="creatorPageInfo">
-                    <div className="creatorPageName"></div>
+                    <div className="creatorPageName">{creatorName}</div>
                     <div className="subsAndVideos">
                         <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
                         <span className="creatorPageVideoCount">{videoCount} videos</span>
@@ -115,11 +115,12 @@ return (
                     
                     <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
                 </div>
-                <div className="creatorVideos">
+                
+            </div>
+            <div className="creatorVideos">
                     {videoInfos?.map((videoInfo) => {
                         return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo}/>
                     })}
-                </div>
             </div>
         </div>
     </div>
