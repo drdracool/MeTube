@@ -5,16 +5,16 @@ import { RxCross1 } from "react-icons/rx";
 import { FiUpload } from "react-icons/fi";
 import { AiOutlinePicture } from "react-icons/ai";
 
-export default function EditModal({setShowModal, reset, setShowEditModal, videoInfo}) {
+export default function EditModal({editModalVideoInfo, reset, setEditModalVideoInfo}) {
     
     const imgRef = useRef();
     const videoRef = useRef();
     const titleRef = useRef();
-    const [title, setTitle] = useState(videoInfo.title);
+    const [title, setTitle] = useState(editModalVideoInfo.title);
     const [image, setImage] = useState();
 
-    const sourceLink = "http://localhost:8080/getOneVideo/" + videoInfo.id.toString();
-    const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
+    const sourceLink = "http://localhost:8080/getOneVideo/" + editModalVideoInfo.id.toString();
+    const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + editModalVideoInfo.id.toString();
 
     const submit = async(data) =>  {
         const response = await fetch("http://localhost:8080/updateVideo", {
@@ -31,12 +31,12 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
         e.preventDefault();
         
         const data = new FormData();
-        data.append("id", videoInfo.id);
+        data.append("id", editModalVideoInfo.id);
         
-        if (title != videoInfo.title)  data.append("title", title);
+        if (title != editModalVideoInfo.title)  data.append("title", title);
         if (image) data.append("thumbnail", image);
         
-        setShowEditModal(false);
+        setEditModalVideoInfo("");
         
         if (data.get("title") || data.get("image")) {
             submit(data);  
@@ -61,7 +61,7 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
         <div id='uploadModal'>
             <div id="closeModalButtonContainer">
                 <button id="closeModalButton" onClick={() => {
-                    setShowModal();
+                    setEditModalVideoInfo("");
                 }}><RxCross1 /></button>
             </div>
             <form id="uploadForm" onSubmit={handleForm}>
@@ -95,7 +95,7 @@ export default function EditModal({setShowModal, reset, setShowEditModal, videoI
                     name="title"
                     id="titleUploadInput"
                     placeholder="Add a title that describes your video"
-                    defaultValue={videoInfo.title}
+                    defaultValue={editModalVideoInfo.title}
                     maxLength={100}
                     required
                     ref={titleRef}

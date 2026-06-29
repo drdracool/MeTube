@@ -1,0 +1,8 @@
+.subscribeButton {
+    background-color: var(--orange-red-grayer);
+    color: var(--light-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}

@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import './VideoPage.css';
 import Header from '../header/Header'
@@ -6,11 +6,13 @@ import VideoControls from "./VideoControls";
 import VideoContainer from "./VideoContainer";
 import { GiEgyptianProfile } from "react-icons/gi";
 import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
+import SubscriptionButton from "../components/SubscriptionButton";
 
 export default function VideoPage() {
     const { videoId } = useParams();
 
     const [videoInfo, setVideoInfo] = useState();
+    const [subscribeAreaStatus, setSubscribeAreaStatus] = useState();
 
     useEffect(() => {
         const handleGetVideoInfo = async() => { {
@@ -26,13 +28,33 @@ export default function VideoPage() {
                 throw new Error("Response status: " + response.status);
             }
             const data = await response.json();
+            
             setVideoInfo(data);
+            return data;
         } catch (error) {
             console.log(error);
         }
         }}
-        handleGetVideoInfo();
+
+       handleGetVideoInfo();
+        
     }, []);
+
+    useEffect(() => {
+        const handleSubscribeAreaStatus = () => { {
+            if (!videoInfo) return;
+            if (sessionStorage.getItem("username")) {
+                if (sessionStorage.getItem("username") == videoInfo.creatorName) {
+                    setSubscribeAreaStatus(0);
+                } else {
+                    setSubscribeAreaStatus(1);
+                }
+            } else {
+                setSubscribeAreaStatus(2);
+            }
+        }}
+        handleSubscribeAreaStatus();
+    },[videoInfo])
 
 
     return (
@@ -51,13 +73,46 @@ export default function VideoPage() {
                                 <span className="videoPageTime">{calculateUploadedTime(videoInfo.uploadedTime)}</span>
                             </div>
                         </div>
-                        
+                        <SubscribeArea status={subscribeAreaStatus} videoInfo={videoInfo}/>
                     </div>
                 </div>}
-                
-                
             </div>
         </div>
     )
 }
+
+const SubscribeArea = ({status, videoInfo}) => {
+    const navigate = useNavigate();
+    if (status == 0) {
+        return <EditButton videoInfo={videoInfo}/>
+    } else if (status == 1) {
+        return  <SubscriptionButton status={0} />
+    } else if (status == 2) {
+        return (
+            <div>
+                <JoinButton />
+                <SubscriptionButton status={0} />
+            </div>
+        )
+    }
+}
+
+const EditButton = ({videoInfo}) => {
+    let navigate = useNavigate();
+    const username = sessionStorage.getItem("username");
+    return (
+        <button className="editButton subscribeButton" onClick={() => {
+            if (window.location.pathname != "/userPage") {
+                navigate(`/userPage/${username}`, { state: { editModalVideoInfo: videoInfo } });
+            }
+        }}>Edit video</button>
+    )
+}
+
+const JoinButton = () => {
+    return (
+        <button className="joinButton subscribeButton">Join</button>
+    )
+}
+
 

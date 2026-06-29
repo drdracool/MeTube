@@ -8,7 +8,6 @@ import UploadModal from "../userPage/UploadModal";
 export default function LoggedinSection ({username, handleLogout, setShowModal}) {
     let navigate = useNavigate();
     const [showPopUp, setShowPopUp] = useState(false);
-    
 
     function togglePopUp () {
         setShowPopUp(!showPopUp);

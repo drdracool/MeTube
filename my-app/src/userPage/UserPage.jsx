@@ -15,9 +15,9 @@ export default function UserPage() {
     }
 
     const {state} = useLocation();
+
     const [showUploadModal, setShowUploadModal] = useState(state ? state.showModalValue : false);
-    const [showEditModal, setShowEditModal] = useState();
-    const [editModalInfo, setEditModalInfo] = useState();
+    const [editModalVideoInfo, setEditModalVideoInfo] = useState(state ? state.editModalVideoInfo : "");
     const [videoInfos, setVideoInfos] = useState();
 
     useEffect(() => {
@@ -63,14 +63,14 @@ export default function UserPage() {
                         </div>
                         <div id="userPageResultList" key={seed}>
                             {videoInfos?.map((videoInfo) => {
-                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} setShowEditModal={setShowEditModal} setEditModalInfo={setEditModalInfo}/>
+                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} setEditModalVideoInfo={setEditModalVideoInfo}/>
                             })}
                         </div>
                     </div>
                 </div>
              </div>
                 {showUploadModal && <UploadModal setShowModal={setShowUploadModal} reset={reset}/>}
-                {showEditModal && <EditModal setShowModal={setShowEditModal} reset={reset} setShowEditModal={setShowEditModal} videoInfo={editModalInfo}/>}
+                {editModalVideoInfo && <EditModal editModalVideoInfo={editModalVideoInfo} reset={reset} setEditModalVideoInfo={setEditModalVideoInfo}/>}
         </div>
     )
     
