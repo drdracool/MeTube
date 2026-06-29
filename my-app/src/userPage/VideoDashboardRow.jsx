@@ -1,12 +1,17 @@
 import "./VideoDashboardRow.css"
+import { useNavigate } from "react-router";
 
-export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo}) {
-
+export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null}) {
+    const navigate = useNavigate();
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
 
     return (
         <div className="tableRow" onClick={() => {
-            setEditModalVideoInfo(videoInfo);
+            if (setEditModalVideoInfo) {
+                setEditModalVideoInfo(videoInfo);
+            } else {
+                navigate(`/videos/${videoInfo.id}`)
+            }
         }}>
             <div className="videoCell">
                 <div className="tableThumbnailContainer">

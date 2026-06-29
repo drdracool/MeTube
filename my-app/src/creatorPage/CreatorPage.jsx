@@ -4,10 +4,12 @@ import { GiEgyptianProfile } from "react-icons/gi";
 import SubscriptionButton from "../components/SubscriptionButton";
 import "./CreatorPage.css";
 import { TbSeedling } from "react-icons/tb";
+import VideoDashboardRow from "../userPage/VideoDashboardRow";
 
 export default function CreatorPage() {
     const [subsCount, setSubsCount] = useState();
     const [videoCount, setVideoCount] = useState();
+    const [videoInfos, setVideoInfos] = useState();
     const [seed, setSeed] = useState(1);
 
     const reset = () => {
@@ -69,24 +71,54 @@ export default function CreatorPage() {
         handleGetVideoCount();
     }, [])
 
-    return (
-        <div>
-            <div className="creatorPageHeader">
-                <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
-                <div className="creatorPageInfo">
-                    <div className="creatorPageName"></div>
-                    <div className="subsAndVideos">
-                        <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
-                        <span className="creatorPageVideoCount">{videoCount} videos</span>
-                    </div>
-                    
-                    <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
-                </div>
-                <div className="creatorVideos">
+    useEffect(() => {
+        const handleGetAllVideoInfo = async() => { {
+        try {
+            const response = await fetch("http://localhost:8080/getUserVideos", {
+                method:"POST",
+                headers: {
+                    "Content-Type": "text/plain",
+                },
+                body: creatorName
+            });
+            if (!response.ok) {
+                throw new Error("Response status: " + response.status);
+            }
+            const data = await response.json();
+            setVideoInfos(data);
+        } catch (error) {
+            console.log(error);
+        }
+        }}
+        handleGetAllVideoInfo();
+      }, []);
 
+    
+const navigateToVideo = ({id}) => {
+    const navigate = useNavigate();
+    navigate(`/videos/${id}`);
+}
+
+return (
+    <div>
+        <div className="creatorPageHeader">
+            <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
+            <div className="creatorPageInfo">
+                <div className="creatorPageName"></div>
+                <div className="subsAndVideos">
+                    <span className="creatorPageSubs">{subsCount} subscriber(s)</span>
+                    <span className="creatorPageVideoCount">{videoCount} videos</span>
                 </div>
                 
+                <SubscriptionButton userName={creatorName} followerName={username} reset={reset}/>
             </div>
+            <div className="creatorVideos">
+                {videoInfos?.map((videoInfo) => {
+                    return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo}/>
+                })}
+            </div>
+            
         </div>
-    )
+    </div>
+)
 }
