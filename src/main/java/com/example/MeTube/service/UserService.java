@@ -62,16 +62,18 @@ public class UserService {
         return followerRepository.existsByUserIdAndFollowerId(userId, followerId);
     }
 
-    public void toggleFollowing(String userName, String followerName) {
+    public Integer toggleFollowing(String userName, String followerName) {
         Long userId = userRepository.findByUsername(userName).getId();
         Long followerId = userRepository.findByUsername(followerName).getId();
         if (followerRepository.existsByUserIdAndFollowerId(userId, followerId)) {
             followerRepository.deleteByUserIdAndFollowerId(userId, followerId);
+            return 0;
         } else {
             FollowerEntity follower = new FollowerEntity();
             follower.setUserId(userId);
             follower.setFollowerId(followerId);
             followerRepository.save(follower);
+            return 1;
         }
     }
 }

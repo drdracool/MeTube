@@ -73,7 +73,7 @@ export default function VideoPage() {
                                 <span className="videoPageTime">{calculateUploadedTime(videoInfo.uploadedTime)}</span>
                             </div>
                         </div>
-                        <SubscribeArea status={subscribeAreaStatus} videoInfo={videoInfo}/>
+                        <SubscribeArea status={subscribeAreaStatus} videoInfo={videoInfo} creatorName={videoInfo.creatorName}/>
                     </div>
                 </div>}
             </div>
@@ -81,17 +81,18 @@ export default function VideoPage() {
     )
 }
 
-const SubscribeArea = ({status, videoInfo}) => {
+const SubscribeArea = ({status, videoInfo, creatorName}) => {
     const navigate = useNavigate();
+    const username = sessionStorage.getItem("username");
     if (status == 0) {
         return <EditButton videoInfo={videoInfo}/>
     } else if (status == 1) {
-        return  <SubscriptionButton status={0} />
+        return  <SubscriptionButton userName={creatorName} followerName={username} />
     } else if (status == 2) {
         return (
             <div>
                 <JoinButton />
-                <SubscriptionButton status={0} />
+                <SubscriptionButton userName={creatorName} followerName={username} />
             </div>
         )
     }

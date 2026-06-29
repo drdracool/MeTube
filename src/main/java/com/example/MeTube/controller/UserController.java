@@ -2,7 +2,9 @@ package com.example.MeTube.controller;
 
 import com.example.MeTube.model.User;
 import com.example.MeTube.service.UserService;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.JsonNode;
 
 @RestController
 public class UserController {
@@ -29,16 +31,17 @@ public class UserController {
     }
 
     @CrossOrigin(origins = "*")
-    @GetMapping("/isFollowing")
-    public boolean isFollowing(@RequestBody String userName, String followerName) {
-        System.out.println("Received post request /isFollowing with body: " + userName + " followed by " + followerName);
-        return userService.isFollowing(userName, followerName);
+    @PostMapping("/isFollowing")
+    public boolean isFollowing(@RequestBody JsonNode json) {
+        System.out.println("Received post request /isFollowing with body: " + json.get("userName") + " followed by " + json.get("followerName"));
+        return userService.isFollowing(json.get("userName").asString(), json.get("followerName").asString());
     }
 
     @CrossOrigin(origins = "*")
+    @Transactional
     @PostMapping("/toggleFollowing")
-    public void toggleFollowing(@RequestBody String userName, String followerName) {
-        System.out.println("Received post request /toggleFollowing with body: " + userName + " followed by " + followerName);
-        userService.toggleFollowing(userName, followerName);
+    public Integer toggleFollowing(@RequestBody JsonNode json) {
+        System.out.println("Received post request /toggleFollowing with body: " + json.get("userName") + " followed by " + json.get("followerName"));
+        return userService.toggleFollowing(json.get("userName").asString(), json.get("followerName").asString());
     }
 }

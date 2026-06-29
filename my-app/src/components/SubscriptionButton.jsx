@@ -1,23 +1,93 @@
 import "./SubscriptionButton.css"
 import { GoBell } from "react-icons/go";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
-export default function SubscriptionButton({status}) {
-    if (status == 0) {
-        return <NotSubscribed />;
-    } else if (status == 1) {
-        return <SubscribedShort />;
+export default function SubscriptionButton({userName, followerName}) {
+    const [subStatus, setSubStatus] = useState();
+
+    const toggleSub = async() => {
+        {
+            try {
+                const response = await fetch("http://localhost:8080/toggleFollowing", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({"userName": userName, "followerName": followerName})
+                });
+                
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.text();
+                setSubStatus(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
+
+    useEffect(() => {
+        const handleGetSubStatus = async() => {{
+            try {
+                const response = await fetch("http://localhost:8080/isFollowing", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({"userName": userName, "followerName": followerName})
+                });
+                
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.json();
+                
+                switch (data) {
+                    case true:
+                        setSubStatus(1);
+                    case false:
+                        setSubStatus(0);
+                    default:
+                        break;
+                }
+                setSubStatus(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+
+        if (followerName == "") {
+            setSubStatus(-1);
+        } else {
+            handleGetSubStatus();
+        }
+    }, []);
+    
+    if (subStatus == -1) {
+        return <NotSubscribed handleOnClick={redirectToLogin} />;
+    } else if (subStatus == 0) {
+        return <NotSubscribed handleOnClick={toggleSub} />;
+    } else if (subStatus == 1) {
+        return <SubscribedFull handleOnClick={toggleSub}/>;
     }
 }
 
-const NotSubscribed = () => {
+const redirectToLogin = () => {
+    var navigate = useNavigate();
+    navigate("/signin");
+}
+
+const NotSubscribed = ({handleOnClick}) => {
     return (
-        <button className="notSubscribedButton subscribeButton">Subscribe</button>
+        <button className="notSubscribedButton subscribeButton" onClick={handleOnClick}>Subscribe</button>
     )
 }
 
-const SubscribedShort = () => {
+const SubscribedFull = ({handleOnClick}) => {
     return (
-        <button className="subScribedLong subscribeButton">
+        <button className="subScribedLong subscribeButton" onClick={handleOnClick}>
             <GoBell />
             <span>Subscribed</span>
         </button>
