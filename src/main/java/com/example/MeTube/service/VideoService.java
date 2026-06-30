@@ -1,8 +1,11 @@
 package com.example.MeTube.service;
 
+import com.example.MeTube.entity.FollowerEntity;
+import com.example.MeTube.entity.LikeEntity;
 import com.example.MeTube.entity.VideoEntity;
 import com.example.MeTube.model.Video;
 import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.LikeRepository;
 import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.repository.VideoRepository;
 import org.hibernate.Hibernate;
@@ -19,10 +22,12 @@ import java.util.*;
 public class VideoService {
     private final VideoRepository videoRepository;
     private final UserRepository userRepository;
+    private final LikeRepository likeRepository;
 
-    public VideoService(VideoRepository videoRepository, UserRepository userRepository){
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository, LikeRepository likeRepository){
         this.videoRepository = videoRepository;
         this.userRepository = userRepository;
+        this.likeRepository = likeRepository;
     }
 
     public List<Video> getAllVideos() {
@@ -108,8 +113,27 @@ public class VideoService {
     }
 
     public long getCreatorVideoCount(String creatorName) {
+        System.out.println("findByUsername for getCreatorVideoCount: " + creatorName);
         Long userId = userRepository.findByUsername(creatorName).getId();
         return videoRepository.countByCreatorId(userId);
+    }
+
+    public long toggleLike(Long videoId, String userName) {
+        System.out.println("findByUsername for toggleLike: " + userName);
+        Long userId = userRepository.findByUsername(userName).getId();
+        if (likeRepository.existsByUserIdAndVideoId(userId, videoId)) {
+            likeRepository.deleteByUserIdAndVideoId(userId, videoId);
+        } else {
+            LikeEntity like = new LikeEntity();
+            like.setUserId(userId);
+            like.setVideoId(videoId);
+            likeRepository.save(like);
+        }
+        return likeRepository.countByVideoId(videoId);
+    }
+
+    public long getLikes(Long id) {
+        return likeRepository.countByVideoId(id);
     }
 
     private List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {

@@ -21,6 +21,14 @@
 }
 
 .creatorInfo {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.creatorInfoLeft {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -49,4 +57,7 @@
 
 .videoPageTime{
     margin-left: 5px;
+}
+
+.videoPageLikeButton{
 }

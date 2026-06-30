@@ -7,37 +7,61 @@ import VideoContainer from "./VideoContainer";
 import { GiEgyptianProfile } from "react-icons/gi";
 import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
 import SubscriptionButton from "../components/SubscriptionButton";
+import { BsHandThumbsUp } from "react-icons/bs";
 
 export default function VideoPage() {
+    let navigate = useNavigate();
     const { videoId } = useParams();
 
     const [videoInfo, setVideoInfo] = useState();
+    const [videoLikes, setVideoLikes] = useState();
     const [subscribeAreaStatus, setSubscribeAreaStatus] = useState();
 
     useEffect(() => {
         const handleGetVideoInfo = async() => { {
-        try {
-            const response = await fetch("http://localhost:8080/getOneVideoInfo", {
-                method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: videoId
-            });
-            if (!response.ok) {
-                throw new Error("Response status: " + response.status);
+            try {
+                const response = await fetch("http://localhost:8080/getOneVideoInfo", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: videoId
+                });
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.json();
+                console.log(data);
+                
+                setVideoInfo(data);
+            } catch (error) {
+                console.log(error);
             }
-            const data = await response.json();
-            
-            setVideoInfo(data);
-            return data;
-        } catch (error) {
-            console.log(error);
-        }
         }}
 
-       handleGetVideoInfo();
-        
+        const handleGetVideoLikes = async() => { {
+            try {
+                const response = await fetch("http://localhost:8080/getLikes", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: videoId
+                });
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.text();
+                console.log(data);
+                
+                setVideoLikes(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+
+        handleGetVideoInfo();
+        handleGetVideoLikes();
     }, []);
 
     useEffect(() => {
@@ -56,6 +80,24 @@ export default function VideoPage() {
         handleSubscribeAreaStatus();
     },[videoInfo])
 
+    const handleToggleVideoLikes = async() => { {
+        try {
+        const response = await fetch("http://localhost:8080/toggleLike", {
+            method:"POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
+        });
+        if (!response.ok) {
+            throw new Error("Response status: " + response.status);
+        }
+        const data = await response.text();
+        setVideoLikes(data);
+        } catch (error) {
+            console.log(error);
+        }
+    }}
 
     return (
         <div id='bodyContent'>
@@ -65,18 +107,33 @@ export default function VideoPage() {
                 {videoInfo && <div className="videoPageVideoInfo">
                     <div className="videoPageVideoTitle">{videoInfo.title}</div>
                     <div className="creatorInfo">
-                        <GiEgyptianProfile className='mainPageProfileLogo'/>
-                        <div className="creatorInfoText">
-                            <div className="creatorName" onClick={(e) => {
-                                e.stopPropagation();
-                                navigate(`/creatorPage/${videoInfo.creatorName}`)
-                            }}>{videoInfo.creatorName}</div>
-                            <div className="viewsAndTime">
-                                <span className="videoPageViews">{videoInfo.views} views</span>
-                                <span className="videoPageTime">{calculateUploadedTime(videoInfo.uploadedTime)}</span>
+                        <div className="creatorInfoLeft">
+                            <GiEgyptianProfile className='mainPageProfileLogo'/>
+                            <div className="creatorInfoText">
+                                <div className="creatorName" onClick={(e) => {
+                                    e.stopPropagation();
+                                    navigate(`/creatorPage/${videoInfo.creatorName}`)
+                                }}>{videoInfo.creatorName}</div>
+                                <div className="viewsAndTime">
+                                    <span className="videoPageViews">{videoInfo.views} views</span>
+                                    <span className="videoPageTime">{calculateUploadedTime(videoInfo.uploadedTime)}</span>
+                                </div>
                             </div>
+                            <SubscribeArea status={subscribeAreaStatus} videoInfo={videoInfo} creatorName={videoInfo.creatorName}/>
                         </div>
-                        <SubscribeArea status={subscribeAreaStatus} videoInfo={videoInfo} creatorName={videoInfo.creatorName}/>
+                        <div className="creatorInfoRight">
+                            <button className="likeButton videoPageLikeButton videoButton" onClick={() => {
+                                if (!sessionStorage.getItem("username")) {
+                                    navigate("/signin");
+                                } else {
+                                    handleToggleVideoLikes();
+                                }
+                            } }>
+                                <BsHandThumbsUp />
+                                {videoLikes}
+                            </button>
+                        </div>
+                        
                     </div>
                 </div>}
             </div>
@@ -105,7 +162,7 @@ const EditButton = ({videoInfo}) => {
     let navigate = useNavigate();
     const username = sessionStorage.getItem("username");
     return (
-        <button className="editButton subscribeButton" onClick={() => {
+        <button className="editButton videoButton" onClick={() => {
             if (window.location.pathname != "/userPage") {
                 navigate(`/userPage/${username}`, { state: { editModalVideoInfo: videoInfo } });
             }
@@ -115,7 +172,7 @@ const EditButton = ({videoInfo}) => {
 
 const JoinButton = () => {
     return (
-        <button className="joinButton subscribeButton">Join</button>
+        <button className="joinButton videoButton">Join</button>
     )
 }
 

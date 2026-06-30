@@ -86,13 +86,13 @@ const redirectToLogin = () => {
 
 const NotSubscribed = ({handleOnClick}) => {
     return (
-        <button className="notSubscribedButton subscribeButton" onClick={handleOnClick}>Subscribe</button>
+        <button className="notSubscribedButton videoButton" onClick={handleOnClick}>Subscribe</button>
     )
 }
 
 const SubscribedFull = ({handleOnClick}) => {
     return (
-        <button className="subScribedLong subscribeButton" onClick={handleOnClick}>
+        <button className="subScribedLong videoButton" onClick={handleOnClick}>
             <GoBell />
             <span>Subscribed</span>
         </button>

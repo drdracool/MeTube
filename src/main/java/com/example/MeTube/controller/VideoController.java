@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.databind.JsonNode;
 
 import java.io.*;
 import java.sql.Blob;
@@ -126,5 +127,20 @@ public class VideoController {
     public long getCreatorVideoCount(@RequestBody String creatorName) {
         System.out.println("Received post request /getCreatorVideoCount with body: " + creatorName);
         return videoService.getCreatorVideoCount(creatorName);
+    }
+
+    @CrossOrigin(origins = "*")
+    @Transactional
+    @PostMapping("/toggleLike")
+    public long toggleLike(@RequestBody JsonNode json) {
+        System.out.println("Received post request /toggleLike with body: " + json.get("id") + " " + json.get("username"));
+        return videoService.toggleLike(json.get("id").asLong(), json.get("username").asString());
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getLikes")
+    public long getLikes(@RequestBody long id) {
+        System.out.println("Received post request /getLikes with body: " + id);
+        return videoService.getLikes(id);
     }
 }
