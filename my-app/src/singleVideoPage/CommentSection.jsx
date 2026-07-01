@@ -7,6 +7,7 @@ export default function CommentSection({videoId}) {
     const username = sessionStorage.getItem("username");
     const [comments, setComments] = useState();
     const [content, setContent] = useState();
+    const [expandCommentInput, setExpandCommentInput] = useState(false);
 
     const inputRef = useRef();
 
@@ -57,25 +58,32 @@ export default function CommentSection({videoId}) {
                 {comments?.length} Comments
             </div>
             <div className="addCommentSection">
-                <GiEgyptianProfile />
+                <GiEgyptianProfile className={"commentorProfile " + (expandCommentInput && "enlarge")}/>
                 <form 
                 className="commentEditForm" 
                 id="commentEditForm" 
                 onSubmit={submitComment}
                 >
-                    <input type="text" 
+                    <input 
+                    className="commentInput"
+                    type="text" 
                     name="content" 
                     onChange={(e) => setContent(e.target.value)}
                     minLength={0}
                     placeholder="Add a comment..."
                     ref={inputRef}
+                    onFocus={() => setExpandCommentInput(true)}
                     onKeyDown={(e) => {
                         if (e.key == "Enter") {submitComment(e);};
                     }}/>
-                    <div className="commentButtons">
-                        <button className="cancelCommentButton">Cancel</button>
+                    {expandCommentInput && <div className="commentButtons">
+                        <button className="cancelCommentButton" onClick={() => {
+                            setExpandCommentInput(false);
+                            setContent("");
+                        }}>Cancel</button>
                         <button form="commentEditForm" className="submitCommentButton" type="submit">Comment</button>
-                    </div>
+                    </div>}
+                    
                 </form>
             </div>
             {comments?.map((comment) => {
