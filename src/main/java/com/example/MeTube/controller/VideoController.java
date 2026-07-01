@@ -1,6 +1,6 @@
 package com.example.MeTube.controller;
 
-import com.example.MeTube.model.Video;
+import com.example.MeTube.model.CommentInfo;
 import com.example.MeTube.model.VideoInfo;
 import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.service.VideoService;
@@ -26,20 +26,9 @@ import static org.springframework.http.HttpHeaders.*;
 @RestController
 public class VideoController {
     private final VideoService videoService;
-    private final UserRepository userRepository;
 
-    public VideoController (VideoService videoService,
-                            UserRepository userRepository) {
+    public VideoController (VideoService videoService) {
         this.videoService = videoService;
-        this.userRepository = userRepository;
-    }
-
-    @CrossOrigin(origins = "*")
-    @GetMapping("/getAllVideos")
-    @ResponseBody
-    public List<Video> getAllVideos() {
-        System.out.println("Received get request /getAllVideos");
-        return videoService.getAllVideos();
     }
 
     @Transactional
@@ -143,4 +132,21 @@ public class VideoController {
         System.out.println("Received post request /getLikes with body: " + id);
         return videoService.getLikes(id);
     }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getVideoComments")
+    public List<CommentInfo> getVideoComments(@RequestBody long videoId) {
+        System.out.println("Received get request /getVideoComments");
+        return videoService.getVideoComments(videoId);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/addComment")
+    public List<CommentInfo> addComment(@RequestParam long videoId, String username, String content) {
+        System.out.println("Received get request /addComment for video: " + videoId + " username: " + username + " content: " + content);
+        return videoService.addComment(videoId, username, content);
+    }
+
+
+
 }

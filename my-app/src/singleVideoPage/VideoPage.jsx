@@ -8,6 +8,7 @@ import { GiEgyptianProfile } from "react-icons/gi";
 import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
 import SubscriptionButton from "../components/SubscriptionButton";
 import { BsHandThumbsUp } from "react-icons/bs";
+import CommentSection from "./CommentSection";
 
 export default function VideoPage() {
     let navigate = useNavigate();
@@ -136,6 +137,7 @@ export default function VideoPage() {
                         
                     </div>
                 </div>}
+                <CommentSection videoId={videoId} />
             </div>
         </div>
     )

@@ -5,7 +5,7 @@ INSERT INTO user_entity (id, username, password, is_activated, last_login_time, 
 VALUES (999998, 'anotherUser', 'anotherUser', true, CURRENT_TIMESTAMP, NULL);
 
 INSERT INTO video_entity(id, title, creator_id, views, uploaded_time, video_content, thumbnail )
-VALUES (999999, 'Cat Club',  999998, 96, '2026-06-08T13:51:01.433Z',
+VALUES (999999, 'Cat Club',  999998, 96, '2023-06-08T13:51:01.433Z',
         FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Cat-Club-shorts30-viral-catclub-shorts28_Media_tY4FtT2whtc_001_720p.mp4'),
         FILE_READ('/home/yim/projects/MeTube/src/main/resources/thumbnails/Screenshot_20260613_201736.png'));
 
@@ -39,3 +39,8 @@ VALUES (999993, 'Wait-Why-Is-This-Cat-Wetting-His-Head-sh',  999999, 74,CURRENT_
         FILE_READ('/home/yim/projects/MeTube/src/main/resources/videos/YTDown_Shorts_Wait-Why-Is-This-Cat-Wetting-His-Head-sh_Media_GSiQsinP1hk_001_1080p.mp4'),
         FILE_READ('/home/yim/projects/MeTube/src/main/resources/thumbnails/Screenshot_20260613_201354.png'));
 
+INSERT INTO comment_entity(id, user_Id, video_Id, content, comment_Time)
+VALUES (999999, 999999, 999999, 'God, cats are so damn cute', '2026-01-09T13:51:01.433Z');
+
+INSERT INTO comment_entity(id, user_Id, video_Id, content, comment_Time)
+VALUES (999998, 999998, 999999, 'She''s insanely adorable', '2025-01-09T13:51:01.433Z');

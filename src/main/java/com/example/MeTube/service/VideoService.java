@@ -1,10 +1,11 @@
 package com.example.MeTube.service;
 
-import com.example.MeTube.entity.FollowerEntity;
+import com.example.MeTube.entity.CommentEntity;
 import com.example.MeTube.entity.LikeEntity;
 import com.example.MeTube.entity.VideoEntity;
-import com.example.MeTube.model.Video;
+import com.example.MeTube.model.CommentInfo;
 import com.example.MeTube.model.VideoInfo;
+import com.example.MeTube.repository.CommentRepository;
 import com.example.MeTube.repository.LikeRepository;
 import com.example.MeTube.repository.UserRepository;
 import com.example.MeTube.repository.VideoRepository;
@@ -23,16 +24,13 @@ public class VideoService {
     private final VideoRepository videoRepository;
     private final UserRepository userRepository;
     private final LikeRepository likeRepository;
+    private final CommentRepository commentRepository;
 
-    public VideoService(VideoRepository videoRepository, UserRepository userRepository, LikeRepository likeRepository){
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository, LikeRepository likeRepository, CommentRepository commentRepository){
         this.videoRepository = videoRepository;
         this.userRepository = userRepository;
         this.likeRepository = likeRepository;
-    }
-
-    public List<Video> getAllVideos() {
-        List<VideoEntity> list = videoRepository.findAll();
-        return mapVideoEntitiesToVideos(list);
+        this.commentRepository = commentRepository;
     }
 
     public Blob getOneVideo(long id) {
@@ -136,6 +134,31 @@ public class VideoService {
         return likeRepository.countByVideoId(id);
     }
 
+    public List<CommentInfo> getVideoComments(Long id) {
+        List<CommentEntity> comments = commentRepository.findByVideoIdOrderByCommentTimeDesc(id);
+        return mapCommentEntitiesToCommentInfos(comments);
+    }
+
+    public List<CommentInfo> addComment(Long videoId, String username, String content) {
+        CommentEntity comment = new CommentEntity();
+        comment.setVideoId(videoId);
+        comment.setUserId(userRepository.findByUsername(username).getId());
+        comment.setContent(content);
+        comment.setCommentTime(Timestamp.from(Instant.now()));
+        commentRepository.save(comment);
+        return mapCommentEntitiesToCommentInfos(commentRepository.findByVideoIdOrderByCommentTimeDesc(videoId));
+    }
+
+    private List<CommentInfo> mapCommentEntitiesToCommentInfos(List<CommentEntity> entities) {
+        List<CommentInfo> result = new ArrayList<>();
+        entities.forEach(commentEntity -> result.add(mapCommentEntityToCommentInfo(commentEntity)));
+        return result;
+    }
+
+    private CommentInfo mapCommentEntityToCommentInfo(CommentEntity entity) {
+        return new CommentInfo(entity.getId(), userRepository.findUserById(entity.getUserId()).getUsername(), entity.getVideoId(), entity.getContent(), entity.getCommentTime());
+    }
+
     private List<VideoInfo> mapVideoEntitiesToVideoInfos(List<VideoEntity> list) {
         List<VideoInfo> result = new ArrayList<>();
         list.forEach(videoEntity -> result.add(mapVideoEntityToVideoInfo(videoEntity)));
@@ -145,16 +168,4 @@ public class VideoService {
     private VideoInfo mapVideoEntityToVideoInfo(VideoEntity videoEntity) {
         return new VideoInfo(videoEntity.getId(), videoEntity.getTitle(), userRepository.findUserById(videoEntity.getCreatorId()).getUsername(), videoEntity.getViews(), videoEntity.getUploadedTime());
     }
-
-    private List<Video> mapVideoEntitiesToVideos(List<VideoEntity> videoEntities) {
-        List<Video> result = new ArrayList<>();
-        videoEntities.forEach(videoEntity -> result.add(mapVideoEntityToVideo(videoEntity)));
-        return result;
-    }
-
-    private Video mapVideoEntityToVideo(VideoEntity videoEntity) {
-        return new Video(videoEntity.getId(), videoEntity.getTitle(), videoEntity.getCreatorId(), videoEntity.getViews(), videoEntity.getUploadedTime(), videoEntity.getVideoContent());
-    }
-
-
 }
