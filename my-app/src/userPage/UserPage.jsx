@@ -7,6 +7,13 @@ import "./UserPage.css";
 import EditModal from "./EditModal";
 
 export default function UserPage() {
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     const [seed, setSeed] = useState(1);
     let navigate = useNavigate();
 
@@ -30,10 +37,8 @@ export default function UserPage() {
             try {
                 const response = await fetch("http://localhost:8080/getUserVideos", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "text/plain",
-                    },
-                    body: sessionStorage.getItem("username")
+                    headers: jsonHeaders,
+                    body: username
                 });
                 if (!response.ok) {
                     throw new Error("Response status: " + response.status);

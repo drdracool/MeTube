@@ -8,6 +8,13 @@ import VideoDashboardRow from "../userPage/VideoDashboardRow";
 import Header from "../header/Header";
 
 export default function CreatorPage() {
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     const [subsCount, setSubsCount] = useState();
     const [videoCount, setVideoCount] = useState();
     const [videoInfos, setVideoInfos] = useState();
@@ -17,8 +24,6 @@ export default function CreatorPage() {
         setSeed(Math.random());
     }
 
-    const username = sessionStorage.getItem("username");
-    
     const params = useParams();
     const creatorName = params.creatorName;
 
@@ -27,9 +32,7 @@ export default function CreatorPage() {
             try {
                 const response = await fetch("http://localhost:8080/getSubsCount", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/text",
-                    },
+                    headers: jsonHeaders,
                     body: creatorName
                 });
                 
@@ -53,9 +56,7 @@ export default function CreatorPage() {
             try {
                 const response = await fetch("http://localhost:8080/getCreatorVideoCount", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/text",
-                    },
+                    headers: jsonHeaders,
                     body: creatorName
                 });
                 
@@ -77,9 +78,7 @@ export default function CreatorPage() {
         try {
             const response = await fetch("http://localhost:8080/getUserVideos", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "text/plain",
-                },
+                headers: jsonHeaders,
                 body: creatorName
             });
             if (!response.ok) {

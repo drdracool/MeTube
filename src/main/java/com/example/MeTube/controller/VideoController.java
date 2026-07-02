@@ -3,32 +3,31 @@ package com.example.MeTube.controller;
 import com.example.MeTube.model.CommentInfo;
 import com.example.MeTube.model.VideoInfo;
 import com.example.MeTube.repository.UserRepository;
+import com.example.MeTube.service.UserService;
 import com.example.MeTube.service.VideoService;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 import tools.jackson.databind.JsonNode;
 
 import java.io.*;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.time.Instant;
 import java.util.*;
-
-import static org.springframework.http.HttpHeaders.*;
 
 @RestController
 public class VideoController {
     private final VideoService videoService;
+    private final UserService userService;
 
-    public VideoController (VideoService videoService) {
+    public VideoController (VideoService videoService, UserService userService) {
         this.videoService = videoService;
+        this.userService = userService;
     }
 
     @Transactional
@@ -106,31 +105,52 @@ public class VideoController {
 
     @CrossOrigin(origins = "*")
     @PostMapping("/getUserVideos")
-    public List<VideoInfo> getUserVideos(@RequestBody String username) {
-        System.out.println("Received get request /getUserVideos " + username);
-        return videoService.findByCreatorIdOrderByUploadedTimeDesc(username);
+    public Object getUserVideos(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody String creatorName) {
+        System.out.println("Received get request /getUserVideos " + creatorName);
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.findByCreatorIdOrderByUploadedTimeDesc(creatorName);
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping("/getCreatorVideoCount")
-    public long getCreatorVideoCount(@RequestBody String creatorName) {
+    public Object getCreatorVideoCount(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody String creatorName) {
         System.out.println("Received post request /getCreatorVideoCount with body: " + creatorName);
-        return videoService.getCreatorVideoCount(creatorName);
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.getCreatorVideoCount(creatorName);
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
+
     }
 
     @CrossOrigin(origins = "*")
     @Transactional
     @PostMapping("/toggleLike")
-    public long toggleLike(@RequestBody JsonNode json) {
+    public Object toggleLike(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /toggleLike with body: " + json.get("id") + " " + json.get("username"));
-        return videoService.toggleLike(json.get("id").asLong(), json.get("username").asString());
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.toggleLike(json.get("id").asLong(), json.get("username").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping("/alreadyLiked")
-    public boolean alreadyLiked(@RequestBody JsonNode json) {
+    public Object alreadyLiked(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /alreadyLiked with body: " + json.get("id") + " " + json.get("username"));
-        return videoService.alreadyLiked(json.get("id").asLong(), json.get("username").asString());
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.alreadyLiked(json.get("id").asLong(), json.get("username").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
@@ -143,24 +163,40 @@ public class VideoController {
     @CrossOrigin(origins = "*")
     @Transactional
     @PostMapping("/removeVideo")
-    public void removeVideo(@RequestBody long videoId) {
+    public Object removeVideo(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody long videoId) {
         System.out.println("Received get request /removeVideo: " + videoId);
-        videoService.removeVideo(videoId);
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            videoService.removeVideo(videoId);
+            return ResponseEntity.ok();
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @Transactional
     @PostMapping("/toggleCommentLike")
-    public long toggleCommentLike(@RequestBody JsonNode json) {
+    public Object toggleCommentLike(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /toggleCommentLike with body: " + json.get("id") + " " + json.get("username"));
-        return videoService.toggleCommentLike(json.get("id").asLong(), json.get("username").asString());
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.toggleCommentLike(json.get("id").asLong(), json.get("username").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @PostMapping("/alreadyLikedComment")
-    public boolean alreadyLikedComment(@RequestBody JsonNode json) {
+    public Object alreadyLikedComment(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /alreadyLikedComment with body: " + json.get("id") + " " + json.get("username"));
-        return videoService.alreadyLikedComment(json.get("id").asLong(), json.get("username").asString());
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.alreadyLikedComment(json.get("id").asLong(), json.get("username").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
@@ -179,17 +215,29 @@ public class VideoController {
 
     @CrossOrigin(origins = "*")
     @PostMapping("/addComment")
-    public List<CommentInfo> addComment(@RequestParam long videoId, String username, String content) {
+    public Object addComment(@RequestParam("token") String token, @RequestParam("username") String username, @RequestParam("videoId") long videoId, @RequestParam("content") String content) {
         System.out.println("Received get request /addComment for video: " + videoId + " username: " + username + " content: " + content);
-        return videoService.addComment(videoId, username, content);
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return videoService.addComment(videoId, username, content);
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @Transactional
     @PostMapping("/removeComment")
-    public void removeComment(@RequestBody long commentId) {
+    public Object removeComment(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody long commentId) {
         System.out.println("Received get request /removeComment");
-        videoService.removeComment(commentId);
+
+        if (userService.existsByUsernameAndToken(username, token)) {
+            videoService.removeComment(commentId);
+            return ResponseEntity.ok();
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
+
     }
 
     @CrossOrigin(origins = "*")

@@ -6,14 +6,19 @@ import { useNavigate } from "react-router";
 export default function SubscriptionButton({userName, followerName, reset=null}) {
     const [subStatus, setSubStatus] = useState();
 
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     const toggleSub = async() => {
         {
             try {
                 const response = await fetch("http://localhost:8080/toggleFollowing", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+                    headers: jsonHeaders,
                     body: JSON.stringify({"userName": userName, "followerName": followerName})
                 });
                 
@@ -38,9 +43,7 @@ export default function SubscriptionButton({userName, followerName, reset=null})
             try {
                 const response = await fetch("http://localhost:8080/isFollowing", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+                    headers: jsonHeaders,
                     body: JSON.stringify({"userName": userName, "followerName": followerName})
                 });
                 
@@ -63,7 +66,7 @@ export default function SubscriptionButton({userName, followerName, reset=null})
             }
         }}
 
-        if (followerName == "") {
+        if (!followerName) {
             setSubStatus(-1);
         } else {
             handleGetSubStatus();

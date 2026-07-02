@@ -10,7 +10,6 @@ export default function SearchResultVideoCard({videoInfo}) {
     const uploadedTimeDisplay = calculateUploadedTime(videoInfo.uploadedTime);
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
 
-
     return (
         <div className="videoCard" onClick={() => navigate(`/videos/${videoInfo.id}`)}>
             <div className="thumbnail">

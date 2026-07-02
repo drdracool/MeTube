@@ -1,12 +1,21 @@
 import { GiEgyptianProfile } from "react-icons/gi";
 import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { BsHandThumbsUp, BsFillHandThumbsUpFill } from "react-icons/bs";
 
 export default function Comment ({commentInfo, removeComment, creatorName}) {
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
+    var navigate = useNavigate();
+
     const [likes, setLikes] = useState();
     const [alreadyLiked, setAlreadyLiked] = useState();
-    const username = sessionStorage.getItem("username");
 
     useEffect(() => {
         const handleGetVideoLikes = async() => { {
@@ -40,9 +49,7 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
         try {
             const response = await fetch("http://localhost:8080/alreadyLikedComment", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: jsonHeaders,
                 body: JSON.stringify({"id": commentInfo.id, "username": username})
             });
             if (!response.ok) {
@@ -60,9 +67,7 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
         try {
             const response = await fetch("http://localhost:8080/toggleCommentLike", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: jsonHeaders,
                 body: JSON.stringify({"id": commentInfo.id, "username": sessionStorage.getItem("username")})
             });
             if (!response.ok) {
@@ -81,9 +86,7 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
         try {
             const response = await fetch("http://localhost:8080/removeComment", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: jsonHeaders,
                 body: commentInfo.id
             });
             if (!response.ok) {
@@ -112,7 +115,7 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
                 </div>
                 <div className="commentLike" onClick={() => {
                     if (!username) {
-                        redirectToLogin();
+                        navigate("/signin");
                     } else {
                         handleToggleCommentLikes();
                     }

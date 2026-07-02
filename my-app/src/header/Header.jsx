@@ -16,6 +16,12 @@ export default function Header({setShowModal=null}) {
     const [searchParams, setSearchParams] = useSearchParams();
     const [input, setInput] = useState(searchParams.get('search') || '');
     const [username, setUsername] = useState("");
+
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
     
     useEffect(() => {
         const username = sessionStorage.getItem("username");
@@ -51,7 +57,7 @@ export default function Header({setShowModal=null}) {
         setInput("");
     }
 
-    const handleLogout = () => {
+    const handleLogout = async() => {
         console.log("Signing out");
         
         setUsername("");
@@ -61,6 +67,18 @@ export default function Header({setShowModal=null}) {
             navigate("/signin");
         } else {
             window.location.reload(); 
+        }
+
+        try {
+            const response = await fetch("http://localhost:8080/logOut", {
+                method:"GET",
+                headers: jsonHeaders,
+            });
+            if (!response.ok) {
+                throw new Error("Response status: " + response.status);
+            } 
+        } catch (error) {
+            console.log(error);
         }
     }
 

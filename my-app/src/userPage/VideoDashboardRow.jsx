@@ -3,6 +3,13 @@ import "./VideoDashboardRow.css"
 import { useNavigate } from "react-router";
 
 export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null, removeVideo}) {
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     const navigate = useNavigate();
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
     const [commentCount, setCommentCount] = useState();
@@ -12,9 +19,7 @@ export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null
             try {
                 const response = await fetch("http://localhost:8080/countVideoComments", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+                    headers: jsonHeaders,
                     body: videoInfo.id
                 });
                 if (!response.ok) {
@@ -36,9 +41,7 @@ export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null
         try {
             const response = await fetch("http://localhost:8080/removeVideo", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: jsonHeaders,
                 body: videoInfo.id
             });
             if (!response.ok) {

@@ -11,7 +11,6 @@ export default function MainPageVideoCard({videoInfo}) {
     const [isPlaying, setIsPlaying] = useState(false);
     const videoRef = useRef();
     
-    
     const uploadedTimeDisplay = calculateUploadedTime(videoInfo.uploadedTime);
     const sourceLink = "http://localhost:8080/getOneVideo/" + videoInfo.id.toString();
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();

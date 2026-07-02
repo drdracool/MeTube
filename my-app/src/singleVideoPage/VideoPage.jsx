@@ -9,8 +9,16 @@ import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard
 import SubscriptionButton from "../components/SubscriptionButton";
 import { BsHandThumbsUp, BsFillHandThumbsUpFill } from "react-icons/bs";
 import CommentSection from "./CommentSection";
+import { redirectToLogin } from "../components/SubscriptionButton";
 
 export default function VideoPage() {
+    const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     let navigate = useNavigate();
     const { videoId } = useParams();
 
@@ -66,9 +74,7 @@ export default function VideoPage() {
             try {
                 const response = await fetch("http://localhost:8080/alreadyLiked", {
                     method:"POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+                    headers: jsonHeaders,
                     body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
                 });
                 if (!response.ok) {
@@ -83,7 +89,8 @@ export default function VideoPage() {
 
         handleGetVideoInfo();
         handleGetVideoLikes();
-        handleAlreadyLiked();
+        if (sessionStorage.getItem("username")) handleAlreadyLiked();
+       
     }, []);
 
     useEffect(() => {
@@ -106,9 +113,7 @@ export default function VideoPage() {
         try {
             const response = await fetch("http://localhost:8080/toggleLike", {
                 method:"POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: jsonHeaders,
                 body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
             });
             if (!response.ok) {
@@ -166,7 +171,6 @@ export default function VideoPage() {
 }
 
 const SubscribeArea = ({status, videoInfo, creatorName}) => {
-    const navigate = useNavigate();
     const username = sessionStorage.getItem("username");
     if (status == 0) {
         return <EditButton videoInfo={videoInfo}/>
@@ -174,10 +178,7 @@ const SubscribeArea = ({status, videoInfo, creatorName}) => {
         return  <SubscriptionButton userName={creatorName} followerName={username} />
     } else if (status == 2) {
         return (
-            <div>
-                <JoinButton />
-                <SubscriptionButton userName={creatorName} followerName={username} />
-            </div>
+            <JoinButton />
         )
     }
 }
@@ -195,8 +196,9 @@ const EditButton = ({videoInfo}) => {
 }
 
 const JoinButton = () => {
+    const navigate = useNavigate();
     return (
-        <button className="joinButton videoButton">Join</button>
+        <button className="joinButton videoButton" onClick={() => {navigate("/signin");}}>Join</button>
     )
 }
 

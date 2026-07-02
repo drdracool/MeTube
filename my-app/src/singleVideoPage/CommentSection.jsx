@@ -1,10 +1,18 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router";
 import "./CommentSection.css";
 import { GiEgyptianProfile } from "react-icons/gi";
 import Comment from "./Comment";
+import { redirectToLogin } from "../components/SubscriptionButton";
 
 export default function CommentSection({videoId, creatorName}) {
     const username = sessionStorage.getItem("username");
+    const token = sessionStorage.getItem("token");
+    const jsonHeaders = new Headers;
+    jsonHeaders.append("Content-Type", "application/json");
+    jsonHeaders.set("token", token);
+    jsonHeaders.set("username", username);
+
     const [comments, setComments] = useState();
     const [content, setContent] = useState();
     const [expandCommentInput, setExpandCommentInput] = useState(false);
@@ -16,7 +24,7 @@ export default function CommentSection({videoId, creatorName}) {
         try {
             const response = await fetch("http://localhost:8080/getVideoComments", {
                 method:"POST",
-                headers: {
+                headers:  {
                     "Content-Type": "application/json",
                 },
                 body: videoId
@@ -39,6 +47,7 @@ export default function CommentSection({videoId, creatorName}) {
         data.append("content", content);
         data.append("videoId", videoId);
         data.append("username", username);
+        data.append("token", token)
         
         const request = new Request("http://localhost:8080/addComment", {
             method: "POST",
@@ -61,6 +70,8 @@ export default function CommentSection({videoId, creatorName}) {
         );
     }
 
+    var navigate = useNavigate();
+    
     return (
         <div className="commentSection">
             <div className="commentHeader">
@@ -75,6 +86,9 @@ export default function CommentSection({videoId, creatorName}) {
                 >
                     <input 
                     className="commentInput"
+                    onClick={() => {
+                        if (!username) {navigate("/signin");}
+                    }}
                     type="text" 
                     name="content" 
                     onChange={(e) => setContent(e.target.value)}

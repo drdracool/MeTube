@@ -9,4 +9,5 @@ public interface UserRepository extends CrudRepository<UserEntity, Long> {
     boolean existsByUsername(String username);
     UserEntity findByUsername(String username);
     boolean existsByUsernameAndToken(String username, String token);
+
 }

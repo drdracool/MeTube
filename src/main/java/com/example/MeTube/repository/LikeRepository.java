@@ -7,7 +7,7 @@ public interface LikeRepository extends CrudRepository<LikeEntity, Long> {
 
     boolean existsByUserIdAndVideoId(Long userId, Long videoId);
     long countByVideoId(Long videoId);
-    long deleteByUserIdAndVideoId(Long userId, Long videoId);
+    void deleteByUserIdAndVideoId(Long userId, Long videoId);
 
-    long deleteByVideoId(Long videoId);
+    void deleteByVideoId(Long videoId);
 }

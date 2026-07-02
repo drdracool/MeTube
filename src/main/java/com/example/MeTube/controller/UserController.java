@@ -2,6 +2,8 @@ package com.example.MeTube.controller;
 
 import com.example.MeTube.model.User;
 import com.example.MeTube.service.UserService;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.JsonNode;
@@ -31,18 +33,39 @@ public class UserController {
     }
 
     @CrossOrigin(origins = "*")
+    @GetMapping("/logOut")
+    public Object logOut(@RequestHeader("token") String token, @RequestHeader("username") String username) {
+        System.out.println("Received post request /logOut with body: " + username);
+        if (userService.existsByUsernameAndToken(username, token)) {
+            userService.logOut(username);
+            return ResponseEntity.ok();
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
+    }
+
+    @CrossOrigin(origins = "*")
     @PostMapping("/isFollowing")
-    public boolean isFollowing(@RequestBody JsonNode json) {
+    public Object isFollowing(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /isFollowing with body: " + json.get("userName") + " followed by " + json.get("followerName"));
-        return userService.isFollowing(json.get("userName").asString(), json.get("followerName").asString());
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return userService.isFollowing(json.get("userName").asString(), json.get("followerName").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
     }
 
     @CrossOrigin(origins = "*")
     @Transactional
     @PostMapping("/toggleFollowing")
-    public Integer toggleFollowing(@RequestBody JsonNode json) {
+    public Object toggleFollowing(@RequestHeader("token") String token, @RequestHeader("username") String username, @RequestBody JsonNode json) {
         System.out.println("Received post request /toggleFollowing with body: " + json.get("userName") + " followed by " + json.get("followerName"));
-        return userService.toggleFollowing(json.get("userName").asString(), json.get("followerName").asString());
+        if (userService.existsByUsernameAndToken(username, token)) {
+            return userService.toggleFollowing(json.get("userName").asString(), json.get("followerName").asString());
+        } else {
+            return ProblemDetail.forStatus(401);
+        }
+
     }
 
     @CrossOrigin(origins = "*")

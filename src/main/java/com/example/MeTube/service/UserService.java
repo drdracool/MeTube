@@ -7,6 +7,7 @@ import com.example.MeTube.repository.FollowerRepository;
 import com.example.MeTube.repository.UserRepository;
 import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -54,6 +55,16 @@ public class UserService {
             result.put("token", token);
             return result;
         }
+    }
+
+    public void logOut(String username) {
+        UserEntity user = userRepository.findByUsername(username);
+        user.setToken("");
+        userRepository.save(user);
+    }
+
+    public boolean existsByUsernameAndToken(String username, String token) {
+        return userRepository.existsByUsernameAndToken(username, token);
     }
 
     public boolean isFollowing(String userName, String followerName) {
