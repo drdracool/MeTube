@@ -67,10 +67,23 @@ p {
 }
 
 button {
-    border-radius: 20px;
-    border: none;
-    padding: 10px 16px;
-    font-family: "Georgia", serif;
-    letter-spacing: .4px;
-    font-size: 16px;
+  border-radius: 20px;
+  border: none;
+  padding: 10px 16px;
+  font-family: "Georgia", serif;
+  letter-spacing: .4px;
+  font-size: 16px;
+}
+
+.textButton {
+    background-color: transparent;
+    color: var(--orange-red);
+
+    &:hover {
+        background-color: var(--hover-background);
+    }
+
+    &:active {
+        background-color: transparent;
+    }
 }

@@ -1,9 +1,56 @@
+import { useEffect, useState } from "react";
 import "./VideoDashboardRow.css"
 import { useNavigate } from "react-router";
 
-export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null}) {
+export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null, removeVideo}) {
     const navigate = useNavigate();
     const imgLink = "http://localhost:8080/getOneVideoThumbnail/" + videoInfo.id.toString();
+    const [commentCount, setCommentCount] = useState();
+
+    useEffect(() => {
+        const handleCountVideoComments = async() => { {
+            try {
+                const response = await fetch("http://localhost:8080/countVideoComments", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: videoInfo.id
+                });
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.text();
+                console.log(data);
+                
+                setCommentCount(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+        handleCountVideoComments();
+    }, [])
+
+    const handleRemoveVideo = async(e) => { {
+        e.stopPropagation();
+        try {
+            const response = await fetch("http://localhost:8080/removeVideo", {
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: videoInfo.id
+            });
+            if (!response.ok) {
+                throw new Error("Response status: " + response.status);
+            } else {
+                removeVideo(videoInfo.id);
+            }
+            
+        } catch (error) {
+            console.log(error);
+        }
+    }}
 
     return (
         <div className="tableRow" onClick={() => {
@@ -27,12 +74,18 @@ export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null
             <div className="tableViews">
                 {videoInfo.views}
             </div>
+            <div className="tableComments">
+                {commentCount}
+            </div>
+            <div className="tableButton">
+                <button className="deleteVideoButton videoButton" onClick={handleRemoveVideo}>Delete</button>
+            </div>
         </div>
     )
 }
 
 function limitTitleLength (title) {
-    if (title.length > 34) {
+    if (title.length > 50) {
         return title.substring(0, 31) + "...";
     } else {
         return title;

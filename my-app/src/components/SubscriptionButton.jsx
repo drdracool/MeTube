@@ -79,7 +79,7 @@ export default function SubscriptionButton({userName, followerName, reset=null})
     }
 }
 
-const redirectToLogin = () => {
+export const redirectToLogin = () => {
     var navigate = useNavigate();
     navigate("/signin");
 }

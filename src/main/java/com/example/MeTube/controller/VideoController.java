@@ -142,6 +142,14 @@ public class VideoController {
 
     @CrossOrigin(origins = "*")
     @Transactional
+    @PostMapping("/removeVideo")
+    public void removeVideo(@RequestBody long videoId) {
+        System.out.println("Received get request /removeVideo: " + videoId);
+        videoService.removeVideo(videoId);
+    }
+
+    @CrossOrigin(origins = "*")
+    @Transactional
     @PostMapping("/toggleCommentLike")
     public long toggleCommentLike(@RequestBody JsonNode json) {
         System.out.println("Received post request /toggleCommentLike with body: " + json.get("id") + " " + json.get("username"));
@@ -174,5 +182,20 @@ public class VideoController {
     public List<CommentInfo> addComment(@RequestParam long videoId, String username, String content) {
         System.out.println("Received get request /addComment for video: " + videoId + " username: " + username + " content: " + content);
         return videoService.addComment(videoId, username, content);
+    }
+
+    @CrossOrigin(origins = "*")
+    @Transactional
+    @PostMapping("/removeComment")
+    public void removeComment(@RequestBody long commentId) {
+        System.out.println("Received get request /removeComment");
+        videoService.removeComment(commentId);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/countVideoComments")
+    public long countVideoComments(@RequestBody long videoId) {
+        System.out.println("Received get request /countVideoComments");
+        return videoService.countVideoComments(videoId);
     }
 }

@@ -7,4 +7,6 @@ public interface CommentLikeRepository extends CrudRepository<CommentLikeEntity,
     boolean existsByUserIdAndCommentId(Long userId, Long commentId);
     long countByCommentId(Long commentId);
     long deleteByUserIdAndCommentId(Long userId, Long commentId);
+
+    void deleteByCommentId(Long commentId);
 }

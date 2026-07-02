@@ -55,8 +55,12 @@ export default function Header({setShowModal=null}) {
         console.log("Signing out");
         
         setUsername("");
+        sessionStorage.clear();
+        
         if (location.pathname.substring(0, 9) == "/userPage") {
             navigate("/signin");
+        } else {
+            window.location.reload(); 
         }
     }
 

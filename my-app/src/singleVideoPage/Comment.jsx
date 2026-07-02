@@ -3,9 +3,10 @@ import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard
 import { useEffect, useState } from "react";
 import { BsHandThumbsUp, BsFillHandThumbsUpFill } from "react-icons/bs";
 
-export default function Comment ({commentInfo}) {
+export default function Comment ({commentInfo, removeComment, creatorName}) {
     const [likes, setLikes] = useState();
     const [alreadyLiked, setAlreadyLiked] = useState();
+    const username = sessionStorage.getItem("username");
 
     useEffect(() => {
         const handleGetVideoLikes = async() => { {
@@ -30,8 +31,10 @@ export default function Comment ({commentInfo}) {
         }}
 
         handleGetVideoLikes();
-        handleAlreadyLikedComment();
-    }, [])
+        if (username) {
+            handleAlreadyLikedComment();
+        }
+    }, [username])
 
     const handleAlreadyLikedComment = async() => { {
         try {
@@ -40,7 +43,7 @@ export default function Comment ({commentInfo}) {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({"id": commentInfo.id, "username": sessionStorage.getItem("username")})
+                body: JSON.stringify({"id": commentInfo.id, "username": username})
             });
             if (!response.ok) {
                 throw new Error("Response status: " + response.status);
@@ -74,12 +77,32 @@ export default function Comment ({commentInfo}) {
         }
     }}
 
+    const handleDeleteComment = async() => { {
+        try {
+            const response = await fetch("http://localhost:8080/removeComment", {
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: commentInfo.id
+            });
+            if (!response.ok) {
+                throw new Error("Response status: " + response.status);
+            } else {
+                removeComment(commentInfo.id)
+            }
+            
+        } catch (error) {
+            console.log(error);
+        }
+    }}
+
     return (
         <div className="comment">
             <div className="commentProfile">
                 <GiEgyptianProfile />
             </div>
-            <div className="commentRight">
+            <div className="commentMiddle">
                 <div className="commentorNameAndTime">
                     <span className="commentorName">@{commentInfo.username}</span>
                     <span className="commentTime">{calculateUploadedTime(commentInfo.commentTime)}</span>
@@ -87,11 +110,22 @@ export default function Comment ({commentInfo}) {
                 <div className="commentContent">
                     {commentInfo.content}
                 </div>
-                <div className="commentLike" onClick={handleToggleCommentLikes}>
+                <div className="commentLike" onClick={() => {
+                    if (!username) {
+                        redirectToLogin();
+                    } else {
+                        handleToggleCommentLikes();
+                    }
+                } }>
                     {alreadyLiked ? <BsFillHandThumbsUpFill /> : <BsHandThumbsUp />} 
                     {likes != 0 && likes}
                 </div>
             </div>
+            {(username && (commentInfo.username == username || username == creatorName)) && <div className="commentRight">
+                <button className="deleteCommentButton textButton" onClick={handleDeleteComment}>
+                    Delete
+                </button>
+            </div>}
             
         </div>
     )

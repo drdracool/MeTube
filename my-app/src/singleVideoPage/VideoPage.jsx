@@ -159,7 +159,7 @@ export default function VideoPage() {
                         
                     </div>
                 </div>}
-                <CommentSection videoId={videoId} />
+                {videoInfo && <CommentSection videoId={videoId} creatorName={videoInfo.creatorName}/>}
             </div>
         </div>
     )

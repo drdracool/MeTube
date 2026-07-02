@@ -18,4 +18,6 @@ public interface VideoRepository extends CrudRepository<VideoEntity, Long> {
     List<VideoEntity> findByCreatorIdOrderByUploadedTimeDesc(Long creatorId);
 
     long countByCreatorId(Long creatorId);
+
+    void deleteById(Long Id);
 }

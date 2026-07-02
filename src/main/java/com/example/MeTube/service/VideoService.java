@@ -140,6 +140,16 @@ public class VideoService {
         return likeRepository.countByVideoId(id);
     }
 
+    public void removeVideo(Long videoId) {
+        videoRepository.deleteById(videoId);
+        likeRepository.deleteByVideoId(videoId);
+        List<CommentEntity> comments = commentRepository.findByVideoId(videoId);
+        for (var comment : comments) {
+            commentLikeRepository.deleteByCommentId(comment.getId());
+        }
+        commentRepository.deleteByVideoId(videoId);
+    }
+
     public long toggleCommentLike(Long commentId, String userName) {
         boolean alreadyLiked = alreadyLikedComment(commentId, userName);
         Long userId = userRepository.findByUsername(userName).getId();
@@ -176,6 +186,15 @@ public class VideoService {
         comment.setCommentTime(Timestamp.from(Instant.now()));
         commentRepository.save(comment);
         return mapCommentEntitiesToCommentInfos(commentRepository.findByVideoIdOrderByCommentTimeDesc(videoId));
+    }
+
+    public void removeComment(Long commentId) {
+        commentRepository.deleteById(commentId);
+        commentLikeRepository.deleteByCommentId(commentId);
+    }
+
+    public long countVideoComments(Long videoId) {
+        return commentRepository.countByVideoId(videoId);
     }
 
     private List<CommentInfo> mapCommentEntitiesToCommentInfos(List<CommentEntity> entities) {

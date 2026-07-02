@@ -3,7 +3,7 @@ import "./CommentSection.css";
 import { GiEgyptianProfile } from "react-icons/gi";
 import Comment from "./Comment";
 
-export default function CommentSection({videoId}) {
+export default function CommentSection({videoId, creatorName}) {
     const username = sessionStorage.getItem("username");
     const [comments, setComments] = useState();
     const [content, setContent] = useState();
@@ -53,6 +53,14 @@ export default function CommentSection({videoId}) {
         setExpandCommentInput(false);
     }
 
+    const removeComment = (id) => {
+        setComments(
+            comments.filter(comment =>
+                comment.id !== id
+            )
+        );
+    }
+
     return (
         <div className="commentSection">
             <div className="commentHeader">
@@ -90,7 +98,7 @@ export default function CommentSection({videoId}) {
             </div>
             <div className="allComments">
                 {comments?.map((comment) => {
-                    return <Comment key={comment.id} commentInfo={comment} />
+                    return <Comment key={comment.id} commentInfo={comment} removeComment={removeComment} creatorName={creatorName}/>
                 })}
             </div>
             

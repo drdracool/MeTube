@@ -49,6 +49,14 @@ export default function UserPage() {
         }
       }, [seed]);
 
+    const removeVideo = (id) => {
+        setVideoInfos(
+            videoInfos.filter(video =>
+                video.id !== id
+            )
+        );
+    }
+
     return (
         <div id='bodyContent'>
             <Header setShowModal={setShowUploadModal}/>
@@ -60,10 +68,12 @@ export default function UserPage() {
                             <div id="videoHeader">Video</div>
                             <div>Date</div>
                             <div>Views</div>
+                            <div>Comments</div>
+                            <div></div>
                         </div>
                         <div id="userPageResultList" key={seed}>
                             {videoInfos?.map((videoInfo) => {
-                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} setEditModalVideoInfo={setEditModalVideoInfo}/>
+                                return <VideoDashboardRow key={videoInfo.id} videoInfo={videoInfo} setEditModalVideoInfo={setEditModalVideoInfo} removeVideo={removeVideo}/>
                             })}
                         </div>
                     </div>
