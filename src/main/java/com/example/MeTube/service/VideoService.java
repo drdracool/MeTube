@@ -1,14 +1,12 @@
 package com.example.MeTube.service;
 
 import com.example.MeTube.entity.CommentEntity;
+import com.example.MeTube.entity.CommentLikeEntity;
 import com.example.MeTube.entity.LikeEntity;
 import com.example.MeTube.entity.VideoEntity;
 import com.example.MeTube.model.CommentInfo;
 import com.example.MeTube.model.VideoInfo;
-import com.example.MeTube.repository.CommentRepository;
-import com.example.MeTube.repository.LikeRepository;
-import com.example.MeTube.repository.UserRepository;
-import com.example.MeTube.repository.VideoRepository;
+import com.example.MeTube.repository.*;
 import org.hibernate.Hibernate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,12 +23,14 @@ public class VideoService {
     private final UserRepository userRepository;
     private final LikeRepository likeRepository;
     private final CommentRepository commentRepository;
+    private final CommentLikeRepository commentLikeRepository;
 
-    public VideoService(VideoRepository videoRepository, UserRepository userRepository, LikeRepository likeRepository, CommentRepository commentRepository){
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository, LikeRepository likeRepository, CommentRepository commentRepository, CommentLikeRepository commentLikeRepository){
         this.videoRepository = videoRepository;
         this.userRepository = userRepository;
         this.likeRepository = likeRepository;
         this.commentRepository = commentRepository;
+        this.commentLikeRepository = commentLikeRepository;
     }
 
     public Blob getOneVideo(long id) {
@@ -118,8 +118,9 @@ public class VideoService {
 
     public long toggleLike(Long videoId, String userName) {
         System.out.println("findByUsername for toggleLike: " + userName);
+        boolean alreadyLiked = alreadyLiked(videoId, userName);
         Long userId = userRepository.findByUsername(userName).getId();
-        if (likeRepository.existsByUserIdAndVideoId(userId, videoId)) {
+        if (alreadyLiked) {
             likeRepository.deleteByUserIdAndVideoId(userId, videoId);
         } else {
             LikeEntity like = new LikeEntity();
@@ -130,8 +131,36 @@ public class VideoService {
         return likeRepository.countByVideoId(videoId);
     }
 
+    public boolean alreadyLiked(Long videoId, String userName) {
+        Long userId = userRepository.findByUsername(userName).getId();
+        return likeRepository.existsByUserIdAndVideoId(userId, videoId);
+    }
+
     public long getLikes(Long id) {
         return likeRepository.countByVideoId(id);
+    }
+
+    public long toggleCommentLike(Long commentId, String userName) {
+        boolean alreadyLiked = alreadyLikedComment(commentId, userName);
+        Long userId = userRepository.findByUsername(userName).getId();
+        if (alreadyLiked) {
+            commentLikeRepository.deleteByUserIdAndCommentId(userId, commentId);
+        } else {
+            CommentLikeEntity like = new CommentLikeEntity();
+            like.setUserId(userId);
+            like.setCommentId(commentId);
+            commentLikeRepository.save(like);
+        }
+        return commentLikeRepository.countByCommentId(commentId);
+    }
+
+    public boolean alreadyLikedComment(Long commentId, String userName) {
+        Long userId = userRepository.findByUsername(userName).getId();
+        return commentLikeRepository.existsByUserIdAndCommentId(userId, commentId);
+    }
+
+    public long getCommentLikes(Long id) {
+        return commentLikeRepository.countByCommentId(id);
     }
 
     public List<CommentInfo> getVideoComments(Long id) {

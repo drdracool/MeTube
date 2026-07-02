@@ -7,7 +7,7 @@ import VideoContainer from "./VideoContainer";
 import { GiEgyptianProfile } from "react-icons/gi";
 import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
 import SubscriptionButton from "../components/SubscriptionButton";
-import { BsHandThumbsUp } from "react-icons/bs";
+import { BsHandThumbsUp, BsFillHandThumbsUpFill } from "react-icons/bs";
 import CommentSection from "./CommentSection";
 
 export default function VideoPage() {
@@ -16,6 +16,7 @@ export default function VideoPage() {
 
     const [videoInfo, setVideoInfo] = useState();
     const [videoLikes, setVideoLikes] = useState();
+    const [alreadyLiked, setAlreadyLiked] = useState(false);
     const [subscribeAreaStatus, setSubscribeAreaStatus] = useState();
 
     useEffect(() => {
@@ -61,8 +62,28 @@ export default function VideoPage() {
             }
         }}
 
+        const handleAlreadyLiked = async() => { {
+            try {
+                const response = await fetch("http://localhost:8080/alreadyLiked", {
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
+                });
+                if (!response.ok) {
+                    throw new Error("Response status: " + response.status);
+                }
+                const data = await response.text();
+                setAlreadyLiked(String(data).toLowerCase() === 'true');
+            } catch (error) {
+                console.log(error);
+            }
+        }}
+
         handleGetVideoInfo();
         handleGetVideoLikes();
+        handleAlreadyLiked();
     }, []);
 
     useEffect(() => {
@@ -83,18 +104,19 @@ export default function VideoPage() {
 
     const handleToggleVideoLikes = async() => { {
         try {
-        const response = await fetch("http://localhost:8080/toggleLike", {
-            method:"POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
-        });
-        if (!response.ok) {
-            throw new Error("Response status: " + response.status);
-        }
-        const data = await response.text();
-        setVideoLikes(data);
+            const response = await fetch("http://localhost:8080/toggleLike", {
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
+            });
+            if (!response.ok) {
+                throw new Error("Response status: " + response.status);
+            }
+            const data = await response.text();
+            setVideoLikes(data);
+            setAlreadyLiked(!alreadyLiked);
         } catch (error) {
             console.log(error);
         }
@@ -130,7 +152,7 @@ export default function VideoPage() {
                                     handleToggleVideoLikes();
                                 }
                             } }>
-                                <BsHandThumbsUp />
+                                {alreadyLiked ? <BsFillHandThumbsUpFill /> : <BsHandThumbsUp />} 
                                 {videoLikes}
                             </button>
                         </div>

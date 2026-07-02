@@ -4,6 +4,7 @@
     display: flex;
     flex-direction: column;
     align-items: start;
+    gap: 30px;
 }
 
 .commentHeader{
@@ -16,9 +17,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-
-    
-
+    gap: 10px;
 }
 
 .commentorProfile {
@@ -30,39 +29,111 @@
     }
 }
 
-
 .commentEditForm{
     flex: 1 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .commentInput{
-
+    width: 100%;
+    height: 20px;
+    padding: 5px 0;
+    border: none;
+    border-bottom: var(--box-shadow) 1px solid;
+    color: var(--orange-red);
+    background: 
+    linear-gradient(var(--orange-red) 0 0) bottom / 0% 1px no-repeat
+    transparent;
+    transition: .2s;
+    
+    &:focus-visible{
+        outline: none;
+        background-size: 100% 2px;
+    }
 }
 
 .commentButtons {
-
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: 10px;
 }
 
 .cancelCommentButton {
+    background-color: transparent;
+    color: var(--orange-red);
 
+    &:hover {
+        background-color: var(--hover-background);
+    }
+
+    &:active {
+        background-color: transparent;
+    }
 }
 
 .submitCommentButton{
+    background-color: var(--green);
+    color: var(--light-yellow);
 
+    &:hover {
+        background-color: var(--green-transparent);
+    }
+
+    &:active {
+        background-color: var(--green);
+    }
+}
+
+.allComments {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .comment{
-
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
 .commentProfile{
+    font-size: 40px;
+}
 
+.commentRight{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
 }
 
 .commentorNameAndTime{
+    display: flex;
+    gap: 5px;
+}
 
+.commentorName {
+    font-weight: bold;
+}
+
+.commentTime {
+    color: var(--orange-red-grayer);
 }
 
 .commentContent{
+    font-size: 18px;
+}
 
+.commentLike {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 20px;
+    margin-top: 10px;
 }

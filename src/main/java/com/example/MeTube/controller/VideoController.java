@@ -127,10 +127,39 @@ public class VideoController {
     }
 
     @CrossOrigin(origins = "*")
+    @PostMapping("/alreadyLiked")
+    public boolean alreadyLiked(@RequestBody JsonNode json) {
+        System.out.println("Received post request /alreadyLiked with body: " + json.get("id") + " " + json.get("username"));
+        return videoService.alreadyLiked(json.get("id").asLong(), json.get("username").asString());
+    }
+
+    @CrossOrigin(origins = "*")
     @PostMapping("/getLikes")
     public long getLikes(@RequestBody long id) {
         System.out.println("Received post request /getLikes with body: " + id);
         return videoService.getLikes(id);
+    }
+
+    @CrossOrigin(origins = "*")
+    @Transactional
+    @PostMapping("/toggleCommentLike")
+    public long toggleCommentLike(@RequestBody JsonNode json) {
+        System.out.println("Received post request /toggleCommentLike with body: " + json.get("id") + " " + json.get("username"));
+        return videoService.toggleCommentLike(json.get("id").asLong(), json.get("username").asString());
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/alreadyLikedComment")
+    public boolean alreadyLikedComment(@RequestBody JsonNode json) {
+        System.out.println("Received post request /alreadyLikedComment with body: " + json.get("id") + " " + json.get("username"));
+        return videoService.alreadyLikedComment(json.get("id").asLong(), json.get("username").asString());
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/getCommentLikes")
+    public long getCommentLikes(@RequestBody long id) {
+        System.out.println("Received post request /getCommentLikes with body: " + id);
+        return videoService.getCommentLikes(id);
     }
 
     @CrossOrigin(origins = "*")
@@ -146,7 +175,4 @@ public class VideoController {
         System.out.println("Received get request /addComment for video: " + videoId + " username: " + username + " content: " + content);
         return videoService.addComment(videoId, username, content);
     }
-
-
-
 }

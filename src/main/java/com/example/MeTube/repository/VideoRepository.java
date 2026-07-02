@@ -1,12 +1,9 @@
 package com.example.MeTube.repository;
 
 import com.example.MeTube.entity.VideoEntity;
-import com.example.MeTube.model.Video;
 import org.jspecify.annotations.NonNull;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-import java.sql.Blob;
 import java.util.List;
 import java.util.Set;
 

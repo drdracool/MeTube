@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import "./CommentSection.css";
 import { GiEgyptianProfile } from "react-icons/gi";
-import { calculateUploadedTime } from "../searchResultPage/SearchResultVideoCard";
+import Comment from "./Comment";
 
 export default function CommentSection({videoId}) {
     const username = sessionStorage.getItem("username");
@@ -50,6 +50,7 @@ export default function CommentSection({videoId}) {
         setComments(newComments);
         inputRef.current.value = "";
         setContent("");
+        setExpandCommentInput(false);
     }
 
     return (
@@ -70,6 +71,7 @@ export default function CommentSection({videoId}) {
                     name="content" 
                     onChange={(e) => setContent(e.target.value)}
                     minLength={0}
+                    maxLength={400}
                     placeholder="Add a comment..."
                     ref={inputRef}
                     onFocus={() => setExpandCommentInput(true)}
@@ -81,31 +83,18 @@ export default function CommentSection({videoId}) {
                             setExpandCommentInput(false);
                             setContent("");
                         }}>Cancel</button>
-                        <button form="commentEditForm" className="submitCommentButton" type="submit">Comment</button>
+                        <button form="commentEditForm" className="submitCommentButton" type="submit" disabled={!content}>Comment</button>
                     </div>}
                     
                 </form>
             </div>
-            {comments?.map((comment) => {
-                return <Comment key={comment.id} commentInfo={comment} />
-            })}
+            <div className="allComments">
+                {comments?.map((comment) => {
+                    return <Comment key={comment.id} commentInfo={comment} />
+                })}
+            </div>
+            
         </div>
     )
 }
 
-const Comment = ({commentInfo}) => {
-    return (
-        <div className="comment">
-            <div className="commentProfile">
-                <GiEgyptianProfile />
-            </div>
-            <div className="commentorNameAndTime">
-                <div className="commentorName">@ {commentInfo.username}</div>
-                <div className="commentTime">{calculateUploadedTime(commentInfo.commentTime)}</div>
-            </div>
-            <div className="commentContent">
-                {commentInfo.content}
-            </div>
-        </div>
-    )
-}
