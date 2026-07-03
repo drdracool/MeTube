@@ -28,7 +28,7 @@
 | Sign up|<img width="3788" height="2103" alt="image" src="https://github.com/user-attachments/assets/08e33f4e-77f7-4707-96ab-dd222b983375" />|
 |Log out| <img width="673" height="315" alt="image" src="https://github.com/user-attachments/assets/aec94e5d-7660-421a-a615-8afdd4000c36" />|
 
-### Authorization
+### Authentication
 We use server-side validation to secure API endpoints requiring authentication, paired with frontend checks to conditionally display UI elements based on the user's login status.
 
 Example:
