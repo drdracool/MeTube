@@ -8,10 +8,6 @@ import { redirectToLogin } from "../components/SubscriptionButton";
 export default function CommentSection({videoId, creatorName}) {
     const username = sessionStorage.getItem("username");
     const token = sessionStorage.getItem("token");
-    const jsonHeaders = new Headers;
-    jsonHeaders.append("Content-Type", "application/json");
-    jsonHeaders.set("token", token);
-    jsonHeaders.set("username", username);
 
     const [comments, setComments] = useState();
     const [content, setContent] = useState();

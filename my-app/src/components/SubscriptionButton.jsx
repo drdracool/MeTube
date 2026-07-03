@@ -22,14 +22,18 @@ export default function SubscriptionButton({userName, followerName, reset=null})
                     body: JSON.stringify({"userName": userName, "followerName": followerName})
                 });
                 
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else {
+                    const data = await response.text();
+                    setSubStatus(data);
+                    if (reset) {
+                        reset();
+                    } 
                 }
-                const data = await response.text();
-                setSubStatus(data);
-                if (reset) {
-                    reset();
-                } 
+                
             } catch (error) {
                 console.log(error);
             }

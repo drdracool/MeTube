@@ -77,11 +77,15 @@ export default function VideoPage() {
                     headers: jsonHeaders,
                     body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
                 });
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else  {
+                    const data = await response.text();
+                    setAlreadyLiked(String(data).toLowerCase() === 'true');
                 }
-                const data = await response.text();
-                setAlreadyLiked(String(data).toLowerCase() === 'true');
+                
             } catch (error) {
                 console.log(error);
             }
@@ -116,12 +120,16 @@ export default function VideoPage() {
                 headers: jsonHeaders,
                 body: JSON.stringify({"id": videoId, "username": sessionStorage.getItem("username")})
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
+            } else {
+                const data = await response.text();
+                setVideoLikes(data);
+                setAlreadyLiked(!alreadyLiked);
             }
-            const data = await response.text();
-            setVideoLikes(data);
-            setAlreadyLiked(!alreadyLiked);
+            
         } catch (error) {
             console.log(error);
         }

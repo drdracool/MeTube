@@ -52,7 +52,7 @@ export default function SignUpPage() {
         <div id='bodyContent'>
             <div id="content">
                 <div id="signUpModal">
-                    <div id="signInUp">
+                    <div id="signInUp" onClick={() => navigate("/")}>
                         <FaCat id="catIcon"/>
                     </div>
                     <div id="signInDown">

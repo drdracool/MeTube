@@ -40,11 +40,17 @@ export default function UserPage() {
                     headers: jsonHeaders,
                     body: username
                 });
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else {
+                    if (!response.ok) {
+                        throw new Error("Response status: " + response.status);
+                    }
+                    const data = await response.json();
+                    setVideoInfos(data);
                 }
-                const data = await response.json();
-                setVideoInfos(data);
             } catch (error) {
                 console.log(error);
             }

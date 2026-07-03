@@ -22,13 +22,16 @@ export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null
                     headers: jsonHeaders,
                     body: videoInfo.id
                 });
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else {
+                    const data = await response.text();
+                    console.log(data);
+                    
+                    setCommentCount(data);
                 }
-                const data = await response.text();
-                console.log(data);
-                
-                setCommentCount(data);
             } catch (error) {
                 console.log(error);
             }
@@ -44,7 +47,9 @@ export default function VideoDashboardRow({videoInfo, setEditModalVideoInfo=null
                 headers: jsonHeaders,
                 body: videoInfo.id
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
             } else {
                 removeVideo(videoInfo.id);

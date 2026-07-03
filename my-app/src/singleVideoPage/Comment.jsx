@@ -52,12 +52,16 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
                 headers: jsonHeaders,
                 body: JSON.stringify({"id": commentInfo.id, "username": username})
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                return;
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
-            }
-            const data = await response.text();
+            } else {
+                const data = await response.text();
             
-            setAlreadyLiked(String(data).toLowerCase() === 'true');
+                setAlreadyLiked(String(data).toLowerCase() === 'true');
+            }
+            
         } catch (error) {
             console.log(error);
         }
@@ -70,11 +74,15 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
                 headers: jsonHeaders,
                 body: JSON.stringify({"id": commentInfo.id, "username": sessionStorage.getItem("username")})
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
+            } else {
+                const data = await response.text();
+                setLikes(data);
             }
-            const data = await response.text();
-            setLikes(data);
+            
             
             handleAlreadyLikedComment();
         } catch (error) {
@@ -89,7 +97,9 @@ export default function Comment ({commentInfo, removeComment, creatorName}) {
                 headers: jsonHeaders,
                 body: commentInfo.id
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
             } else {
                 removeComment(commentInfo.id)

@@ -36,12 +36,15 @@ export default function CreatorPage() {
                     body: creatorName
                 });
                 
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else {
+                    const data = await response.json();
+                    setSubsCount(data);
                 }
-                const data = await response.json();
                 
-                setSubsCount(data);
             } catch (error) {
                 console.log(error);
             }
@@ -60,12 +63,15 @@ export default function CreatorPage() {
                     body: creatorName
                 });
                 
-                if (!response.ok) {
+                if (response.status == 401) {
+                    navigate("/signin");
+                } else if (!response.ok) {
                     throw new Error("Response status: " + response.status);
+                } else {
+                    const data = await response.json();
+                    
+                    setVideoCount(data);
                 }
-                const data = await response.json();
-                
-                setVideoCount(data);
             } catch (error) {
                 console.log(error);
             }
@@ -81,11 +87,14 @@ export default function CreatorPage() {
                 headers: jsonHeaders,
                 body: creatorName
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
+            } else {
+                const data = await response.json();
+                setVideoInfos(data);
             }
-            const data = await response.json();
-            setVideoInfos(data);
         } catch (error) {
             console.log(error);
         }
@@ -106,6 +115,7 @@ return (
             <div className="creatorPageHeader">
                 <div className="creatorProfileIcon"><GiEgyptianProfile /></div>
                 <div className="creatorPageInfo">
+        
                     <div className="creatorPageName">{creatorName}</div>
                     <div className="subsAndVideos">
                         <span className="creatorPageSubs">{subsCount} subscriber(s)</span>

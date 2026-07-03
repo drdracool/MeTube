@@ -74,7 +74,9 @@ export default function Header({setShowModal=null}) {
                 method:"GET",
                 headers: jsonHeaders,
             });
-            if (!response.ok) {
+            if (response.status == 401) {
+                navigate("/signin");
+            } else if (!response.ok) {
                 throw new Error("Response status: " + response.status);
             } 
         } catch (error) {

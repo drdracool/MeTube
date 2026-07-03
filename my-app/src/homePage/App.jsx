@@ -5,13 +5,6 @@ import Header from '../header/Header'
 
 
 function App() {
-  const username = sessionStorage.getItem("username");
-  const token = sessionStorage.getItem("token");
-  const jsonHeaders = new Headers;
-  jsonHeaders.append("Content-Type", "application/json");
-  jsonHeaders.set("token", token);
-  jsonHeaders.set("username", username);
-
   const [videoInfos, setVideoInfos] = useState();
 
   useEffect(() => {
@@ -19,7 +12,9 @@ function App() {
     try {
         const response = await fetch("http://localhost:8080/getAllVideoInfo", {
             method:"GET",
-            headers: jsonHeaders,
+            headers: {
+                "Content-Type": "application/json",
+            },
         });
         if (!response.ok) {
             throw new Error("Response status: " + response.status);
